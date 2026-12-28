@@ -1006,7 +1006,7 @@ export function toImageLanguages(languages: string): string {
     .split(",")
     .map((token) => {
       const c = token.toLowerCase()
-      if (c === "es-419" || c === "es-mx") return "es"
+      if (c === "es-419" || c === "es-mx" || c === "es-ec") return "es"
       if (c === "pt-br") return "pt"
       return token
     })

@@ -40,10 +40,10 @@ describe("regions", () => {
     expect(contentLanguageForUiLang("en", "GB")).toBe("en-GB")
     expect(contentLanguageForUiLang("invalid", "IT")).toBe("it-IT")
   })
-  it("exposes 23 regions with unique codes and slugs", () => {
-    expect(REGIONS).toHaveLength(23)
-    expect(new Set(REGIONS.map((r) => r.code)).size).toBe(23)
-    expect(new Set(REGIONS.map((r) => r.flixSlug)).size).toBe(23)
+  it("exposes 24 regions with unique codes and slugs", () => {
+    expect(REGIONS).toHaveLength(24)
+    expect(new Set(REGIONS.map((r) => r.code)).size).toBe(24)
+    expect(new Set(REGIONS.map((r) => r.flixSlug)).size).toBe(24)
     for (const r of REGIONS) {
       expect(r.code).toMatch(/^[A-Z]{2}$/)
       expect(r.lang).toMatch(/^[a-z]{2}-[A-Z]{2}$/)
@@ -56,6 +56,7 @@ describe("regions", () => {
     expect(parseRegion("  fr ")).toBe("FR")
     expect(parseRegion("kr")).toBe("KR")
     expect(parseRegion("mx")).toBe("MX")
+    expect(parseRegion("ec")).toBe("EC")
     expect(parseRegion("il")).toBe("IL")
     expect(parseRegion("cz")).toBe("CZ")
     expect(parseRegion("pt")).toBe("PT")
@@ -69,6 +70,7 @@ describe("regions", () => {
     expect(parseRegion("south-korea")).toBe("KR")
     expect(parseRegion("United-Kingdom")).toBe("GB")
     expect(parseRegion("mexico")).toBe("MX")
+    expect(parseRegion("ecuador")).toBe("EC")
     expect(parseRegion("israel")).toBe("IL")
     expect(parseRegion("czech-republic")).toBe("CZ")
     expect(parseRegion("portugal")).toBe("PT")
@@ -96,6 +98,7 @@ describe("regions", () => {
     expect(getRegionDef("IT")).toMatchObject({ flag: "🇮🇹", label: "Italia" })
     expect(getRegionDef("US")).toMatchObject({ flag: "🇺🇸", label: "USA" })
     expect(getRegionDef("MX")).toMatchObject({ flag: "🇲🇽", label: "Messico", lang2: "es" })
+    expect(getRegionDef("EC")).toMatchObject({ flag: "🇪🇨", label: "Ecuador", lang2: "es", lang: "es-EC", flixSlug: "ecuador" })
     expect(getRegionDef("IL")).toMatchObject({ flag: "🇮🇱", label: "Israele", lang2: "he", flixSlug: "israel" })
     expect(getRegionDef("CZ")).toMatchObject({ flag: "🇨🇿", label: "Cechia", lang2: "cs", lang: "cs-CZ", flixSlug: "czech-republic" })
     expect(getRegionDef("PT")).toMatchObject({ flag: "🇵🇹", label: "Portogallo", lang2: "pt", lang: "pt-PT", flixSlug: "portugal" })
@@ -176,9 +179,9 @@ describe("regions", () => {
     }
   })
 
-  it("PICKER_LANGS lists exactly the 23 nationalities", () => {
-    expect(PICKER_LANGS).toHaveLength(23)
-    expect(new Set(PICKER_LANGS.map((l) => l.key)).size).toBe(23)
+  it("PICKER_LANGS lists exactly the 24 nationalities", () => {
+    expect(PICKER_LANGS).toHaveLength(24)
+    expect(new Set(PICKER_LANGS.map((l) => l.key)).size).toBe(24)
     expect(PICKER_LANGS.map((l) => l.key)).toEqual(REGIONS.map((r) => r.code))
     for (const l of PICKER_LANGS) {
       expect(l.flag).toBeTruthy()

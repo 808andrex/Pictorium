@@ -43,6 +43,7 @@ export const REGIONS: readonly RegionDef[] = [
   { code: "DE", flixSlug: "germany", lang: "de-DE", lang2: "de", languageName: "Deutsch", label: "Germania", flag: "🇩🇪" },
   { code: "ES", flixSlug: "spain", lang: "es-ES", lang2: "es", languageName: "Español", label: "Spagna", flag: "🇪🇸" },
   { code: "MX", flixSlug: "mexico", lang: "es-MX", lang2: "es", languageName: "Español (México)", label: "Messico", flag: "🇲🇽" },
+  { code: "EC", flixSlug: "ecuador", lang: "es-EC", lang2: "es", languageName: "Español (Ecuador)", label: "Ecuador", flag: "🇪🇨" },
   { code: "IL", flixSlug: "israel", lang: "he-IL", lang2: "he", languageName: "עברית", label: "Israele", flag: "🇮🇱" },
   { code: "JP", flixSlug: "japan", lang: "ja-JP", lang2: "ja", languageName: "日本語", label: "Giappone", flag: "🇯🇵" },
   { code: "KR", flixSlug: "south-korea", lang: "ko-KR", lang2: "ko", languageName: "한국어", label: "Corea del Sud", flag: "🇰🇷" },

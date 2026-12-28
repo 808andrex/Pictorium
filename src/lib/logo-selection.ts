@@ -50,7 +50,7 @@ export function selectLogoTier(
   // "pt" the same way. Every other locale keeps the previous behavior below
   // (en, original, any).
   const lowerLang = lang.toLowerCase()
-  const baseTier = lowerLang === "es-419" || lowerLang === "es-mx" ? tier("es")
+  const baseTier = lowerLang === "es-419" || lowerLang === "es-mx" || lowerLang === "es-ec" ? tier("es")
     : lowerLang === "pt-br" ? tier("pt")
     : []
   if (baseTier.length > 0) return baseTier
@@ -76,7 +76,7 @@ export function logoBestLogoFallbackReason(
   // for the Spanish full locales, and a base "pt" match only for the
   // Brazilian Portuguese locales; other locales keep the previous result.
   const lowerLang = lang.toLowerCase()
-  if ((lowerLang === "es-419" || lowerLang === "es-mx") && selected.iso_639_1 === "es") return null
+  if ((lowerLang === "es-419" || lowerLang === "es-mx" || lowerLang === "es-ec") && selected.iso_639_1 === "es") return null
   if (lowerLang === "pt-br" && selected.iso_639_1 === "pt") return null
   if (origLang && selected.iso_639_1 === origLang) return "origLang"
   if (selected.iso_639_1 === "en") return null
