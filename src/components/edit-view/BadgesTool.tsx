@@ -40,7 +40,7 @@ export const badgePartLabelKey = (part: string) => PARTS.find((p) => p.id === pa
 function useSummaries(): Record<EditorBadgePart, string> {
   const { t } = useT()
   const ed = usePosterEditor()
-  const top = useTopBadges(ed.posterShape, false)
+  const top = useTopBadges(ed.posterShape === "landscape" ? "landscape" : "portrait", false)
   const selected = usePSelector((v) => v.selected)
   const trendRank = usePSelector((v) => v.trendRank)
   const animeRank = usePSelector((v) => v.mdblistAnimeList)?.find((a) => a.id === selected?.id)?.rank
@@ -96,7 +96,7 @@ export function BadgeList({ onOpen, focus }: {
 export function BadgePartSwitch({ part }: { part: string }) {
   const { t } = useT()
   const ed = usePosterEditor()
-  const top = useTopBadges(ed.posterShape, false)
+  const top = useTopBadges(ed.posterShape === "landscape" ? "landscape" : "portrait", false)
   if (part === "genre") return <Toggle value={ed.globalBadges} onChange={(v) => ed.setGlobalBadges(v)} label={t("ui.genreRatingBadge")} />
   if (part === "ratings") {
     const setVote = (on: boolean) => {
@@ -129,7 +129,7 @@ export function BadgePartPage({ part, onLayout }: { part: EditorBadgePart; onLay
 function Ranking({ onLayout }: { onLayout: () => void }) {
   const { t } = useT()
   const ed = usePosterEditor()
-  const top = useTopBadges(ed.posterShape, false)
+  const top = useTopBadges(ed.posterShape === "landscape" ? "landscape" : "portrait", false)
   const { stylable } = usePerTitleLayout()
   const { look, setLook } = rankLook(useTitleRankStyle())
   const side = (ed.posterShape === "landscape" ? ed.landscape.ribbonSide : undefined) ?? ed.defaultRibbonSide
@@ -157,7 +157,7 @@ function Ranking({ onLayout }: { onLayout: () => void }) {
 function Labels({ onLayout }: { onLayout: () => void }) {
   const { t } = useT()
   const ed = usePosterEditor()
-  const top = useTopBadges(ed.posterShape, false)
+  const top = useTopBadges(ed.posterShape === "landscape" ? "landscape" : "portrait", false)
   const { stylable } = usePerTitleLayout()
   // Without a style of its own, the label takes the one of the ranking.
   const follows = ed.extraBadgeStyle == null || ed.extraBadgeStyle === "follow-rank"
@@ -193,7 +193,7 @@ function Labels({ onLayout }: { onLayout: () => void }) {
 function Genre({ onLayout }: { onLayout: () => void }) {
   const { t } = useT()
   const ed = usePosterEditor()
-  const top = useTopBadges(ed.posterShape, false)
+  const top = useTopBadges(ed.posterShape === "landscape" ? "landscape" : "portrait", false)
   const selected = usePSelector((v) => v.selected)
   const metaInfo = usePSelector((v) => v.metaInfo)
   const yearOf = usePSelector((v) => v.yearOf)

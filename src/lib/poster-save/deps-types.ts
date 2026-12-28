@@ -254,6 +254,11 @@ export interface PosterSaveDeps {
   /** Ancoraggio orizzontale del logo network per-titolo (congelato al save). */
   networkLogoPosition: NetworkLogoPosition
   networkLogoStyle: NetworkLogoStyle
+  networkLogoMoveRightOnRank: boolean
+  theatricalInTheaters: boolean
+  theatricalUpcoming: boolean
+  theatricalStremioPill: boolean
+  theatricalSeriesPremiere: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   qualityFrame: string | null

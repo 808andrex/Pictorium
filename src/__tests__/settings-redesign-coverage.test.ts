@@ -136,6 +136,11 @@ const SESSION_PAGES = {
 
   defaultNetworkLogo: "network",
   defaultNetworkLogoStyle: "network",
+  defaultNetworkLogoMoveRightOnRank: "network",
+  defaultTheatricalInTheaters: "labels",
+  defaultTheatricalUpcoming: "labels",
+  defaultTheatricalStremioPill: "labels",
+  defaultTheatricalSeriesPremiere: "labels",
   defaultNetworkLogoFollowTitle: "network",
   defaultWatchProviders: "network",
   defaultWatchProvidersLandscape: "network",

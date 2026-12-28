@@ -284,12 +284,6 @@ export interface Mapping extends BadgeGeometryFields<number | null>, FrameFields
    * = eredita (mai adattivi impliciti).
    */
   networkLogoFollowTitle?: boolean | null
-  /** Move network logo to top-right when the title has a rank badge (default false). */
-  networkLogoMoveRightOnRank?: boolean | null
-  theatricalInTheaters?: boolean | null
-  theatricalUpcoming?: boolean | null
-  theatricalStremioPill?: boolean | null
-  theatricalSeriesPremiere?: boolean | null
   backdropPath?: string | null
   backdropScale?: number | null
   backdropOffsetX?: number | null
@@ -584,12 +578,6 @@ export interface LandscapeSettings extends BadgeGeometryFields<number | null> {
   qualityGroupLayout?: QualityGroupLayout | null
   /** Il network segue il titolo (default true). False + nox/noy = assoluta landscape. Null/assente = eredita. */
   networkLogoFollowTitle?: boolean | null
-  /** Move network logo to top-right when the title has a rank badge (default false). */
-  networkLogoMoveRightOnRank?: boolean | null
-  theatricalInTheaters?: boolean | null
-  theatricalUpcoming?: boolean | null
-  theatricalStremioPill?: boolean | null
-  theatricalSeriesPremiere?: boolean | null
   gradientHeight?: number | null
   blurEnabled?: boolean | null
   blurIntensity?: number | null

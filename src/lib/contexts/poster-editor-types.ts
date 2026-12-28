@@ -219,6 +219,7 @@ export interface PosterEditorCtx {
   setNetworkLogo: (v: boolean | ((prev: boolean) => boolean)) => void
   networkLogoPosition: NetworkLogoPosition
   networkLogoStyle: NetworkLogoStyle
+  networkLogoMoveRightOnRank: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** Cornice qualità permille (portrait): "x,y,w,h", "0" = none, null = eredita. */
