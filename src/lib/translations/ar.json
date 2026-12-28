@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "حفظ والدخول",
   "ui.spaceLater": "لاحقًا",
   "ui.spaceBack": "رجوع",
-  "ui.spaceNotYours": "ليست مساحتك؟"
+  "ui.spaceNotYours": "ليست مساحتك؟",
+  "ui.networkLogoMoveRightOnRank": "نقل إلى اليمين عند وجود تصنيف",
+  "ui.networkLogoMoveRightOnRankHint": "عندما يحمل العنوان رقم تصنيف، يضع شعار الشبكة في الزاوية العلوية اليمنى على نفس الارتفاع الأولي."
 }

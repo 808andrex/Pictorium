@@ -293,6 +293,7 @@ export interface GenerationInput {
    */
   networkLogoPosition?: NetworkLogoPosition
   networkLogoStyle?: NetworkLogoStyle
+  networkLogoMoveRightOnRank?: boolean
   /**
    * Ancora d'angolo del logo titolo (solo Standard; Fresh/Card la ignorano).
    * "auto" (default) = posizione storica, byte-identica. Vedi `LogoAnchor`.

@@ -30,6 +30,7 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogo"
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
+  | "defaultNetworkLogoMoveRightOnRank"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
   | "defaultPosterLayout"
@@ -53,6 +54,7 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "setNetworkLogo"
   | "setNetworkLogoPosition"
   | "setNetworkLogoStyle"
+  | "setNetworkLogoMoveRightOnRank"
   | "setQualityAnchor"
   | "setFrame"
   | "setSeparateAnchor"
@@ -92,6 +94,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     defaultNetworkLogo,
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
+    defaultNetworkLogoMoveRightOnRank,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
     defaultPosterLayout,
@@ -115,6 +118,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setNetworkLogo,
     setNetworkLogoPosition,
     setNetworkLogoStyle,
+    setNetworkLogoMoveRightOnRank,
     setQualityAnchor,
     setFrame,
     setSeparateAnchor,
@@ -231,6 +235,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setNetworkLogo(existing.networkLogo ?? defaultNetworkLogo)
     setNetworkLogoPosition(existing.networkLogoPosition ?? defaultNetworkLogoPosition)
     setNetworkLogoStyle(existing.networkLogoStyle ?? defaultNetworkLogoStyle)
+    setNetworkLogoMoveRightOnRank(existing.networkLogoMoveRightOnRank ?? defaultNetworkLogoMoveRightOnRank)
     setLogoAnchor(existing.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(existing.qualityAnchor ?? defaultQualityAnchor)
     // Cornice del titolo (null = eredita): MAI il globale copiato nella bozza.

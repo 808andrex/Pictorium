@@ -171,6 +171,7 @@ export async function saveDefaults(ed: PosterEditorCtx): Promise<boolean> {
     defaultNetworkLogo: ed.defaultNetworkLogo,
     networkLogoPosition: ed.defaultNetworkLogoPosition,
     networkLogoStyle: ed.defaultNetworkLogoStyle,
+    networkLogoMoveRightOnRank: ed.defaultNetworkLogoMoveRightOnRank,
     logoAnchor: ed.defaultLogoAnchor,
     qualityAnchor: ed.defaultQualityAnchor,
     ...(Object.fromEntries(BADGE_FRAME_FAMILIES.map((f) => [

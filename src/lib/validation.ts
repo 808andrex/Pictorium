@@ -266,6 +266,7 @@ export const mappingSchema = z.object({
   networkLogo: z.boolean().nullable().optional(),
   networkLogoPosition: z.enum(NETWORK_LOGO_POSITIONS).nullable().optional(),
   networkLogoStyle: z.enum(NETWORK_LOGO_STYLES).nullable().optional(),
+  networkLogoMoveRightOnRank: z.boolean().nullable().optional(),
   logoAnchor: z.enum(LOGO_ANCHORS).nullable().optional(),
   qualityAnchor: z.enum(QUALITY_ANCHORS).nullable().optional(),
   ...frameFieldSchemas(),
@@ -347,6 +348,7 @@ export const mappingSchema = z.object({
     networkLogo: z.boolean().nullable().optional(),
     networkLogoPosition: z.enum(NETWORK_LOGO_POSITIONS).nullable().optional(),
     networkLogoStyle: z.enum(NETWORK_LOGO_STYLES).nullable().optional(),
+  networkLogoMoveRightOnRank: z.boolean().nullable().optional(),
     logoAnchor: z.enum(LOGO_ANCHORS).nullable().optional(),
     qualityAnchor: z.enum(QUALITY_ANCHORS).nullable().optional(),
   separateAnchor: z.enum(SEPARATE_ANCHORS).nullable().optional(),
@@ -521,6 +523,7 @@ export const posterQuerySchema = z.object({
   df: boundedQueryString(8),
   netPos: boundedQueryString(8),
   netStyle: boundedQueryString(8),
+  netRankRight: boundedQueryString(4),
   lanc: boundedQueryString(8),
   qanc: boundedQueryString(8),
   // Cornice qualità/rating "x,y,w,h" permille (max 4×4 cifre + virgole, con margine).

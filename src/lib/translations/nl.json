@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Opslaan en binnenkomen",
   "ui.spaceLater": "Later",
   "ui.spaceBack": "Terug",
-  "ui.spaceNotYours": "Niet jouw ruimte?"
+  "ui.spaceNotYours": "Niet jouw ruimte?",
+  "ui.networkLogoMoveRightOnRank": "Naar rechts verplaatsen bij ranglijst",
+  "ui.networkLogoMoveRightOnRankHint": "Wanneer de titel een rangnummer heeft, plaatst het netwerklogo rechtsboven op dezelfde beginhoogte."
 }

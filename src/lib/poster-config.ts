@@ -782,6 +782,8 @@ export interface PosterRenderConfig {
   networkLogoPosition: NetworkLogoPosition
   /** Resa del logo network (query `netStyle`), stessa catena di `netPos`. */
   networkLogoStyle: NetworkLogoStyle
+  /** Move network logo to top-right when the title has a rank badge (query `netRankRight`). */
+  networkLogoMoveRightOnRank: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** `sepanc`: ancora manuale della colonna rating separati (`auto` = segue la qualità). */
@@ -1588,6 +1590,10 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
   const networkLogoStyle: NetworkLogoStyle = [
     q.get("netStyle")?.toLowerCase(), m?.networkLogoStyle, configOverride?.networkLogoStyle, esd.networkLogoStyle, sd.networkLogoStyle,
   ].find(isNetworkLogoStyle) ?? "logo"
+  const rawNetRankRight = q.get("netRankRight")
+  const networkLogoMoveRightOnRank: boolean = rawNetRankRight !== null
+    ? rawNetRankRight !== "0"
+    : (m?.networkLogoMoveRightOnRank ?? configOverride?.networkLogoMoveRightOnRank ?? esd.networkLogoMoveRightOnRank ?? sd.networkLogoMoveRightOnRank ?? false)
   // logoAnchor arriva da `resolveLogoFitGeometry` (catena unica con il
   // best-fit): qui restano solo le altre ancore.
   const qualityAnchor: QualityAnchor = resolveQualityAnchor({
@@ -1793,6 +1799,7 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
     networkLogo,
     networkLogoPosition,
     networkLogoStyle,
+    networkLogoMoveRightOnRank,
     logoAnchor,
     qualityAnchor,
     separateAnchor,

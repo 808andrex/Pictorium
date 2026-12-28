@@ -186,7 +186,7 @@ export function useShapeSwitch({ selectedMapping, setPendingRemove }: {
       customRatings: ed.customRatings, separateRatings: ed.separateRatings,
       badgeStyle: ed.badgeStyle, rankingBadgeStyle: ed.rankingBadgeStyle, extraBadgeStyle: ed.extraBadgeStyle,
       badgeFont: ed.badgeFont, qualityBadgeStyle: ed.qualityBadgeStyle, videoFormats: ed.videoFormats,
-      networkLogo: ed.networkLogo, networkLogoPosition: ed.networkLogoPosition, networkLogoStyle: ed.networkLogoStyle, ribbonEnabled: ed.ribbonEnabled,
+      networkLogo: ed.networkLogo, networkLogoPosition: ed.networkLogoPosition, networkLogoStyle: ed.networkLogoStyle, networkLogoMoveRightOnRank: ed.networkLogoMoveRightOnRank, ribbonEnabled: ed.ribbonEnabled,
       logoAnchor: ed.logoAnchor,
       qualityAnchor: ed.qualityAnchor,
       networkFrame: ed.networkFrame,
@@ -454,6 +454,7 @@ export function useShapeSwitch({ selectedMapping, setPendingRemove }: {
         networkLogo: ed.defaultNetworkLogo,
         networkLogoPosition: ed.defaultNetworkLogoPosition,
         networkLogoStyle: ed.defaultNetworkLogoStyle,
+        networkLogoMoveRightOnRank: ed.defaultNetworkLogoMoveRightOnRank,
         logoAnchor: ed.defaultLogoAnchor,
         qualityAnchor: ed.defaultQualityAnchor,
         networkFrame: ed.defaultNetworkFrame,
@@ -506,6 +507,7 @@ export function useShapeSwitch({ selectedMapping, setPendingRemove }: {
       ed.setNetworkLogo(resolveBadge("networkLogo") as boolean)
       ed.setNetworkLogoPosition(resolveBadge("networkLogoPosition") as typeof ed.networkLogoPosition)
       ed.setNetworkLogoStyle(resolveBadge("networkLogoStyle") as typeof ed.networkLogoStyle)
+      ed.setNetworkLogoMoveRightOnRank(resolveBadge("networkLogoMoveRightOnRank") as boolean)
       ed.setLogoAnchor(resolveBadge("logoAnchor") as typeof ed.logoAnchor)
       ed.setQualityAnchor(resolveBadge("qualityAnchor") as typeof ed.qualityAnchor)
       for (const f of BADGE_FRAME_FAMILIES) ed.setFrame(f, titleOwnFrame(f))

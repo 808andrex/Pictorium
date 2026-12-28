@@ -54,6 +54,7 @@ export function useEditorValueSetters(defaults: EditorDefaults) {
   const setNetworkLogo = useDefaultsSetter(update, "networkLogo")
   const setNetworkLogoPosition = useDefaultsSetter(update, "networkLogoPosition")
   const setNetworkLogoStyle = useDefaultsSetter(update, "networkLogoStyle")
+  const setNetworkLogoMoveRightOnRank = useDefaultsSetter(update, "networkLogoMoveRightOnRank")
   const setLogoAnchor = useDefaultsSetter(update, "logoAnchor")
   const setQualityAnchor = useDefaultsSetter(update, "qualityAnchor")
   const setFrame = useCallback(
@@ -181,7 +182,7 @@ export function useEditorValueSetters(defaults: EditorDefaults) {
   return {
     setGlobalBadges, setRankingBadges, setBadgeGenre, setBadgeYear, setBadgeGenreShort, setBadgeSkipAnimationGenre, setBadgeSecondGenre, setBadgeRating,
     setBadgeQuality, setCustomRatings, setRatingSources, setSeparateRatings, setSeparateRatingsStyle,
-    setPosterLayout, setPosterFreshScope, setPosterLayoutOthers, setNetworkLogo, setNetworkLogoPosition, setNetworkLogoStyle, setLogoAnchor,
+    setPosterLayout, setPosterFreshScope, setPosterLayoutOthers, setNetworkLogo, setNetworkLogoPosition, setNetworkLogoStyle, setNetworkLogoMoveRightOnRank, setLogoAnchor,
     setQualityAnchor, setFrame, setDefaultFrame, setSeparateAnchor, setTopBadgeAnchor, setExtraBadgeAnchor,
     setBottomAnchor, setNetworkLogoFollowTitle, setPreRelease, setRibbonSide, setRibbonEnabled,
     setPosterShape, setGradientHeight, setTopBadgeScale, setTopBadgeOffsetX, setTopBadgeOffsetY,

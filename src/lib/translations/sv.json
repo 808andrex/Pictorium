@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Spara och ange",
   "ui.spaceLater": "Senare",
   "ui.spaceBack": "Tillbaka",
-  "ui.spaceNotYours": "Inte ditt utrymme?"
+  "ui.spaceNotYours": "Inte ditt utrymme?",
+  "ui.networkLogoMoveRightOnRank": "Flytta till höger vid rankning",
+  "ui.networkLogoMoveRightOnRankHint": "När titeln har ett rankningsnummer placeras nätverkslogotypen i det övre högra hörnet på samma starthöjd."
 }

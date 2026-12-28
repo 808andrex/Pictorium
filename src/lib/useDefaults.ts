@@ -238,6 +238,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   /** Posizione del logo network di default ("auto" = specchio dinamico, "top" = angolo alto lato nastro). */
   defaultNetworkLogoPosition: NetworkLogoPosition
   defaultNetworkLogoStyle: NetworkLogoStyle
+  defaultNetworkLogoMoveRightOnRank: boolean
   defaultLogoAnchor: LogoAnchor
   defaultQualityAnchor: QualityAnchor
   /** Cornice qualità globale portrait (permille `x,y,w,h`); null = nessuna. Persistita (chiave flat `qualityFrame`). */
@@ -338,6 +339,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   /** Posizione del logo network del poster in editing. */
   networkLogoPosition: NetworkLogoPosition
   networkLogoStyle: NetworkLogoStyle
+  networkLogoMoveRightOnRank: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** Cornice qualità permille `x,y,w,h` (portrait); null = eredita; "0" = none. */
@@ -529,6 +531,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   defaultNetworkLogo: true,
   defaultNetworkLogoPosition: "auto",
   defaultNetworkLogoStyle: "logo",
+  defaultNetworkLogoMoveRightOnRank: false,
   defaultLogoAnchor: "auto",
   defaultQualityAnchor: "auto",
   defaultQualityFrame: null,
@@ -595,6 +598,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   networkLogo: true,
   networkLogoPosition: "auto",
   networkLogoStyle: "logo",
+  networkLogoMoveRightOnRank: false,
   logoAnchor: "auto",
   qualityAnchor: "auto",
   qualityFrame: null,
@@ -878,6 +882,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   defaultNetworkLogo?: boolean
   defaultNetworkLogoPosition?: NetworkLogoPosition
   defaultNetworkLogoStyle?: NetworkLogoStyle
+  defaultNetworkLogoMoveRightOnRank?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   defaultSeparateAnchor?: SeparateAnchor
@@ -887,6 +892,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   defaultNetworkLogoFollowTitle?: boolean
   networkLogoPosition?: NetworkLogoPosition
   networkLogoStyle?: NetworkLogoStyle
+  networkLogoMoveRightOnRank?: boolean
   logoAnchor?: LogoAnchor
   qualityAnchor?: QualityAnchor
   qualityFrame?: string | null
@@ -1374,6 +1380,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     defaultNetworkLogoStyle: isNetworkLogoStyle(d.defaultNetworkLogoStyle)
       ? d.defaultNetworkLogoStyle
       : (isNetworkLogoStyle(d.networkLogoStyle) ? d.networkLogoStyle : "logo"),
+    defaultNetworkLogoMoveRightOnRank: d.defaultNetworkLogoMoveRightOnRank ?? d.networkLogoMoveRightOnRank ?? false,
     defaultLogoAnchor: isLogoAnchor(d.defaultLogoAnchor)
       ? d.defaultLogoAnchor
       : (isLogoAnchor(d.logoAnchor) ? d.logoAnchor : "auto"),
@@ -1479,6 +1486,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     networkLogoStyle: isNetworkLogoStyle(d.networkLogoStyle)
       ? d.networkLogoStyle
       : (isNetworkLogoStyle(d.defaultNetworkLogoStyle) ? d.defaultNetworkLogoStyle : "logo"),
+    networkLogoMoveRightOnRank: d.networkLogoMoveRightOnRank ?? d.defaultNetworkLogoMoveRightOnRank ?? false,
     logoAnchor: isLogoAnchor(d.logoAnchor)
       ? d.logoAnchor
       : (isLogoAnchor(d.defaultLogoAnchor) ? d.defaultLogoAnchor : "auto"),
@@ -1710,6 +1718,7 @@ export function defaultsToPayload(d: DefaultsState): Record<string, unknown> {
     networkLogo: d.defaultNetworkLogo,
     networkLogoPosition: d.defaultNetworkLogoPosition,
     networkLogoStyle: d.defaultNetworkLogoStyle,
+    networkLogoMoveRightOnRank: d.defaultNetworkLogoMoveRightOnRank,
     logoAnchor: d.defaultLogoAnchor,
     qualityAnchor: d.defaultQualityAnchor,
     // Sempre emesse (PUT fa merge): null = nessuna cornice, chiave rimossa dallo storage.

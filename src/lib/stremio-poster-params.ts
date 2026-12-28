@@ -153,6 +153,7 @@ export interface StremioPosterParamsInput {
    */
   readonly networkLogoPosition?: import("@/lib/types").NetworkLogoPosition
   readonly networkLogoStyle?: import("@/lib/types").NetworkLogoStyle
+  readonly networkLogoMoveRightOnRank?: boolean
   readonly logoAnchor?: import("@/lib/logo-layout").LogoAnchor
   readonly qualityAnchor?: import("@/lib/badge-anchor").QualityAnchor
   /** `nfr`/`qfr` (cornici permille, per shape): emessi solo quando impostati. */
@@ -574,6 +575,7 @@ export function buildStremioPosterSearchParams(input: StremioPosterParamsInput):
     params.set("netPos", input.networkLogoPosition)
   }
   if (input.networkLogoStyle === "icon") params.set("netStyle", "icon")
+  if (input.networkLogoMoveRightOnRank === true) params.set("netRankRight", "1")
   if (input.preRelease) params.set("pre", "1")
   const preFx = preEffectsParam(input.preEffects)
   if (preFx) params.set("prefx", preFx)

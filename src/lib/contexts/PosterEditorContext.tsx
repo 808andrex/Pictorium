@@ -87,7 +87,7 @@ export function PosterEditorProvider({
   } = useEditorPerTitleBadges()
 
   const {
-    globalBadges, rankingBadges, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoFollowTitle, preRelease, ribbonSide, ribbonEnabled, posterShape, logoAlign,
+    globalBadges, rankingBadges, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, networkLogoFollowTitle, preRelease, ribbonSide, ribbonEnabled, posterShape, logoAlign,
     logoAnchor,
     qualityAnchor,
     networkFrame,
@@ -204,7 +204,7 @@ export function PosterEditorProvider({
   const {
     setGlobalBadges, setRankingBadges, setBadgeGenre, setBadgeYear, setBadgeGenreShort, setBadgeSkipAnimationGenre, setBadgeSecondGenre, setBadgeRating,
     setBadgeQuality, setCustomRatings, setRatingSources, setSeparateRatings, setSeparateRatingsStyle,
-    setPosterLayout, setPosterFreshScope, setPosterLayoutOthers, setNetworkLogo, setNetworkLogoPosition, setNetworkLogoStyle, setLogoAnchor,
+    setPosterLayout, setPosterFreshScope, setPosterLayoutOthers, setNetworkLogo, setNetworkLogoPosition, setNetworkLogoStyle, setNetworkLogoMoveRightOnRank, setLogoAnchor,
     setQualityAnchor, setFrame, setDefaultFrame, setSeparateAnchor, setTopBadgeAnchor, setExtraBadgeAnchor,
     setBottomAnchor, setNetworkLogoFollowTitle, setPreRelease, setRibbonSide, setRibbonEnabled,
     setPosterShape, setGradientHeight, setTopBadgeScale, setTopBadgeOffsetX, setTopBadgeOffsetY,
@@ -326,6 +326,7 @@ export function PosterEditorProvider({
       setNetworkLogo,
       networkLogoPosition,
       networkLogoStyle,
+      networkLogoMoveRightOnRank,
       logoAnchor,
       qualityAnchor,
       networkFrame,
@@ -359,6 +360,7 @@ export function PosterEditorProvider({
       bottomAnchor,
       setNetworkLogoPosition,
       setNetworkLogoStyle,
+      setNetworkLogoMoveRightOnRank,
       setLogoAnchor,
       setQualityAnchor,
       setFrame,
@@ -832,6 +834,7 @@ export function PosterEditorProvider({
       networkLogo, setNetworkLogo,
       networkLogoPosition, setNetworkLogoPosition,
       networkLogoStyle, setNetworkLogoStyle,
+      networkLogoMoveRightOnRank, setNetworkLogoMoveRightOnRank,
       logoAnchor,
       setLogoAnchor,
       qualityAnchor,

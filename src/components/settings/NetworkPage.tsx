@@ -70,6 +70,7 @@ export function NetworkPage({ shape, demoMedia, previewFamily, onPreviewFamilyCh
   const [scale, setScale] = scoped("networkLogoScale", ed.defaultNetworkLogoScale, ed.setDefaultNetworkLogoScale)
   const [flatX, setX] = scoped("networkLogoOffsetX", ed.defaultNetworkLogoOffsetX, ed.setDefaultNetworkLogoOffsetX)
   const [flatY, setY] = scoped("networkLogoOffsetY", ed.defaultNetworkLogoOffsetY, ed.setDefaultNetworkLogoOffsetY)
+  const [moveRightOnRank, setMoveRightOnRank] = scoped("networkLogoMoveRightOnRank", ed.defaultNetworkLogoMoveRightOnRank, ed.setDefaultNetworkLogoMoveRightOnRank)
   const placed = !isOnlySceneLayouts(layout, layoutOthers)
   const follow = useNetworkFollow({ shape, enabled: false, target: { previewShape: shape, demoMedia, previewFamily } })
   // Horizontal posters read their own coordinates: the vertical ones never apply there.
@@ -155,6 +156,13 @@ export function NetworkPage({ shape, demoMedia, previewFamily, onPreviewFamilyCh
             onReset={geometry.resetNetworkGroup}
             {...onStage.props}
           />
+          <div className="mt-5">
+            <Group>
+              <Row label={t("ui.networkLogoMoveRightOnRank")} hint={t("ui.networkLogoMoveRightOnRankHint")}>
+                <Toggle value={moveRightOnRank} onChange={setMoveRightOnRank} label={t("ui.networkLogoMoveRightOnRank")} />
+              </Row>
+            </Group>
+          </div>
         </div>
       )}
     </div>

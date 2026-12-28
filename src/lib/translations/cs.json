@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Uložit a vstoupit",
   "ui.spaceLater": "Později",
   "ui.spaceBack": "Zpět",
-  "ui.spaceNotYours": "Není to váš prostor?"
+  "ui.spaceNotYours": "Není to váš prostor?",
+  "ui.networkLogoMoveRightOnRank": "Přesunout doprava při žebříčku",
+  "ui.networkLogoMoveRightOnRankHint": "Pokud má titul číslo v žebříčku, umístí logo sítě do pravého horního rohu ve stejné počáteční výšce."
 }

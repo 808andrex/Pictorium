@@ -118,7 +118,7 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
     tvType, tvStatus, releaseDate, firstAirDate,
     lastAirDate, seasonCount, nextEpisodeAirDate, nextEpisodeSeason, nextEpisodeNumber, numberOfEpisodes, originCountries, genreIds,
     wikidataResult, tmdbKeywords, locale, t,
-    qLabel, queryExtra, qNetLogo, networkLogo, networkLogoPosition: requestedNetworkPosition = "auto", networkLogoStyle = "logo", logoAnchor = "auto", qualityAnchor = "auto", separateAnchor = "auto", topBadgeAnchor = "auto", extraBadgeAnchor = "auto", bottomAnchor = "auto", networkLogoFollowTitle, networkFixedX, networkFixedY, onNetworkGeometry, onBadgeGeometry, badgeItemTransforms, onAccentMeta, sd, accentOverride, imdbTop250, whatsonFeatures,
+    qLabel, queryExtra, qNetLogo, networkLogo, networkLogoPosition: requestedNetworkPosition = "auto", networkLogoStyle = "logo", networkLogoMoveRightOnRank = false, logoAnchor = "auto", qualityAnchor = "auto", separateAnchor = "auto", topBadgeAnchor = "auto", extraBadgeAnchor = "auto", bottomAnchor = "auto", networkLogoFollowTitle, networkFixedX, networkFixedY, onNetworkGeometry, onBadgeGeometry, badgeItemTransforms, onAccentMeta, sd, accentOverride, imdbTop250, whatsonFeatures,
     logoSrc, backdropSrc, analysisKey,
     preRelease = false,
     preEffects = PRE_EFFECTS_DEFAULT,
@@ -1144,7 +1144,7 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
   const landscapeSharedTopLine =
     isLandscape && !!networkLogoForLayout && !isFixedNetwork && !!safeQualityBadgeResult && !isFresh && !isCard
   // Fresh/Card: il mark provider riusa il bitmap raw nella colonna meta / sotto il rank (sotto).
-  ;({ netAnchoredRight, netGeo, netTopLeftBottom } = await placeNetworkLogo({ ...input, networkLogoOffsetX, networkLogoOffsetY }, { networkFrame: netFrame, CH, CW, displaced, effComingSoonSide, finalRankBadge, finalRankLeft, finalRankTop, genreOnTop, isCard, isFixedNetwork, isFresh, isLandscape, isLandscapeLeft, landscapeSharedTopLine, logoResult, logoTopAnchored, netAnchoredRight, netForceTop, netGeo, netShadowPad, netTopLeftBottom, networkLogoForLayout, networkLogoPosition, networkManual, pushFam, ribbonLayout, safeComingSoonResult, showComingSoon, topAnchorRankRect, topBadge, topBadgeStyle, topCenterRect }))
+  ;({ netAnchoredRight, netGeo, netTopLeftBottom } = await placeNetworkLogo({ ...input, networkLogoMoveRightOnRank, networkLogoOffsetX, networkLogoOffsetY }, { networkFrame: netFrame, CH, CW, displaced, effComingSoonSide, finalRankBadge, finalRankLeft, finalRankTop, genreOnTop, isCard, isFixedNetwork, isFresh, isLandscape, isLandscapeLeft, landscapeSharedTopLine, logoResult, logoTopAnchored, netAnchoredRight, netForceTop, netGeo, netShadowPad, netTopLeftBottom, networkLogoForLayout, networkLogoPosition, networkManual, pushFam, ribbonLayout, safeComingSoonResult, showComingSoon, topAnchorRankRect, topBadge, topBadgeStyle, topCenterRect }))
   onNetworkGeometry?.(netGeo)
   if (netGeo) {
     badgeGeo.network = { top: netGeo.top, left: netGeo.left, w: netGeo.w, h: netGeo.h }

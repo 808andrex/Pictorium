@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Kaydet ve gir",
   "ui.spaceLater": "Sonra",
   "ui.spaceBack": "Geri",
-  "ui.spaceNotYours": "Alanınız değil mi?"
+  "ui.spaceNotYours": "Alanınız değil mi?",
+  "ui.networkLogoMoveRightOnRank": "Sıralama varken sağa taşı",
+  "ui.networkLogoMoveRightOnRankHint": "Başlıkta sıralama numarası olduğunda Ağ logosunu aynı başlangıç yüksekliğinde sağ üst köşeye yerleştirir."
 }

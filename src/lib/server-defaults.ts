@@ -114,6 +114,7 @@ export interface LandscapeServerDefaults extends BadgeGeometryFields<number, num
   /** Network logo placement ("auto" = dynamic mirror, "top" = ribbon-side corner). */
   networkLogoPosition?: import("@/lib/types").NetworkLogoPosition
   networkLogoStyle?: import("@/lib/types").NetworkLogoStyle
+  networkLogoMoveRightOnRank?: boolean
   /** Overflow badge Auto per forma (assente = segue il flat, che vale "move"). */
   badgeOverflow?: "move" | "hide"
   /** Icone "Dove guardare" per forma, 1..6 (assente = segue il flat). */
@@ -309,6 +310,7 @@ export interface ServerDefaults extends BadgeGeometryFields<number, number | nul
   /** Posizione del logo network ("auto" = specchio dinamico, "top" = angolo alto lato nastro). */
   networkLogoPosition?: import("@/lib/types").NetworkLogoPosition
   networkLogoStyle?: import("@/lib/types").NetworkLogoStyle
+  networkLogoMoveRightOnRank?: boolean
   logoAnchor?: import("@/lib/types").LogoAnchor
   qualityAnchor?: import("@/lib/types").QualityAnchor
   separateAnchor?: import("@/lib/types").SeparateAnchor

@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Lưu và vào",
   "ui.spaceLater": "Để sau",
   "ui.spaceBack": "Quay lại",
-  "ui.spaceNotYours": "Không phải không gian của bạn?"
+  "ui.spaceNotYours": "Không phải không gian của bạn?",
+  "ui.networkLogoMoveRightOnRank": "Chuyển sang phải khi có xếp hạng",
+  "ui.networkLogoMoveRightOnRankHint": "Khi tiêu đề có số xếp hạng, đặt logo nhà đài ở góc trên bên phải cùng chiều cao ban đầu."
 }

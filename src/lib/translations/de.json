@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Speichern und betreten",
   "ui.spaceLater": "Später",
   "ui.spaceBack": "Zurück",
-  "ui.spaceNotYours": "Nicht dein Bereich?"
+  "ui.spaceNotYours": "Nicht dein Bereich?",
+  "ui.networkLogoMoveRightOnRank": "Bei Ranking nach rechts verschieben",
+  "ui.networkLogoMoveRightOnRankHint": "Wenn der Titel eine Ranking-Nummer hat, wird das Netzwerk-Logo oben rechts auf derselben Ausgangshöhe platziert."
 }

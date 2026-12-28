@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "שמירה וכניסה",
   "ui.spaceLater": "מאוחר יותר",
   "ui.spaceBack": "חזרה",
-  "ui.spaceNotYours": "זה לא המרחב שלך?"
+  "ui.spaceNotYours": "זה לא המרחב שלך?",
+  "ui.networkLogoMoveRightOnRank": "הזז לימין כשיש דירוג",
+  "ui.networkLogoMoveRightOnRankHint": "כאשר לכותרת יש מספר דירוג, ממקם את לוגו הרשת בפינה הימנית העליונה באותו גובה התחלתי."
 }

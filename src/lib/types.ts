@@ -284,6 +284,8 @@ export interface Mapping extends BadgeGeometryFields<number | null>, FrameFields
    * = eredita (mai adattivi impliciti).
    */
   networkLogoFollowTitle?: boolean | null
+  /** Move network logo to top-right when the title has a rank badge (default false). */
+  networkLogoMoveRightOnRank?: boolean | null
   backdropPath?: string | null
   backdropScale?: number | null
   backdropOffsetX?: number | null
@@ -464,6 +466,7 @@ export interface Mapping extends BadgeGeometryFields<number | null>, FrameFields
   /** Posizione del logo network ("auto" = specchio dinamico, "top" = angolo alto lato nastro). */
   networkLogoPosition?: NetworkLogoPosition | null
   networkLogoStyle?: NetworkLogoStyle | null
+  networkLogoMoveRightOnRank?: boolean | null
   logoAnchor?: LogoAnchor | null
   qualityAnchor?: QualityAnchor | null
   separateAnchor?: SeparateAnchor | null
@@ -573,6 +576,8 @@ export interface LandscapeSettings extends BadgeGeometryFields<number | null> {
   qualityGroupLayout?: QualityGroupLayout | null
   /** Il network segue il titolo (default true). False + nox/noy = assoluta landscape. Null/assente = eredita. */
   networkLogoFollowTitle?: boolean | null
+  /** Move network logo to top-right when the title has a rank badge (default false). */
+  networkLogoMoveRightOnRank?: boolean | null
   gradientHeight?: number | null
   blurEnabled?: boolean | null
   blurIntensity?: number | null
@@ -635,6 +640,7 @@ export interface LandscapeSettings extends BadgeGeometryFields<number | null> {
   /** Ancoraggio logo network ("auto" = specchio dinamico). */
   networkLogoPosition?: NetworkLogoPosition | null
   networkLogoStyle?: NetworkLogoStyle | null
+  networkLogoMoveRightOnRank?: boolean | null
   logoAnchor?: LogoAnchor | null
   qualityAnchor?: QualityAnchor | null
   separateAnchor?: SeparateAnchor | null
@@ -772,6 +778,7 @@ export function effectiveMappingForShape(mapping: Mapping | null, shape: PosterS
     networkLogo: l.networkLogo ?? mapping.networkLogo,
     networkLogoPosition: l.networkLogoPosition ?? mapping.networkLogoPosition,
     networkLogoStyle: l.networkLogoStyle ?? mapping.networkLogoStyle,
+    networkLogoMoveRightOnRank: l.networkLogoMoveRightOnRank ?? mapping.networkLogoMoveRightOnRank,
     logoAnchor: l.logoAnchor ?? mapping.logoAnchor,
     qualityAnchor: l.qualityAnchor ?? mapping.qualityAnchor,
     separateAnchor: l.separateAnchor ?? mapping.separateAnchor,

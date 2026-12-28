@@ -237,6 +237,7 @@ export interface PosterEditorCtx {
   bottomAnchor: BottomAnchor
   setNetworkLogoPosition: (v: NetworkLogoPosition | ((prev: NetworkLogoPosition) => NetworkLogoPosition)) => void
   setNetworkLogoStyle: (v: NetworkLogoStyle | ((prev: NetworkLogoStyle) => NetworkLogoStyle)) => void
+  setNetworkLogoMoveRightOnRank: (v: boolean | ((prev: boolean) => boolean)) => void
   setLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   /** Bozza per-title di una famiglia cornice (chiave = BADGE_FRAME_REGISTRY[family].key). */

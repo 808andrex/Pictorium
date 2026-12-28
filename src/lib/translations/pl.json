@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Zapisz i wejdź",
   "ui.spaceLater": "Później",
   "ui.spaceBack": "Wstecz",
-  "ui.spaceNotYours": "To nie twoja przestrzeń?"
+  "ui.spaceNotYours": "To nie twoja przestrzeń?",
+  "ui.networkLogoMoveRightOnRank": "Przenieś w prawo przy rankingu",
+  "ui.networkLogoMoveRightOnRankHint": "Gdy tytuł ma numer w rankingu, umieszcza logo sieci w prawym górnym rogu na tej samej początkowej wysokości."
 }

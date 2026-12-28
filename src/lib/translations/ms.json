@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Simpan dan masuk",
   "ui.spaceLater": "Kemudian",
   "ui.spaceBack": "Kembali",
-  "ui.spaceNotYours": "Bukan ruang anda?"
+  "ui.spaceNotYours": "Bukan ruang anda?",
+  "ui.networkLogoMoveRightOnRank": "Alih ke kanan apabila berperingkat",
+  "ui.networkLogoMoveRightOnRankHint": "Apabila tajuk mempunyai nombor kedudukan, letakkan logo rangkaian di penjuru kanan atas pada ketinggian awal yang sama."
 }

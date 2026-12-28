@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Salvează și intră",
   "ui.spaceLater": "Mai târziu",
   "ui.spaceBack": "Înapoi",
-  "ui.spaceNotYours": "Nu este spațiul tău?"
+  "ui.spaceNotYours": "Nu este spațiul tău?",
+  "ui.networkLogoMoveRightOnRank": "Mută în dreapta când are clasament",
+  "ui.networkLogoMoveRightOnRankHint": "Când titlul are un număr de clasament, plasează logo-ul rețelei în colțul din dreapta sus la aceeași înălțime inițială."
 }

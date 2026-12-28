@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "保存して入る",
   "ui.spaceLater": "後で",
   "ui.spaceBack": "戻る",
-  "ui.spaceNotYours": "あなたのスペースではありませんか？"
+  "ui.spaceNotYours": "あなたのスペースではありませんか？",
+  "ui.networkLogoMoveRightOnRank": "ランキング時に右へ移動",
+  "ui.networkLogoMoveRightOnRankHint": "タイトルにランキング番号がある場合、ネットワークロゴを同じ初期高さの右上に配置します。"
 }

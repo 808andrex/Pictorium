@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "Guardar y entrar",
   "ui.spaceLater": "Más tarde",
   "ui.spaceBack": "Atrás",
-  "ui.spaceNotYours": "¿No es tu espacio?"
+  "ui.spaceNotYours": "¿No es tu espacio?",
+  "ui.networkLogoMoveRightOnRank": "Mover a la derecha cuando hay ranking",
+  "ui.networkLogoMoveRightOnRankHint": "Cuando el título tiene número de ranking, coloca el logo de Network en la esquina superior derecha a la misma altura inicial."
 }

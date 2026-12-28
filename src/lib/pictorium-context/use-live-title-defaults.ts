@@ -60,6 +60,7 @@ export type UseLiveTitleDefaultsEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogoOffsetY"
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
+  | "defaultNetworkLogoMoveRightOnRank"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -133,6 +134,7 @@ export type UseLiveTitleDefaultsEditor = Pick<PosterEditorCtx,
   | "setNetworkLogoOffsetY"
   | "setNetworkLogoPosition"
   | "setNetworkLogoStyle"
+  | "setNetworkLogoMoveRightOnRank"
   | "setNetworkLogoScale"
   | "setPosterFreshScope"
   | "setPosterLayoutOthers"
@@ -216,6 +218,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     defaultNetworkLogoOffsetY,
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
+    defaultNetworkLogoMoveRightOnRank,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -289,6 +292,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     setNetworkLogoOffsetY,
     setNetworkLogoPosition,
     setNetworkLogoStyle,
+    setNetworkLogoMoveRightOnRank,
     setNetworkLogoScale,
     setPosterFreshScope,
     setPosterLayoutOthers,
@@ -347,7 +351,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
       posterLayout: defaultPosterLayout,
       posterFreshScope: defaultPosterFreshScope,
       posterLayoutOthers: defaultPosterLayoutOthers,
-      networkLogo: defaultNetworkLogo, networkLogoPosition: defaultNetworkLogoPosition, networkLogoStyle: defaultNetworkLogoStyle, networkLogoFollowTitle: defaultNetworkLogoFollowTitle, preRelease: defaultPreRelease, ribbonSide: defaultRibbonSide, ribbonEnabled: defaultRibbonEnabled, posterShape: defaultPosterShape,
+      networkLogo: defaultNetworkLogo, networkLogoPosition: defaultNetworkLogoPosition, networkLogoStyle: defaultNetworkLogoStyle, networkLogoMoveRightOnRank: defaultNetworkLogoMoveRightOnRank, networkLogoFollowTitle: defaultNetworkLogoFollowTitle, preRelease: defaultPreRelease, ribbonSide: defaultRibbonSide, ribbonEnabled: defaultRibbonEnabled, posterShape: defaultPosterShape,
       logoAnchor: defaultLogoAnchor,
       qualityAnchor: defaultQualityAnchor,
       separateAnchor: defaultSeparateAnchor,
@@ -499,6 +503,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     if (changed("networkLogo")) setNetworkLogo(cur.networkLogo as boolean)
     if (changed("networkLogoPosition")) setNetworkLogoPosition(cur.networkLogoPosition as NetworkLogoPosition)
     if (changed("networkLogoStyle")) setNetworkLogoStyle(cur.networkLogoStyle as NetworkLogoStyle)
+    if (changed("networkLogoMoveRightOnRank")) setNetworkLogoMoveRightOnRank(cur.networkLogoMoveRightOnRank as boolean)
     if (changed("logoAnchor")) setLogoAnchor(cur.logoAnchor as LogoAnchor)
     if (changed("qualityAnchor")) setQualityAnchor(cur.qualityAnchor as QualityAnchor)
     if (changed("separateAnchor")) setSeparateAnchor(cur.separateAnchor as SeparateAnchor)

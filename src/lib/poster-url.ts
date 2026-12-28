@@ -176,6 +176,7 @@ interface BadgeParams {
   /** Ancoraggio orizzontale del logo network (preview WYSIWYG, sempre esplicito). */
   networkLogoPosition?: NetworkLogoPosition
   networkLogoStyle?: NetworkLogoStyle
+  networkLogoMoveRightOnRank?: boolean
   /** Cornice `qfr` (permille, portrait). `null` = esplicito "nessuna"; undefined = non emesso. */
   qualityFrame?: BadgeFrame | null
   /** Cornice `nfr` (permille, shape aperta). `null` = esplicito "nessuna"; undefined = non emesso. */
@@ -467,6 +468,7 @@ export function buildUrlPattern(bp: BadgeParams & {
     networkLogo: bp.networkLogo,
     networkLogoPosition: bp.networkLogoPosition,
     networkLogoStyle: bp.networkLogoStyle,
+    networkLogoMoveRightOnRank: bp.networkLogoMoveRightOnRank,
     logoAnchor: bp.logoAnchor,
     qualityAnchor: bp.qualityAnchor,
     separateAnchor: bp.separateAnchor,
@@ -727,6 +729,9 @@ export function buildPreviewUrl(ps: PosterState, bp: BadgeParams, configToken?: 
   // posizione forzata scavalcerebbe lo stato editor (desync WYSIWYG).
   params.push(`netPos=${isNetworkLogoPosition(bp.networkLogoPosition) ? bp.networkLogoPosition : "auto"}`)
   if (isNetworkLogoStyle(bp.networkLogoStyle)) params.push(`netStyle=${bp.networkLogoStyle}`)
+  if (bp.networkLogoMoveRightOnRank !== undefined) {
+    params.push(`netRankRight=${bp.networkLogoMoveRightOnRank ? "1" : "0"}`)
+  }
   params.push(`lanc=${bp.logoAnchor ?? "auto"}`)
   params.push(`qanc=${bp.qualityAnchor ?? "auto"}`)
   // Cornice: emessa esplicita quando il chiamante la imposta (`null` = "0"
@@ -1380,6 +1385,7 @@ export function buildDefaultsPreviewUrl(bp: DefaultsPreviewParams): string {
   params.push(`netPos=${isNetworkLogoPosition(landNetPos) ? landNetPos : "auto"}`)
   const landNetStyle = pick(land.networkLogoStyle ?? undefined, bp.defaultNetworkLogoStyle)
   if (isNetworkLogoStyle(landNetStyle)) params.push(`netStyle=${landNetStyle}`)
+  params.push(`netRankRight=${pick(land.networkLogoMoveRightOnRank ?? undefined, bp.defaultNetworkLogoMoveRightOnRank) === true ? "1" : "0"}`)
   params.push(`lanc=${pick(land.logoAnchor ?? undefined, bp.defaultLogoAnchor) ?? "auto"}`)
   params.push(`qanc=${pick(land.qualityAnchor ?? undefined, bp.defaultQualityAnchor) ?? "auto"}`)
   params.push(`sepanc=${pick(land.separateAnchor ?? undefined, bp.defaultSeparateAnchor) ?? "auto"}`)

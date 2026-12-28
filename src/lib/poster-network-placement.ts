@@ -17,6 +17,7 @@ import type { ComingSoonRibbonLayout } from "./svg-badge"
 export type PlaceNetworkLogoEditor = Pick<GenerationInput,
   | "networkFixedX"
   | "networkFixedY"
+  | "networkLogoMoveRightOnRank"
   | "networkLogoOffsetX"
   | "networkLogoOffsetY"
   | "rankingBadgeStyle"
@@ -63,6 +64,7 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
   const {
     networkFixedX,
     networkFixedY,
+    networkLogoMoveRightOnRank,
     networkLogoOffsetX,
     networkLogoOffsetY,
     rankingBadgeStyle,
@@ -162,6 +164,14 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
         return box
       }
 
+      const moveRightOnRank =
+        networkLogoMoveRightOnRank === true &&
+        !networkFrame &&
+        !isFixedNetwork &&
+        topBadge?.type === "rank" &&
+        !!finalRankBadge &&
+        (networkLogoPosition === "auto" || networkLogoPosition === "tl" || networkLogoPosition === "top")
+
       if (networkFrame) {
         // Cornice `nfr` (vince su coordinate fisse/ancora/offset/shift): il
         // contenuto riempie la cornice (anche ingrandendo, tetto maxUpscale della
@@ -186,6 +196,15 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
         // ancorata top-left (fittedRaw invariato qui).
         top = networkFixedY as number
         left = networkFixedX as number
+      } else if (moveRightOnRank) {
+        // Opt-in: when ranked, place Network logo at the top-right corner
+        // at the exact same vertical height (netPadY) and lateral margin
+        // (netPadX from right edge) as unranked top-left.
+        top = comingSoonRightOccupied ? comingSoonRightBottom + gap : netPadY
+        left = rightAnchoredLeft
+        fittedRaw = await shrinkToAvoidRank(fittedRaw, top, left)
+        netAnchoredRight = true
+        netTopLeftBottom = null
       } else if (netForceTop) {
         // Angolo superiore, lato del nastro EFFETTIVO (reso, non impostato):
         // solo con nastro rank/preset o Coming Soon a destra va a destra,
@@ -200,7 +219,7 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
         const csExtent = ribbonLayout ? ribbonLayout.extent : 0
         const csOnSide = showComingSoon && !!ribbonLayout && !!safeComingSoonResult &&
           (sideRight ? effComingSoonSide === "right" : effComingSoonSide !== "right")
-        if (networkManual) {
+        if (networkManual && !moveRightOnRank) {
           // Ancora manuale: angolo + offset, nessuno scalino/shrink/cambio lato
           // (ribbon, Coming Soon, rank e logo non lo spostano). Il fondo finale
           // alimenta la qualità auto più sotto.
@@ -426,7 +445,7 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
       // finale) lo copre, scende SOTTO il logo — il logo non si muove mai.
       // Mai in modalità fissa (coordinate assolute volute dall'utente) e mai
       // senza ancora (percorso storico invariato).
-      if (logoTopAnchored && logoResult && !isFixedNetwork && !networkManual) {
+      if (logoTopAnchored && logoResult && !isFixedNetwork && !networkManual && !moveRightOnRank) {
         const netL = left + networkLogoOffsetX
         const netT = top + networkLogoOffsetY + NETWORK_LOGO_SHIFT_Y
         if (rectsOverlap({ left: netL, top: netT, w: fittedRaw.w, h: fittedRaw.h }, logoResult, 6)) {
@@ -441,7 +460,7 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
       // di lui; il rank non si muove mai, mai in modalità fissa. Se copre anche
       // il logo titolo, scende sotto il logo (due passate: le discese sono solo
       // verso il basso). Il fondo alimenta lo stacking qualità come gli altri rami.
-      if (topAnchorRankRect && !isFixedNetwork && !networkManual) {
+      if (topAnchorRankRect && !isFixedNetwork && !networkManual && !moveRightOnRank) {
         const dropBlockers = [topAnchorRankRect, ...(logoResult ? [logoResult] : [])]
         let droppedBelowRank = false
         for (let pass = 0; pass < 2; pass++) {
@@ -483,7 +502,7 @@ export async function placeNetworkLogo(ed: PlaceNetworkLogoEditor, p: PlaceNetwo
         // qualità non sposta mai il network.
         netTopLeftBottom = finalNetTop + fittedRaw.h
       }
-      if (networkManual) {
+      if (networkManual && !moveRightOnRank) {
         // Ancora manuale: il fondo FINALE (offset inclusi) alimenta lo stacking
         // della qualità auto a sinistra; a destra non c'è nulla da impilare.
         netTopLeftBottom = networkLogoPosition === "tl" ? finalNetTop + fittedRaw.h : null

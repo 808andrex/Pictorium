@@ -1832,5 +1832,7 @@
   "ui.spaceSaveAndEnter": "저장하고 입장",
   "ui.spaceLater": "나중에",
   "ui.spaceBack": "뒤로",
-  "ui.spaceNotYours": "내 공간이 아니신가요?"
+  "ui.spaceNotYours": "내 공간이 아니신가요?",
+  "ui.networkLogoMoveRightOnRank": "순위 표시 시 오른쪽으로 이동",
+  "ui.networkLogoMoveRightOnRankHint": "제목에 순위 번호가 있을 때 네트워크 로고를 같은 초기 높이의 오른쪽 상단에 배치합니다."
 }
