@@ -120,6 +120,7 @@ export interface PosterSaveDeps {
   defaultNetworkLogo?: boolean
   defaultNetworkLogoPosition?: NetworkLogoPosition
   defaultNetworkLogoStyle?: NetworkLogoStyle
+  defaultNetworkLogoMoveRightOnRank?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   defaultSeparateAnchor?: SeparateAnchor

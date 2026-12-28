@@ -982,6 +982,7 @@ export interface DefaultsPreviewParams {
   defaultNetworkLogo?: boolean
   defaultNetworkLogoPosition?: NetworkLogoPosition
   defaultNetworkLogoStyle?: NetworkLogoStyle
+  defaultNetworkLogoMoveRightOnRank?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   /** Cornice qualità globale permille (portrait); null/assente = nessuna (come Stremio via `sd`). */

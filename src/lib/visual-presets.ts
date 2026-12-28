@@ -210,7 +210,7 @@ export const visualPresetValuesSchema = z.object({
   // Stile separati aggiunto dopo: default("column") per non invalidare i preset salvati.
   defaultSeparateRatingsStyle: z.enum(SEPARATE_RATINGS_STYLES).default("column"),
   defaultNetworkLogoScale: scale, defaultNetworkLogoOffsetX: offset, defaultNetworkLogoOffsetY: offset,
-  defaultNetworkLogo: z.boolean(), defaultNetworkLogoPosition: z.enum(NETWORK_LOGO_POSITIONS), defaultNetworkLogoStyle: z.enum(NETWORK_LOGO_STYLES).default("logo"), defaultPreRelease: z.boolean(),
+  defaultNetworkLogo: z.boolean(), defaultNetworkLogoPosition: z.enum(NETWORK_LOGO_POSITIONS), defaultNetworkLogoStyle: z.enum(NETWORK_LOGO_STYLES).default("logo"), defaultNetworkLogoMoveRightOnRank: z.boolean().optional(), defaultPreRelease: z.boolean(),
   defaultLogoAnchor: z.enum(LOGO_ANCHORS).optional(),
   defaultQualityAnchor: z.enum(QUALITY_ANCHORS).optional(),
   // Cornice qualità globale portrait (come le ancore: chiave default* nel preset).

@@ -586,6 +586,8 @@ export interface PosterEditorCtx {
   defaultBottomAnchor: BottomAnchor
   setDefaultNetworkLogoPosition: (v: NetworkLogoPosition | ((prev: NetworkLogoPosition) => NetworkLogoPosition)) => void
   setDefaultNetworkLogoStyle: (v: NetworkLogoStyle | ((prev: NetworkLogoStyle) => NetworkLogoStyle)) => void
+  defaultNetworkLogoMoveRightOnRank: boolean
+  setDefaultNetworkLogoMoveRightOnRank: (v: boolean | ((prev: boolean) => boolean)) => void
   setDefaultLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setDefaultQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   setDefaultSeparateAnchor: (v: SeparateAnchor | ((prev: SeparateAnchor) => SeparateAnchor)) => void
