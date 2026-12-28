@@ -31,6 +31,10 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
   | "defaultNetworkLogoMoveRightOnRank"
+  | "defaultTheatricalInTheaters"
+  | "defaultTheatricalUpcoming"
+  | "defaultTheatricalStremioPill"
+  | "defaultTheatricalSeriesPremiere"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
   | "defaultPosterLayout"
@@ -55,6 +59,10 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "setNetworkLogoPosition"
   | "setNetworkLogoStyle"
   | "setNetworkLogoMoveRightOnRank"
+  | "setTheatricalInTheaters"
+  | "setTheatricalUpcoming"
+  | "setTheatricalStremioPill"
+  | "setTheatricalSeriesPremiere"
   | "setQualityAnchor"
   | "setFrame"
   | "setSeparateAnchor"
@@ -95,6 +103,10 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
     defaultNetworkLogoMoveRightOnRank,
+    defaultTheatricalInTheaters,
+    defaultTheatricalUpcoming,
+    defaultTheatricalStremioPill,
+    defaultTheatricalSeriesPremiere,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
     defaultPosterLayout,
@@ -119,6 +131,10 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setNetworkLogoPosition,
     setNetworkLogoStyle,
     setNetworkLogoMoveRightOnRank,
+    setTheatricalInTheaters,
+    setTheatricalUpcoming,
+    setTheatricalStremioPill,
+    setTheatricalSeriesPremiere,
     setQualityAnchor,
     setFrame,
     setSeparateAnchor,
@@ -236,6 +252,10 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setNetworkLogoPosition(existing.networkLogoPosition ?? defaultNetworkLogoPosition)
     setNetworkLogoStyle(existing.networkLogoStyle ?? defaultNetworkLogoStyle)
     setNetworkLogoMoveRightOnRank(existing.networkLogoMoveRightOnRank ?? defaultNetworkLogoMoveRightOnRank)
+    setTheatricalInTheaters(existing.theatricalInTheaters ?? defaultTheatricalInTheaters)
+    setTheatricalUpcoming(existing.theatricalUpcoming ?? defaultTheatricalUpcoming)
+    setTheatricalStremioPill(existing.theatricalStremioPill ?? defaultTheatricalStremioPill)
+    setTheatricalSeriesPremiere(existing.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
     setLogoAnchor(existing.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(existing.qualityAnchor ?? defaultQualityAnchor)
     // Cornice del titolo (null = eredita): MAI il globale copiato nella bozza.

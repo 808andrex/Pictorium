@@ -341,8 +341,16 @@ export async function fetchRenderData(
       (!neutralSample && mediaType === "movie" && shouldDetectPreDigital(tmdbId, posterRegion.code, titleMeta.releaseDate ?? mapping?.releaseDate ?? null)
         ? (async (): Promise<boolean> => {
             let preTimer: ReturnType<typeof setTimeout> | undefined
-            const preTimeout = new Promise<false>((r) => {
-              preTimer = setTimeout(() => r(false), 2500)
+            const preTimeout = new Promise<boolean>((r) => {
+              preTimer = setTimeout(() => {
+                // If upstream (TMDB/JW) timed out on a brand-new theatrical release (< 60d),
+                // keep the "in theaters" verdict instead of silently dropping it.
+                const tDate = titleMeta.releaseDate ?? mapping?.releaseDate ?? null
+                const ms = tDate ? Date.parse(tDate) : NaN
+                const recent = Number.isFinite(ms) && ms <= Date.now() && Date.now() - ms < 60 * 24 * 60 * 60 * 1000
+                if (recent) preInTheaters = true
+                r(recent)
+              }, 4000)
             })
             const detect = (async (): Promise<boolean> => {
               try {

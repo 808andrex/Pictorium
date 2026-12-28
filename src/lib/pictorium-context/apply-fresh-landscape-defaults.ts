@@ -42,6 +42,10 @@ export type ApplyFreshLandscapeDefaultsImplEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
   | "defaultNetworkLogoMoveRightOnRank"
+  | "defaultTheatricalInTheaters"
+  | "defaultTheatricalUpcoming"
+  | "defaultTheatricalStremioPill"
+  | "defaultTheatricalSeriesPremiere"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -95,6 +99,10 @@ export type ApplyFreshLandscapeDefaultsImplEditor = Pick<PosterEditorCtx,
   | "setNetworkLogoPosition"
   | "setNetworkLogoStyle"
   | "setNetworkLogoMoveRightOnRank"
+  | "setTheatricalInTheaters"
+  | "setTheatricalUpcoming"
+  | "setTheatricalStremioPill"
+  | "setTheatricalSeriesPremiere"
   | "setNetworkLogoScale"
   | "setPosterFreshScope"
   | "setPosterLayoutOthers"
@@ -158,6 +166,10 @@ export function applyFreshLandscapeDefaultsImpl(ed: ApplyFreshLandscapeDefaultsI
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
     defaultNetworkLogoMoveRightOnRank,
+    defaultTheatricalInTheaters,
+    defaultTheatricalUpcoming,
+    defaultTheatricalStremioPill,
+    defaultTheatricalSeriesPremiere,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -211,6 +223,10 @@ export function applyFreshLandscapeDefaultsImpl(ed: ApplyFreshLandscapeDefaultsI
     setNetworkLogoPosition,
     setNetworkLogoStyle,
     setNetworkLogoMoveRightOnRank,
+    setTheatricalInTheaters,
+    setTheatricalUpcoming,
+    setTheatricalStremioPill,
+    setTheatricalSeriesPremiere,
     setNetworkLogoScale,
     setPosterFreshScope,
     setPosterLayoutOthers,
@@ -324,6 +340,10 @@ export function applyFreshLandscapeDefaultsImpl(ed: ApplyFreshLandscapeDefaultsI
   setNetworkLogoPosition(land?.networkLogoPosition ?? defaultNetworkLogoPosition)
   setNetworkLogoStyle(land?.networkLogoStyle ?? defaultNetworkLogoStyle)
   setNetworkLogoMoveRightOnRank(land?.networkLogoMoveRightOnRank ?? defaultNetworkLogoMoveRightOnRank)
+  setTheatricalInTheaters(land?.theatricalInTheaters ?? defaultTheatricalInTheaters)
+  setTheatricalUpcoming(land?.theatricalUpcoming ?? defaultTheatricalUpcoming)
+  setTheatricalStremioPill(land?.theatricalStremioPill ?? defaultTheatricalStremioPill)
+  setTheatricalSeriesPremiere(land?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
   setLogoAnchor(land?.logoAnchor ?? defaultLogoAnchor)
   setQualityAnchor(land?.qualityAnchor ?? defaultQualityAnchor)
   for (const f of BADGE_FRAME_FAMILIES) setFrame(f, null)

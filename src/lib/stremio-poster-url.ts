@@ -273,6 +273,10 @@ export function buildStremioPosterUrl(input: BuildStremioPosterUrlInput): URL {
     networkLogoPosition: eff?.networkLogoPosition ?? sd.networkLogoPosition,
     networkLogoStyle: eff?.networkLogoStyle ?? sd.networkLogoStyle,
     networkLogoMoveRightOnRank: (eff?.networkLogoMoveRightOnRank ?? sd.networkLogoMoveRightOnRank) === true,
+    theatricalInTheaters: (eff?.theatricalInTheaters ?? sd.theatricalInTheaters) !== false,
+    theatricalUpcoming: (eff?.theatricalUpcoming ?? sd.theatricalUpcoming) !== false,
+    theatricalStremioPill: (eff?.theatricalStremioPill ?? sd.theatricalStremioPill) === true,
+    theatricalSeriesPremiere: (eff?.theatricalSeriesPremiere ?? sd.theatricalSeriesPremiere) !== false,
     logoAnchor: eff?.logoAnchor ?? sd.logoAnchor,
     qualityAnchor: eff?.qualityAnchor ?? sd.qualityAnchor,
     // Cornice: catena completa risolta qui (eff > sd). Emissione minima (cache

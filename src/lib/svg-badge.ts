@@ -606,3 +606,99 @@ export async function renderGradientMarkBadge(
   return { png, w: result.w, h: result.h }
 }
 
+function escPillXml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+}
+
+/**
+ * Stremio-style dark translucent rounded-rectangle badge for theatrical status
+ * ("EN CINES" / "PRÓXIMAMENTE"), independent from the generic extra-badge sash.
+ */
+export async function renderStremioTheatricalPill(
+  label: string,
+  kind: "inTheaters" | "upcoming" | "seriesPremiere",
+  pw: number,
+  maxWidth?: number,
+): Promise<{ png: Buffer; w: number; h: number }> {
+  const s = pw / 500
+  let lines = label
+    .split("\n")
+    .map((l) => l.trim().toLocaleUpperCase())
+    .filter(Boolean)
+  if (lines.length === 0) lines = [""]
+  const isMultiLine = lines.length > 1
+  const shortBoost = !isMultiLine && lines[0].length <= 9 ? 1.15 : 1
+  let fs = isMultiLine
+    ? Math.max(13, Math.round(17.5 * s))
+    : Math.max(14, Math.round(21 * shortBoost * s))
+  let h = isMultiLine
+    ? Math.max(44, Math.round(64 * s))
+    : Math.max(36, Math.round(56 * shortBoost * s))
+  let padX = isMultiLine
+    ? Math.max(16, Math.round(26 * s))
+    : Math.max(16, Math.round(28 * shortBoost * s))
+  let iconSz = isMultiLine
+    ? Math.max(18, Math.round(28 * s))
+    : Math.max(15, Math.round(24 * shortBoost * s))
+  let gap = isMultiLine
+    ? Math.max(8, Math.round(12 * s))
+    : Math.max(6, Math.round(12 * shortBoost * s))
+  const estimateW = (t: string, fontSz: number) => Math.round(t.length * fontSz * 0.67)
+  let textW = Math.max(...lines.map((l) => estimateW(l, fs)))
+  let w = Math.max(Math.round(120 * s), padX * 2 + iconSz + gap + textW)
+
+  if (maxWidth !== undefined && maxWidth > 0 && w > maxWidth) {
+    const ratio = maxWidth / w
+    const minFs = Math.max(9, Math.round((isMultiLine ? 9.5 : 11) * s))
+    const scaledFs = Math.max(minFs, Math.floor(fs * ratio))
+    const scaleFactor = scaledFs / fs
+    fs = scaledFs
+    h = Math.max(Math.round((isMultiLine ? 30 : 26) * s), Math.round(h * scaleFactor))
+    padX = Math.max(Math.round(10 * s), Math.round(padX * scaleFactor))
+    iconSz = Math.max(Math.round(11 * s), Math.round(iconSz * scaleFactor))
+    gap = Math.max(Math.round(4 * s), Math.round(gap * scaleFactor))
+    textW = Math.max(...lines.map((l) => estimateW(l, fs)))
+    w = padX * 2 + iconSz + gap + textW
+    if (w > maxWidth) {
+      const maxTextW = Math.max(16, maxWidth - padX * 2 - iconSz - gap)
+      const maxChars = Math.max(3, Math.floor(maxTextW / (fs * 0.67)))
+      lines = lines.map((line) => (
+        line.length > maxChars
+          ? `${line.slice(0, Math.max(2, maxChars - 1)).trimEnd()}…`
+          : line
+      ))
+      textW = Math.max(...lines.map((l) => estimateW(l, fs)))
+      w = maxWidth
+    }
+  }
+
+  const rx = Math.round(h * 0.34)
+  const contentW = iconSz + gap + textW
+  const startX = Math.round((w - contentW) / 2)
+  const iconX = startX
+  const iconY = Math.round((h - iconSz) / 2)
+  const textX = startX + iconSz + gap
+  const lineStep = Math.round(fs * 1.12)
+  const totalTextH = fs + (lines.length - 1) * lineStep
+  const firstBaseline = Math.round((h - totalTextH) / 2 + fs * 0.82)
+  const textMarkup = lines.map((line, i) => {
+    const y = isMultiLine ? firstBaseline + i * lineStep : Math.round(h / 2 + fs * 0.35)
+    return `<text x="${textX}" y="${y}" font-family="Inter, sans-serif" font-size="${fs}" font-weight="800" letter-spacing="0.04em" fill="#FFFFFF">${escPillXml(line)}</text>`
+  }).join("")
+  const iconMarkup = kind === "inTheaters"
+    ? `<g transform="rotate(-35 12 12)"><path d="M5 6h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5V8a2 2 0 0 1 2-2z" fill="#FFFFFF"/></g>`
+    : kind === "seriesPremiere"
+      ? `<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm4 16h8v-1.5H8V21z" fill="#FFFFFF"/><polygon points="10,9.5 10,14.5 15,12" fill="#0A0C10"/>`
+      : `<path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zm-2 7v10h14V9H5z" fill="#FFFFFF"/>`
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`,
+    `<rect x="0" y="0" width="${w}" height="${h}" rx="${rx}" ry="${rx}" fill="rgba(10,12,16,0.74)"/>`,
+    `<svg x="${iconX}" y="${iconY}" width="${iconSz}" height="${iconSz}" viewBox="0 0 24 24">${iconMarkup}</svg>`,
+    textMarkup,
+    `</svg>`,
+  ].join("")
+  const png = await renderSVG(svg, w)
+  return { png, w, h }
+}
+
+

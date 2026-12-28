@@ -61,6 +61,10 @@ export type UseLiveTitleDefaultsEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
   | "defaultNetworkLogoMoveRightOnRank"
+  | "defaultTheatricalInTheaters"
+  | "defaultTheatricalUpcoming"
+  | "defaultTheatricalStremioPill"
+  | "defaultTheatricalSeriesPremiere"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -135,6 +139,10 @@ export type UseLiveTitleDefaultsEditor = Pick<PosterEditorCtx,
   | "setNetworkLogoPosition"
   | "setNetworkLogoStyle"
   | "setNetworkLogoMoveRightOnRank"
+  | "setTheatricalInTheaters"
+  | "setTheatricalUpcoming"
+  | "setTheatricalStremioPill"
+  | "setTheatricalSeriesPremiere"
   | "setNetworkLogoScale"
   | "setPosterFreshScope"
   | "setPosterLayoutOthers"
@@ -219,6 +227,10 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
     defaultNetworkLogoMoveRightOnRank,
+    defaultTheatricalInTheaters,
+    defaultTheatricalUpcoming,
+    defaultTheatricalStremioPill,
+    defaultTheatricalSeriesPremiere,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -293,6 +305,10 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     setNetworkLogoPosition,
     setNetworkLogoStyle,
     setNetworkLogoMoveRightOnRank,
+    setTheatricalInTheaters,
+    setTheatricalUpcoming,
+    setTheatricalStremioPill,
+    setTheatricalSeriesPremiere,
     setNetworkLogoScale,
     setPosterFreshScope,
     setPosterLayoutOthers,
@@ -351,7 +367,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
       posterLayout: defaultPosterLayout,
       posterFreshScope: defaultPosterFreshScope,
       posterLayoutOthers: defaultPosterLayoutOthers,
-      networkLogo: defaultNetworkLogo, networkLogoPosition: defaultNetworkLogoPosition, networkLogoStyle: defaultNetworkLogoStyle, networkLogoMoveRightOnRank: defaultNetworkLogoMoveRightOnRank, networkLogoFollowTitle: defaultNetworkLogoFollowTitle, preRelease: defaultPreRelease, ribbonSide: defaultRibbonSide, ribbonEnabled: defaultRibbonEnabled, posterShape: defaultPosterShape,
+      networkLogo: defaultNetworkLogo, networkLogoPosition: defaultNetworkLogoPosition, networkLogoStyle: defaultNetworkLogoStyle, networkLogoMoveRightOnRank: defaultNetworkLogoMoveRightOnRank, theatricalInTheaters: defaultTheatricalInTheaters, theatricalUpcoming: defaultTheatricalUpcoming, theatricalStremioPill: defaultTheatricalStremioPill, theatricalSeriesPremiere: defaultTheatricalSeriesPremiere, networkLogoFollowTitle: defaultNetworkLogoFollowTitle, preRelease: defaultPreRelease, ribbonSide: defaultRibbonSide, ribbonEnabled: defaultRibbonEnabled, posterShape: defaultPosterShape,
       logoAnchor: defaultLogoAnchor,
       qualityAnchor: defaultQualityAnchor,
       separateAnchor: defaultSeparateAnchor,
@@ -504,6 +520,10 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     if (changed("networkLogoPosition")) setNetworkLogoPosition(cur.networkLogoPosition as NetworkLogoPosition)
     if (changed("networkLogoStyle")) setNetworkLogoStyle(cur.networkLogoStyle as NetworkLogoStyle)
     if (changed("networkLogoMoveRightOnRank")) setNetworkLogoMoveRightOnRank(cur.networkLogoMoveRightOnRank as boolean)
+    if (changed("theatricalInTheaters")) setTheatricalInTheaters(cur.theatricalInTheaters as boolean)
+    if (changed("theatricalUpcoming")) setTheatricalUpcoming(cur.theatricalUpcoming as boolean)
+    if (changed("theatricalStremioPill")) setTheatricalStremioPill(cur.theatricalStremioPill as boolean)
+    if (changed("theatricalSeriesPremiere")) setTheatricalSeriesPremiere(cur.theatricalSeriesPremiere as boolean)
     if (changed("logoAnchor")) setLogoAnchor(cur.logoAnchor as LogoAnchor)
     if (changed("qualityAnchor")) setQualityAnchor(cur.qualityAnchor as QualityAnchor)
     if (changed("separateAnchor")) setSeparateAnchor(cur.separateAnchor as SeparateAnchor)

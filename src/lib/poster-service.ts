@@ -12,7 +12,7 @@ import { STD_W, STD_H, fitBadgeToCanvas, BadgeRender, PosterComposite, badgeBody
 import { LAND_W, LAND_H } from "./image-utils"
 import { renderAwardLaurelBadge, renderAwardLogoBadge } from "./award-logos"
 import { awardShortName, type AwardBadgeKey } from "./badge-labels"
-import { renderGenreBadge, renderRankingBadge, renderExtraBadge, renderComingSoonRibbon } from "./svg-badge"
+import { renderGenreBadge, renderRankingBadge, renderExtraBadge, renderComingSoonRibbon, renderStremioTheatricalPill } from "./svg-badge"
 import { buildLogoScrim, buildLogoShadow, logoContrast, logoInkLuminance, logoScrimStrength, posterLogoZoneLuminance } from "./logo-contrast"
 import { isNetworkFixedPosition } from "./network-follow"
 import { isLogoRelativePosition, type LogoRelativePosition, isActiveBottomAnchor, isActiveSeparateAnchor, anchorCol, bottomAnchoredBodyLeft, anchorRect, anchorRow, isAnchorPosition, type AnchorPosition } from "./badge-anchor"
@@ -124,6 +124,8 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
     preEffects = PRE_EFFECTS_DEFAULT,
     preBeige = false,
     preInTheaters = false,
+    theatricalStremioPill = false,
+    theatricalSeriesPremiere = true,
     hideLogo = false,
     seasonalTheme = null,
     logoScrimDisabled,
@@ -202,6 +204,15 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
   })
   const { computed, studioBadge, isNetStudio, gatedQueryExtra, showComingSoon, ribbonTextLabel, ribbonLayout } = sel
   let topBadge: TopBadge | null = sel.topBadge
+  const showSeriesPremierePill = theatricalStremioPill && theatricalSeriesPremiere && mediaType === "tv" && (computed.isNewSeries || !!computed.newSeason)
+  const showSeriesUpcomingPill = theatricalStremioPill && !showSeriesPremierePill && mediaType === "tv" && !!computed.upcomingRelease
+  const showMovieTheatricalPill = theatricalStremioPill && mediaType === "movie"
+  if (showSeriesPremierePill && topBadge?.type === "extra" && (topBadge.label === t("badge.newSeries") || (computed.newSeason && topBadge.label === computed.newSeason))) {
+    topBadge = null
+  }
+  if (showSeriesUpcomingPill && topBadge?.type === "extra" && topBadge.label === computed.upcomingRelease) {
+    topBadge = null
+  }
 
   // Fresh opt-in layout EFFETTIVO: stessa risoluzione input, composizione
   // separata. Ogni gate sotto è `&& !isFresh` (Card aggiunge `&& !isCard` agli
@@ -1148,6 +1159,67 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
   onNetworkGeometry?.(netGeo)
   if (netGeo) {
     badgeGeo.network = { top: netGeo.top, left: netGeo.left, w: netGeo.w, h: netGeo.h }
+  }
+
+  if ((showMovieTheatricalPill || showSeriesPremierePill || showSeriesUpcomingPill) && !isFresh && !isCard) {
+    const kind: "inTheaters" | "upcoming" | "seriesPremiere" = showSeriesPremierePill
+      ? "seriesPremiere"
+      : showSeriesUpcomingPill
+        ? "upcoming"
+        : (preInTheaters ? "inTheaters" : "upcoming")
+    const label = showSeriesPremierePill
+      ? (computed.isNewSeries ? t("badge.seriesPremiere") : t("badge.newEpisodesPill"))
+      : showSeriesUpcomingPill
+        ? t("badge.comingSoon")
+        : t(preInTheaters ? "badge.inTheaters" : "badge.comingSoon")
+    const pillGap = Math.max(6, Math.round(8 * CW / 380))
+    const marginX = Math.round(18 * CW / 380)
+    const topZoneLimit = Math.round(CH * 0.25)
+
+    let leftOccRight: number | null = null
+    let rightOccLeft: number | null = null
+
+    if (finalRankBadge && finalRankLeft !== null && finalRankTop < topZoneLimit) {
+      const rb = badgeBody(finalRankBadge)
+      if (finalRankLeft + rb.w / 2 < CW / 2) {
+        leftOccRight = Math.max(leftOccRight ?? 0, finalRankLeft + rb.w)
+      } else {
+        rightOccLeft = Math.min(rightOccLeft ?? CW, finalRankLeft)
+      }
+    }
+    if (netGeo && netGeo.top < topZoneLimit) {
+      if (netGeo.left + netGeo.w / 2 < CW / 2) {
+        leftOccRight = Math.max(leftOccRight ?? 0, netGeo.left + netGeo.w)
+      } else {
+        rightOccLeft = Math.min(rightOccLeft ?? CW, netGeo.left)
+      }
+    }
+
+    const availLeft = leftOccRight !== null ? leftOccRight + pillGap : marginX
+    const availRight = rightOccLeft !== null ? rightOccLeft - pillGap : CW - marginX
+    const availW = Math.max(48, availRight - availLeft)
+    const pill = await renderStremioTheatricalPill(label, kind, badgePw, availW)
+
+    let pillLeft: number
+    if (leftOccRight !== null && rightOccLeft !== null) {
+      pillLeft = Math.round(availLeft + (availW - pill.w) / 2)
+    } else if (leftOccRight !== null && rightOccLeft === null) {
+      // Unranked with left corner occupied (e.g. Network on top-left): move pill to top-right
+      pillLeft = Math.max(availLeft, availRight - pill.w)
+    } else if (rightOccLeft !== null) {
+      const centeredLeft = Math.round((CW - pill.w) / 2)
+      pillLeft = centeredLeft >= availLeft && centeredLeft + pill.w <= availRight
+        ? centeredLeft
+        : Math.max(availLeft, availRight - pill.w)
+    } else {
+      pillLeft = Math.round((CW - pill.w) / 2)
+    }
+
+    let pillTop = Math.round(18 * CH / 570)
+    if (topCenterRect && pillLeft < topCenterRect.left + topCenterRect.w + pillGap && pillLeft + pill.w > topCenterRect.left - pillGap && pillTop < topCenterRect.top + topCenterRect.h + pillGap) {
+      pillTop = topCenterRect.top + topCenterRect.h + pillGap
+    }
+    composites.push({ input: pill.png, top: pillTop, left: pillLeft })
   }
 
   // Qualità: in alto a destra di default; con nastro Netflix o Coming Soon a destra (Stremio)

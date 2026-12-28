@@ -76,6 +76,10 @@ export type BuildUrlPatternsEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
   | "defaultNetworkLogoMoveRightOnRank"
+  | "defaultTheatricalInTheaters"
+  | "defaultTheatricalUpcoming"
+  | "defaultTheatricalStremioPill"
+  | "defaultTheatricalSeriesPremiere"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -135,6 +139,10 @@ export type BuildUrlPatternsEditor = Pick<PosterEditorCtx,
   | "networkLogoPosition"
   | "networkLogoStyle"
   | "networkLogoMoveRightOnRank"
+  | "theatricalInTheaters"
+  | "theatricalUpcoming"
+  | "theatricalStremioPill"
+  | "theatricalSeriesPremiere"
   | "networkLogoScale"
   | "posterFreshScope"
   | "posterLayoutOthers"
@@ -248,6 +256,10 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
     defaultNetworkLogoMoveRightOnRank,
+    defaultTheatricalInTheaters,
+    defaultTheatricalUpcoming,
+    defaultTheatricalStremioPill,
+    defaultTheatricalSeriesPremiere,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -307,6 +319,10 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     networkLogoPosition,
     networkLogoStyle,
     networkLogoMoveRightOnRank,
+    theatricalInTheaters,
+    theatricalUpcoming,
+    theatricalStremioPill,
+    theatricalSeriesPremiere,
     networkLogoScale,
     posterFreshScope,
     posterLayoutOthers,
@@ -432,6 +448,10 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     networkLogoPosition: noPreview ? defaultNetworkLogoPosition : networkLogoPosition,
     networkLogoStyle: noPreview ? defaultNetworkLogoStyle : networkLogoStyle,
     networkLogoMoveRightOnRank: noPreview ? defaultNetworkLogoMoveRightOnRank : networkLogoMoveRightOnRank,
+    theatricalInTheaters: noPreview ? defaultTheatricalInTheaters : theatricalInTheaters,
+    theatricalUpcoming: noPreview ? defaultTheatricalUpcoming : theatricalUpcoming,
+    theatricalStremioPill: noPreview ? defaultTheatricalStremioPill : theatricalStremioPill,
+    theatricalSeriesPremiere: noPreview ? defaultTheatricalSeriesPremiere : theatricalSeriesPremiere,
     logoAnchor: noPreview ? defaultLogoAnchor : logoAnchor,
     qualityAnchor: noPreview ? defaultQualityAnchor : qualityAnchor,
     separateAnchor: noPreview ? defaultSeparateAnchor : separateAnchor,

@@ -8,6 +8,7 @@ import { Toggle } from "@/components/Toggle"
 import { useBadgeFrames } from "@/components/useBadgeFrames"
 import { usePerTitleLayout } from "@/components/usePerTitleLayout"
 import { useTitleRankStyle } from "@/components/useTitleRankStyle"
+import { useTopBadges } from "@/components/settings/badge-defaults/useTopBadges"
 import { AwardChoices, GenreStyleGallery, LabelStyleGallery, rankLook, RankLookGallery } from "@/components/settings/BadgeGalleries"
 import { PlacementGroup } from "@/components/settings/PlacementGroup"
 import {
@@ -39,6 +40,7 @@ export const badgePartLabelKey = (part: string) => PARTS.find((p) => p.id === pa
 function useSummaries(): Record<EditorBadgePart, string> {
   const { t } = useT()
   const ed = usePosterEditor()
+  const top = useTopBadges(ed.posterShape, false)
   const selected = usePSelector((v) => v.selected)
   const trendRank = usePSelector((v) => v.trendRank)
   const animeRank = usePSelector((v) => v.mdblistAnimeList)?.find((a) => a.id === selected?.id)?.rank
@@ -57,10 +59,10 @@ function useSummaries(): Record<EditorBadgePart, string> {
     isManualAccent(accentColor, autoAccentColor) ? accentColor : null,
   ].filter(Boolean)
   return {
-    ranking: !ed.rankingBadges ? off
+    ranking: !top.rankMasterVisible ? off
       : trendRank ? `#${trendRank} ${t("badge.today").toLocaleLowerCase()}`
         : animeRank ? `#${animeRank}` : t("ui.settingsUnranked"),
-    labels: !ed.rankingBadges ? off : label ?? t("ui.auto"),
+    labels: !top.extraMasterVisible ? off : label ?? t("ui.auto"),
     genre: !ed.globalBadges || !(ed.badgeGenre || ed.badgeYear || ed.badgeRating) ? off : stylable ? styleSummary(ed.badgeStyle, GENRE_STYLE_GROUPS, t) : t("ui.settingsFromLayout"),
     ratings: !ed.globalBadges || !ed.badgeRating ? off
       : sources.length > 3 ? `${sources.slice(0, 2).join(", ")} +${sources.length - 2}` : sources.join(", "),
@@ -94,6 +96,7 @@ export function BadgeList({ onOpen, focus }: {
 export function BadgePartSwitch({ part }: { part: string }) {
   const { t } = useT()
   const ed = usePosterEditor()
+  const top = useTopBadges(ed.posterShape, false)
   if (part === "genre") return <Toggle value={ed.globalBadges} onChange={(v) => ed.setGlobalBadges(v)} label={t("ui.genreRatingBadge")} />
   if (part === "ratings") {
     const setVote = (on: boolean) => {
@@ -108,7 +111,8 @@ export function BadgePartSwitch({ part }: { part: string }) {
     return <Toggle value={ed.globalBadges && ed.badgeRating} onChange={setVote} label={t("ui.badgeRating")} />
   }
   if (part === "network") return <Toggle value={ed.networkLogo} onChange={(v) => ed.setNetworkLogo(v)} label={t("ui.networkLogo")} />
-  if (part === "ranking" || part === "labels") return <Toggle value={ed.rankingBadges} onChange={(v) => ed.setRankingBadges(v)} label={t("ui.topBadge")} />
+  if (part === "ranking") return <Toggle value={top.rankMasterVisible} onChange={top.setRankMaster} label={t("ui.rankingsToggle")} />
+  if (part === "labels") return <Toggle value={top.extraMasterVisible} onChange={top.setExtraMaster} label={t("ui.badgeExtraToggle")} />
   return null
 }
 
@@ -125,13 +129,14 @@ export function BadgePartPage({ part, onLayout }: { part: EditorBadgePart; onLay
 function Ranking({ onLayout }: { onLayout: () => void }) {
   const { t } = useT()
   const ed = usePosterEditor()
+  const top = useTopBadges(ed.posterShape, false)
   const { stylable } = usePerTitleLayout()
   const { look, setLook } = rankLook(useTitleRankStyle())
   const side = (ed.posterShape === "landscape" ? ed.landscape.ribbonSide : undefined) ?? ed.defaultRibbonSide
   return (
     <>
       <p className="ed-note">{t("ui.topBadgesTogether")}</p>
-      {!ed.rankingBadges ? <Notice role="note">{t("ui.settingsTurnOn")}</Notice> : (
+      {!top.rankMasterVisible ? <Notice role="note">{t("ui.settingsTurnOn")}</Notice> : (
         <>
           {stylable ? (
             <RankLookGallery
@@ -152,6 +157,7 @@ function Ranking({ onLayout }: { onLayout: () => void }) {
 function Labels({ onLayout }: { onLayout: () => void }) {
   const { t } = useT()
   const ed = usePosterEditor()
+  const top = useTopBadges(ed.posterShape, false)
   const { stylable } = usePerTitleLayout()
   // Without a style of its own, the label takes the one of the ranking.
   const follows = ed.extraBadgeStyle == null || ed.extraBadgeStyle === "follow-rank"
@@ -162,7 +168,7 @@ function Labels({ onLayout }: { onLayout: () => void }) {
   return (
     <>
       <p className="ed-note">{t("ui.topBadgesTogether")}</p>
-      {ed.rankingBadges
+      {top.extraMasterVisible
         ? <Row label={t("ui.styleGroupText")} below={<TitleLabelPicker />} />
         : <Notice role="note">{t("ui.settingsTurnOn")}</Notice>}
       {shown && (stylable ? (
@@ -174,7 +180,7 @@ function Labels({ onLayout }: { onLayout: () => void }) {
           note={follows ? `${t("ui.inherited")}: ${t("ui.rankFamily")}` : undefined}
         />
       ) : <FixedStyleNote onOpenLayout={onLayout} />)}
-      {ed.rankingBadges && stylable && (
+      {top.extraMasterVisible && stylable && (
         <Group title={t("ui.awardBadgeStyle")}>
           <Row label={t("ui.settingsAwardAs")} below={<AwardChoices value={ed.awardBadgeStyle} onChange={(v) => ed.setAwardBadgeStyle(v)} />} />
         </Group>
@@ -187,6 +193,7 @@ function Labels({ onLayout }: { onLayout: () => void }) {
 function Genre({ onLayout }: { onLayout: () => void }) {
   const { t } = useT()
   const ed = usePosterEditor()
+  const top = useTopBadges(ed.posterShape, false)
   const selected = usePSelector((v) => v.selected)
   const metaInfo = usePSelector((v) => v.metaInfo)
   const yearOf = usePSelector((v) => v.yearOf)

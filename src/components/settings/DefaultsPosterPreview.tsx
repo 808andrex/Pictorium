@@ -107,6 +107,10 @@ interface DefaultsPosterPreviewProps {
     defaultNetworkLogoPosition: import("@/lib/types").NetworkLogoPosition
     defaultNetworkLogoStyle: import("@/lib/types").NetworkLogoStyle
     defaultNetworkLogoMoveRightOnRank: boolean
+    defaultTheatricalInTheaters: boolean
+    defaultTheatricalUpcoming: boolean
+    defaultTheatricalStremioPill: boolean
+    defaultTheatricalSeriesPremiere: boolean
     defaultLogoAnchor: import("@/lib/types").LogoAnchor
     defaultQualityAnchor: import("@/lib/types").QualityAnchor
     defaultQualityFrame: string | null
@@ -347,6 +351,10 @@ export function buildDefaultsPreviewUrlFromEditor(
       defaultNetworkLogoPosition: ed.defaultNetworkLogoPosition,
       defaultNetworkLogoStyle: ed.defaultNetworkLogoStyle,
       defaultNetworkLogoMoveRightOnRank: ed.defaultNetworkLogoMoveRightOnRank,
+      defaultTheatricalInTheaters: ed.defaultTheatricalInTheaters,
+      defaultTheatricalUpcoming: ed.defaultTheatricalUpcoming,
+      defaultTheatricalStremioPill: ed.defaultTheatricalStremioPill,
+      defaultTheatricalSeriesPremiere: ed.defaultTheatricalSeriesPremiere,
       defaultLogoAnchor: ed.defaultLogoAnchor,
       defaultQualityAnchor: ed.defaultQualityAnchor,
       defaultQualityFrame: ed.defaultQualityFrame,
@@ -623,6 +631,10 @@ export function DefaultsPosterPreview({ suspended, previewShape, demoMedia, onDe
     ed.defaultNetworkLogoPosition,
     ed.defaultNetworkLogoStyle,
     ed.defaultNetworkLogoMoveRightOnRank,
+    ed.defaultTheatricalInTheaters,
+    ed.defaultTheatricalUpcoming,
+    ed.defaultTheatricalStremioPill,
+    ed.defaultTheatricalSeriesPremiere,
     ed.defaultLogoAnchor,
     ed.defaultQualityAnchor,
     ed.defaultQualityFrame,

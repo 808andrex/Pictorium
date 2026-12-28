@@ -154,6 +154,10 @@ export interface StremioPosterParamsInput {
   readonly networkLogoPosition?: import("@/lib/types").NetworkLogoPosition
   readonly networkLogoStyle?: import("@/lib/types").NetworkLogoStyle
   readonly networkLogoMoveRightOnRank?: boolean
+  readonly theatricalInTheaters?: boolean
+  readonly theatricalUpcoming?: boolean
+  readonly theatricalStremioPill?: boolean
+  readonly theatricalSeriesPremiere?: boolean
   readonly logoAnchor?: import("@/lib/logo-layout").LogoAnchor
   readonly qualityAnchor?: import("@/lib/badge-anchor").QualityAnchor
   /** `nfr`/`qfr` (cornici permille, per shape): emessi solo quando impostati. */
@@ -576,6 +580,10 @@ export function buildStremioPosterSearchParams(input: StremioPosterParamsInput):
   }
   if (input.networkLogoStyle === "icon") params.set("netStyle", "icon")
   if (input.networkLogoMoveRightOnRank === true) params.set("netRankRight", "1")
+  if (input.theatricalInTheaters === false) params.set("thtIn", "0")
+  if (input.theatricalUpcoming === false) params.set("thtUp", "0")
+  if (input.theatricalStremioPill === true) params.set("thtPill", "1")
+  if (input.theatricalSeriesPremiere === false) params.set("thtTv", "0")
   if (input.preRelease) params.set("pre", "1")
   const preFx = preEffectsParam(input.preEffects)
   if (preFx) params.set("prefx", preFx)

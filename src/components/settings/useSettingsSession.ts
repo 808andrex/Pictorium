@@ -799,6 +799,10 @@ export function useSettingsSession(): SettingsSessionResult {
       setDefaultNetworkLogoPosition: makeSimpleSetter(updateSession, "defaultNetworkLogoPosition"),
       setDefaultNetworkLogoStyle: makeSimpleSetter(updateSession, "defaultNetworkLogoStyle"),
       setDefaultNetworkLogoMoveRightOnRank: makeSimpleSetter(updateSession, "defaultNetworkLogoMoveRightOnRank"),
+      setDefaultTheatricalInTheaters: makeSimpleSetter(updateSession, "defaultTheatricalInTheaters"),
+      setDefaultTheatricalUpcoming: makeSimpleSetter(updateSession, "defaultTheatricalUpcoming"),
+      setDefaultTheatricalStremioPill: makeSimpleSetter(updateSession, "defaultTheatricalStremioPill"),
+      setDefaultTheatricalSeriesPremiere: makeSimpleSetter(updateSession, "defaultTheatricalSeriesPremiere"),
       setDefaultLogoAnchor: makeSimpleSetter(updateSession, "defaultLogoAnchor"),
       setDefaultQualityAnchor: makeSimpleSetter(updateSession, "defaultQualityAnchor"),
       setDefaultFrame: (family: BadgeFrameFamily, v: string | null, shape?: string | null, layout: FrameLayout = "standard") =>

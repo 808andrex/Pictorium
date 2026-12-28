@@ -198,6 +198,10 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
   const setDefaultNetworkLogoPosition = useDefaultsSetter(update, "defaultNetworkLogoPosition")
   const setDefaultNetworkLogoStyle = useDefaultsSetter(update, "defaultNetworkLogoStyle")
   const setDefaultNetworkLogoMoveRightOnRank = useDefaultsSetter(update, "defaultNetworkLogoMoveRightOnRank")
+  const setDefaultTheatricalInTheaters = useDefaultsSetter(update, "defaultTheatricalInTheaters")
+  const setDefaultTheatricalUpcoming = useDefaultsSetter(update, "defaultTheatricalUpcoming")
+  const setDefaultTheatricalStremioPill = useDefaultsSetter(update, "defaultTheatricalStremioPill")
+  const setDefaultTheatricalSeriesPremiere = useDefaultsSetter(update, "defaultTheatricalSeriesPremiere")
   const setDefaultLogoAnchor = useDefaultsSetter(update, "defaultLogoAnchor")
   const setDefaultQualityAnchor = useDefaultsSetter(update, "defaultQualityAnchor")
   const setDefaultSeparateAnchor = useDefaultsSetter(update, "defaultSeparateAnchor")
@@ -253,7 +257,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
     setDefaultDisableCleanPosters, setDefaultPortraitBackdropFallback, setDefaultAutoWordmark,
     setDefaultUppercaseBottom, setDefaultGenreSeparator, setDefaultGenreStarTone, setDefaultUppercaseTop, setDefaultSeparateNativeScale, setDefaultShowVoteCounts, setDefaultSepColor, setDefaultPortraitFitEnabled,
     setDefaultLandscapeFitEnabled, setDefaultNetworkLogo, setDefaultNetworkLogoPosition, setDefaultNetworkLogoStyle,
-    setDefaultNetworkLogoMoveRightOnRank,
+    setDefaultNetworkLogoMoveRightOnRank, setDefaultTheatricalInTheaters, setDefaultTheatricalUpcoming, setDefaultTheatricalStremioPill, setDefaultTheatricalSeriesPremiere,
     setDefaultLogoAnchor, setDefaultQualityAnchor, setDefaultSeparateAnchor, setDefaultTopBadgeAnchor,
     setDefaultExtraBadgeAnchor, setDefaultBottomAnchor, setDefaultNetworkLogoFollowTitle,
     setDefaultPreRelease, setDefaultPreEffects, setDefaultRibbonSide, setDefaultRibbonEnabled, setDefaultPosterShape,

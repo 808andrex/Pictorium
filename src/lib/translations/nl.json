@@ -1834,5 +1834,14 @@
   "ui.spaceBack": "Terug",
   "ui.spaceNotYours": "Niet jouw ruimte?",
   "ui.networkLogoMoveRightOnRank": "Naar rechts verplaatsen bij ranglijst",
-  "ui.networkLogoMoveRightOnRankHint": "Wanneer de titel een rangnummer heeft, plaatst het netwerklogo rechtsboven op dezelfde beginhoogte."
+  "ui.networkLogoMoveRightOnRankHint": "Wanneer de titel een rangnummer heeft, plaatst het netwerklogo rechtsboven op dezelfde beginhoogte.",
+  "ui.theatricalSectionTitle": "In theaters / Coming soon",
+  "ui.theatricalInTheatersHint": "Shows the «In theaters» status while the movie is playing in cinemas before digital release.",
+  "ui.theatricalUpcomingHint": "Shows the «Coming soon» status before the movie is released.",
+  "ui.theatricalStremioPill": "Stremio-style top pill",
+  "ui.theatricalStremioPillHint": "Renders «IN THEATERS» or «COMING SOON» as a compact top-row pill without overlapping Ranking or Network.",
+  "badge.seriesPremiere": "Premiere",
+  "ui.theatricalSeriesPremiere": "Series premiere",
+  "ui.theatricalSeriesPremiereHint": "Shows «PREMIERE» in the top pill for newly released series or new seasons.",
+  "badge.newEpisodesPill": "New\nEpisodes"
 }

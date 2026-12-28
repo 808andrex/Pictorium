@@ -1834,5 +1834,14 @@
   "ui.spaceBack": "Indietro",
   "ui.spaceNotYours": "Non è il tuo spazio?",
   "ui.networkLogoMoveRightOnRank": "Sposta a destra con classifica",
-  "ui.networkLogoMoveRightOnRankHint": "Quando il titolo ha un numero di classifica, posiziona il logo Network in alto a destra alla stessa altezza iniziale."
+  "ui.networkLogoMoveRightOnRankHint": "Quando il titolo ha un numero di classifica, posiziona il logo Network in alto a destra alla stessa altezza iniziale.",
+  "ui.theatricalSectionTitle": "Al cinema / Prossimamente",
+  "ui.theatricalInTheatersHint": "Mostra lo stato «Al cinema» mentre il film è in sala prima dell'uscita digitale.",
+  "ui.theatricalUpcomingHint": "Mostra lo stato «Prossimamente» prima dell'uscita del film.",
+  "ui.theatricalStremioPill": "Pillola superiore stile Stremio",
+  "ui.theatricalStremioPillHint": "Mostra «AL CINEMA» o «PROSSIMAMENTE» come pillola compatta in alto senza sovrapporsi a Classifica o Network.",
+  "badge.seriesPremiere": "Prima TV",
+  "ui.theatricalSeriesPremiere": "Serie in prima TV",
+  "ui.theatricalSeriesPremiereHint": "Mostra «PRIMA TV» nella pillola superiore per le serie o stagioni appena uscite.",
+  "badge.newEpisodesPill": "Nuovi\nEpisodi"
 }

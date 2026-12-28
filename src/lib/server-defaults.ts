@@ -115,6 +115,10 @@ export interface LandscapeServerDefaults extends BadgeGeometryFields<number, num
   networkLogoPosition?: import("@/lib/types").NetworkLogoPosition
   networkLogoStyle?: import("@/lib/types").NetworkLogoStyle
   networkLogoMoveRightOnRank?: boolean
+  theatricalInTheaters?: boolean
+  theatricalUpcoming?: boolean
+  theatricalStremioPill?: boolean
+  theatricalSeriesPremiere?: boolean
   /** Overflow badge Auto per forma (assente = segue il flat, che vale "move"). */
   badgeOverflow?: "move" | "hide"
   /** Icone "Dove guardare" per forma, 1..6 (assente = segue il flat). */
@@ -311,6 +315,10 @@ export interface ServerDefaults extends BadgeGeometryFields<number, number | nul
   networkLogoPosition?: import("@/lib/types").NetworkLogoPosition
   networkLogoStyle?: import("@/lib/types").NetworkLogoStyle
   networkLogoMoveRightOnRank?: boolean
+  theatricalInTheaters?: boolean
+  theatricalUpcoming?: boolean
+  theatricalStremioPill?: boolean
+  theatricalSeriesPremiere?: boolean
   logoAnchor?: import("@/lib/types").LogoAnchor
   qualityAnchor?: import("@/lib/types").QualityAnchor
   separateAnchor?: import("@/lib/types").SeparateAnchor

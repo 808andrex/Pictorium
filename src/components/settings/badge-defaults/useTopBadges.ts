@@ -51,11 +51,16 @@ export function useTopBadges(shape: BadgeShapeTarget | undefined, stagedStash: b
     // The rank bucket always goes through the stashed path so the advanced
     // priority list and the Classifica switch behave identically.
     if (bucket === "rank") {
+      if (on && !rankingBadges) {
+        setSashOrder(sashOrder.filter((x) => !extraMasterBuckets.includes(x)))
+        setRankingBadges(true)
+      }
       setRankBucket(on)
       return
     }
-    const cur = sashOrder
+    const cur = !rankingBadges && on ? sashOrder.filter((x) => x !== ("rank" as SashBucket)) : sashOrder
     if (on) {
+      if (!rankingBadges) setRankingBadges(true)
       if (cur.includes(bucket)) return
       const home = DEFAULT_SASH_ORDER.indexOf(bucket)
       setSashOrder([
@@ -93,11 +98,12 @@ export function useTopBadges(shape: BadgeShapeTarget | undefined, stagedStash: b
       setSashOrder(sashOrder.filter((x) => x === ("rank" as SashBucket)))
       return
     }
-    if (!rankingBadges) setRankingBadges(true)
+    const wasMasterOff = !rankingBadges
+    if (wasMasterOff) setRankingBadges(true)
     // Restore the stashed subset when present; a master that was already off
     // (no stash, e.g. preset-cleared buckets) opens the canonical categories.
     const restored = popStashedSashOrder(extraSashStashKey, stagedStash) ?? [...extraMasterBuckets]
-    let next = sashOrder
+    let next = wasMasterOff ? sashOrder.filter((x) => x !== ("rank" as SashBucket)) : sashOrder
     for (const b of restored) {
       if (next.includes(b)) continue
       const home = DEFAULT_SASH_ORDER.indexOf(b)
@@ -110,7 +116,28 @@ export function useTopBadges(shape: BadgeShapeTarget | undefined, stagedStash: b
     setSashOrder(next)
   }
   function setRankMaster(on: boolean) {
-    if (on && !rankingBadges) setRankingBadges(true)
+    if (on && !rankingBadges) {
+      const cleaned = sashOrder.filter((x) => !extraMasterBuckets.includes(x))
+      setRankingBadges(true)
+      if (!cleaned.includes("rank" as SashBucket)) {
+        const stashed = popStashedSashOrder(rankSashStashKey, stagedStash)
+        const home = stashed ? stashed.indexOf("rank" as SashBucket) : -1
+        if (stashed && home >= 0) {
+          const at = Math.min(home, cleaned.length)
+          setSashOrder([...cleaned.slice(0, at), "rank" as SashBucket, ...cleaned.slice(at)])
+          return
+        }
+        const slot = DEFAULT_SASH_ORDER.indexOf("rank" as SashBucket)
+        setSashOrder([
+          ...cleaned.filter((x) => DEFAULT_SASH_ORDER.indexOf(x) < slot),
+          "rank" as SashBucket,
+          ...cleaned.filter((x) => DEFAULT_SASH_ORDER.indexOf(x) > slot),
+        ])
+        return
+      }
+      setSashOrder(cleaned)
+      return
+    }
     setRankBucket(on)
   }
 

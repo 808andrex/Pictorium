@@ -122,6 +122,10 @@ export function LabelsPage({ shape, onPreviewFamilyChange, onOpenLayout, painted
   const { extraMasterVisible, rankingBadges, sashOrder, rankingBadgeStyle, extraBadgeStyle, setExtraBadgeStyle } = useTopBadges(shape, true)
   const [oneByOne, setOneByOne] = useState(false)
   const [preRelease, setPreRelease] = scoped("preRelease", ed.defaultPreRelease, ed.setDefaultPreRelease)
+  const [theatricalInTheaters, setTheatricalInTheaters] = scoped("theatricalInTheaters", ed.defaultTheatricalInTheaters, ed.setDefaultTheatricalInTheaters)
+  const [theatricalUpcoming, setTheatricalUpcoming] = scoped("theatricalUpcoming", ed.defaultTheatricalUpcoming, ed.setDefaultTheatricalUpcoming)
+  const [theatricalStremioPill, setTheatricalStremioPill] = scoped("theatricalStremioPill", ed.defaultTheatricalStremioPill, ed.setDefaultTheatricalStremioPill)
+  const [theatricalSeriesPremiere, setTheatricalSeriesPremiere] = scoped("theatricalSeriesPremiere", ed.defaultTheatricalSeriesPremiere, ed.setDefaultTheatricalSeriesPremiere)
   const [award, setAward] = scoped<AwardBadgeMode>("awardBadgeStyle", ed.defaultAwardBadgeStyle, ed.setDefaultAwardBadgeStyle)
   const [globalBadges] = scoped("globalBadges", ed.defaultGlobalBadges, ed.setDefaultGlobalBadges)
   const [layout] = scoped("posterLayout", ed.defaultPosterLayout, ed.setDefaultPosterLayout)
@@ -237,7 +241,31 @@ export function LabelsPage({ shape, onPreviewFamilyChange, onOpenLayout, painted
       )}
 
       <div {...previewAttrs("pre", onPreviewFamilyChange)} className="mt-7">
-        <Group title={t("badge.comingSoon")}>
+        <Group title={t("ui.theatricalSectionTitle")}>
+          <Row
+            label={t("badge.inTheaters")}
+            hint={t("ui.theatricalInTheatersHint")}
+          >
+            <Toggle value={theatricalInTheaters} onChange={setTheatricalInTheaters} label={t("badge.inTheaters")} />
+          </Row>
+          <Row
+            label={t("badge.comingSoon")}
+            hint={t("ui.theatricalUpcomingHint")}
+          >
+            <Toggle value={theatricalUpcoming} onChange={setTheatricalUpcoming} label={t("badge.comingSoon")} />
+          </Row>
+          <Row
+            label={t("ui.theatricalSeriesPremiere")}
+            hint={t("ui.theatricalSeriesPremiereHint")}
+          >
+            <Toggle value={theatricalSeriesPremiere} onChange={setTheatricalSeriesPremiere} label={t("ui.theatricalSeriesPremiere")} />
+          </Row>
+          <Row
+            label={t("ui.theatricalStremioPill")}
+            hint={t("ui.theatricalStremioPillHint")}
+          >
+            <Toggle value={theatricalStremioPill} onChange={setTheatricalStremioPill} label={t("ui.theatricalStremioPill")} />
+          </Row>
           <Row
             label={t("ui.preRelease")}
             hint={t("ui.preReleaseHint")}

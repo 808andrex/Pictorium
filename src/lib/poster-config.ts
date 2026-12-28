@@ -784,6 +784,10 @@ export interface PosterRenderConfig {
   networkLogoStyle: NetworkLogoStyle
   /** Move network logo to top-right when the title has a rank badge (query `netRankRight`). */
   networkLogoMoveRightOnRank: boolean
+  theatricalInTheaters: boolean
+  theatricalUpcoming: boolean
+  theatricalStremioPill: boolean
+  theatricalSeriesPremiere: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** `sepanc`: ancora manuale della colonna rating separati (`auto` = segue la qualità). */
@@ -1594,6 +1598,22 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
   const networkLogoMoveRightOnRank: boolean = rawNetRankRight !== null
     ? rawNetRankRight !== "0"
     : (m?.networkLogoMoveRightOnRank ?? configOverride?.networkLogoMoveRightOnRank ?? esd.networkLogoMoveRightOnRank ?? sd.networkLogoMoveRightOnRank ?? false)
+  const rawThtIn = q.get("thtIn")
+  const theatricalInTheaters: boolean = rawThtIn !== null
+    ? rawThtIn !== "0"
+    : (m?.theatricalInTheaters ?? configOverride?.theatricalInTheaters ?? esd.theatricalInTheaters ?? sd.theatricalInTheaters ?? true)
+  const rawThtUp = q.get("thtUp")
+  const theatricalUpcoming: boolean = rawThtUp !== null
+    ? rawThtUp !== "0"
+    : (m?.theatricalUpcoming ?? configOverride?.theatricalUpcoming ?? esd.theatricalUpcoming ?? sd.theatricalUpcoming ?? true)
+  const rawThtPill = q.get("thtPill")
+  const theatricalStremioPill: boolean = rawThtPill !== null
+    ? rawThtPill !== "0"
+    : (m?.theatricalStremioPill ?? configOverride?.theatricalStremioPill ?? esd.theatricalStremioPill ?? sd.theatricalStremioPill ?? false)
+  const rawThtTv = q.get("thtTv")
+  const theatricalSeriesPremiere: boolean = rawThtTv !== null
+    ? rawThtTv !== "0"
+    : (m?.theatricalSeriesPremiere ?? configOverride?.theatricalSeriesPremiere ?? esd.theatricalSeriesPremiere ?? sd.theatricalSeriesPremiere ?? true)
   // logoAnchor arriva da `resolveLogoFitGeometry` (catena unica con il
   // best-fit): qui restano solo le altre ancore.
   const qualityAnchor: QualityAnchor = resolveQualityAnchor({
@@ -1800,6 +1820,10 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
     networkLogoPosition,
     networkLogoStyle,
     networkLogoMoveRightOnRank,
+    theatricalInTheaters,
+    theatricalUpcoming,
+    theatricalStremioPill,
+    theatricalSeriesPremiere,
     logoAnchor,
     qualityAnchor,
     separateAnchor,

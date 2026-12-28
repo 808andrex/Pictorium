@@ -1834,5 +1834,14 @@
   "ui.spaceBack": "Atrás",
   "ui.spaceNotYours": "¿No es tu espacio?",
   "ui.networkLogoMoveRightOnRank": "Mover a la derecha cuando hay ranking",
-  "ui.networkLogoMoveRightOnRankHint": "Cuando el título tiene número de ranking, coloca el logo de Network en la esquina superior derecha a la misma altura inicial."
+  "ui.networkLogoMoveRightOnRankHint": "Cuando el título tiene número de ranking, coloca el logo de Network en la esquina superior derecha a la misma altura inicial.",
+  "ui.theatricalSectionTitle": "En cines / Próximamente",
+  "ui.theatricalInTheatersHint": "Muestra el estado «En cines» cuando la película está en cartelera antes de su salida digital.",
+  "ui.theatricalUpcomingHint": "Muestra el estado «Próximamente» cuando la película aún no se ha estrenado.",
+  "ui.theatricalStremioPill": "Píldora superior estilo Stremio",
+  "ui.theatricalStremioPillHint": "Muestra «EN CINES» o «PRÓXIMAMENTE» como píldora compacta en la fila superior sin solaparse con Ranking ni Network.",
+  "badge.seriesPremiere": "Estreno",
+  "ui.theatricalSeriesPremiere": "Series de estreno",
+  "ui.theatricalSeriesPremiereHint": "Muestra «ESTRENO» en la píldora superior para series nuevas o con temporada recién estrenada.",
+  "badge.newEpisodesPill": "Nuevos\nEpisodios"
 }

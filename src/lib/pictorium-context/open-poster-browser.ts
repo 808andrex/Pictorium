@@ -60,6 +60,10 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "defaultNetworkLogoPosition"
   | "defaultNetworkLogoStyle"
   | "defaultNetworkLogoMoveRightOnRank"
+  | "defaultTheatricalInTheaters"
+  | "defaultTheatricalUpcoming"
+  | "defaultTheatricalStremioPill"
+  | "defaultTheatricalSeriesPremiere"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -144,6 +148,10 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "setNetworkLogoPosition"
   | "setNetworkLogoStyle"
   | "setNetworkLogoMoveRightOnRank"
+  | "setTheatricalInTheaters"
+  | "setTheatricalUpcoming"
+  | "setTheatricalStremioPill"
+  | "setTheatricalSeriesPremiere"
   | "setNetworkLogoScale"
   | "setPosterFreshScope"
   | "setPosterLayoutOthers"
@@ -246,6 +254,10 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     defaultNetworkLogoPosition,
     defaultNetworkLogoStyle,
     defaultNetworkLogoMoveRightOnRank,
+    defaultTheatricalInTheaters,
+    defaultTheatricalUpcoming,
+    defaultTheatricalStremioPill,
+    defaultTheatricalSeriesPremiere,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -330,6 +342,10 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setNetworkLogoPosition,
     setNetworkLogoStyle,
     setNetworkLogoMoveRightOnRank,
+    setTheatricalInTheaters,
+    setTheatricalUpcoming,
+    setTheatricalStremioPill,
+    setTheatricalSeriesPremiere,
     setNetworkLogoScale,
     setPosterFreshScope,
     setPosterLayoutOthers,
@@ -470,6 +486,10 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setNetworkLogoPosition(eff?.networkLogoPosition ?? landDef?.networkLogoPosition ?? defaultNetworkLogoPosition)
     setNetworkLogoStyle(eff?.networkLogoStyle ?? landDef?.networkLogoStyle ?? defaultNetworkLogoStyle)
     setNetworkLogoMoveRightOnRank(eff?.networkLogoMoveRightOnRank ?? landDef?.networkLogoMoveRightOnRank ?? defaultNetworkLogoMoveRightOnRank)
+    setTheatricalInTheaters(eff?.theatricalInTheaters ?? landDef?.theatricalInTheaters ?? defaultTheatricalInTheaters)
+    setTheatricalUpcoming(eff?.theatricalUpcoming ?? landDef?.theatricalUpcoming ?? defaultTheatricalUpcoming)
+    setTheatricalStremioPill(eff?.theatricalStremioPill ?? landDef?.theatricalStremioPill ?? defaultTheatricalStremioPill)
+    setTheatricalSeriesPremiere(eff?.theatricalSeriesPremiere ?? landDef?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
     setLogoAnchor(eff?.logoAnchor ?? landDef?.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(eff?.qualityAnchor ?? landDef?.qualityAnchor ?? defaultQualityAnchor)
     // Bozza = cornice del titolo per la shape aperta (solo portrait).
@@ -754,6 +774,10 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setNetworkLogoPosition(unmappedLand?.networkLogoPosition ?? defaultNetworkLogoPosition)
     setNetworkLogoStyle(unmappedLand?.networkLogoStyle ?? defaultNetworkLogoStyle)
     setNetworkLogoMoveRightOnRank(unmappedLand?.networkLogoMoveRightOnRank ?? defaultNetworkLogoMoveRightOnRank)
+    setTheatricalInTheaters(unmappedLand?.theatricalInTheaters ?? defaultTheatricalInTheaters)
+    setTheatricalUpcoming(unmappedLand?.theatricalUpcoming ?? defaultTheatricalUpcoming)
+    setTheatricalStremioPill(unmappedLand?.theatricalStremioPill ?? defaultTheatricalStremioPill)
+    setTheatricalSeriesPremiere(unmappedLand?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
     setLogoAnchor(unmappedLand?.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(unmappedLand?.qualityAnchor ?? defaultQualityAnchor)
     for (const f of BADGE_FRAME_FAMILIES) setFrame(f, null)

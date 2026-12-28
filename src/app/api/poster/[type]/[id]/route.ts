@@ -689,7 +689,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       badgeItemTransforms, fallbackGeometry,
       genreBadgeOffsetX, genreBadgeOffsetY, qualityBadgeOffsetX, qualityBadgeOffsetY,
       networkLogoOffsetX, networkLogoOffsetY,
-      queryExtra, qNetLogo, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, ribbonSide, ribbonEnabled, rankingBadgeAccent,
+      queryExtra, qNetLogo, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, theatricalInTheaters, theatricalUpcoming, theatricalStremioPill, theatricalSeriesPremiere, ribbonSide, ribbonEnabled, rankingBadgeAccent,
       logoAnchor,
       qualityAnchor,
       separateAnchor,
@@ -737,7 +737,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
 
     // Tag "In theaters" spento (tab Tag e Network): film già in sala → né
     // nastro/effetti né badge beige, resta il badge di classifica.
-    const preShown = preReleaseDetected && !(preInTheaters && disabledContentTags?.includes("inTheaters"))
+    const preShown = preReleaseDetected
+      && !(preInTheaters && (disabledContentTags?.includes("inTheaters") || !theatricalInTheaters))
+      && !(!preInTheaters && !theatricalUpcoming)
 
     // TTL effimero per i render degradati (vedi freshness.ts).
     const ephemeral = resolveEphemeralPolicy({
@@ -764,7 +766,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
     // Stesso rilevamento, `pre` spento: stesse etichette ma come badge beige
     // normali (niente nastro rosso, niente velo). Solo film: per le serie il
     // badge beige è già il bucket "In uscita", con priorità e tag dell'utente.
-    const applyPreBeige = !preRelease && preShown && mediaType === "movie"
+    const applyPreBeige = !preRelease && !theatricalStremioPill && preShown && mediaType === "movie"
 
     // Qualità + formati A/V (vedi quality.ts).
     const { finalQuality, finalVideoFormats } = resolveRenderQuality({
@@ -931,6 +933,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       accentOverride, imdbTop250, whatsonFeatures: aggregated?.whatsonFeatures ?? null, preRelease: applyPreRelease, preEffects,
       preBeige: applyPreBeige,
       preInTheaters,
+      theatricalStremioPill: theatricalStremioPill && ((preShown && mediaType === "movie") || ((theatricalSeriesPremiere || (theatricalUpcoming && seriesUpcoming)) && mediaType === "tv")),
+      theatricalSeriesPremiere,
       shape: posterShape,
       posterLayout,
       posterFreshScope,

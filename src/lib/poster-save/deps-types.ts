@@ -121,6 +121,10 @@ export interface PosterSaveDeps {
   defaultNetworkLogoPosition?: NetworkLogoPosition
   defaultNetworkLogoStyle?: NetworkLogoStyle
   defaultNetworkLogoMoveRightOnRank?: boolean
+  defaultTheatricalInTheaters?: boolean
+  defaultTheatricalUpcoming?: boolean
+  defaultTheatricalStremioPill?: boolean
+  defaultTheatricalSeriesPremiere?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   defaultSeparateAnchor?: SeparateAnchor

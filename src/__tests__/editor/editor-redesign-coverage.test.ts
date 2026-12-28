@@ -113,6 +113,11 @@ const PLACES = {
 
   networkLogo: "network",
   networkLogoStyle: "network",
+  networkLogoMoveRightOnRank: "network",
+  theatricalInTheaters: "labels",
+  theatricalUpcoming: "labels",
+  theatricalStremioPill: "labels",
+  theatricalSeriesPremiere: "labels",
   networkLogoPosition: "network",
   networkLogoFollowTitle: "network",
   networkLogoScale: "network",

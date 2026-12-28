@@ -111,10 +111,16 @@ export async function detectPreDigital(input: PreDigitalDetectInput): Promise<Pr
   // sala del secondario non basta (il primario potrebbe averlo già in digitale).
   const second = snap.entry ? null : lookupSecondDigital(input.tmdbId, secondRegion(input))
   if (second) return detectListed(input, { theatrical: null, digital: second })
-  // Regione coperta, id assente: verdetto DECISO "non pre-digitale". `jwAvailable`
-  // resta un valore noto (false, non null): null significa "indeciso" e farebbe
-  // scadere il poster con TTL effimero (poster-freshness) per ogni titolo.
-  if (!snap.entry) return { phase: null, digitalDate: null, jwAvailable: false }
+  // Regione coperta, id assente: se la data teatrale è recente (< 60gg) o
+  // futura, lo snapshot potrebbe non essere ancora aggiornato — verifica live.
+  if (!snap.entry) {
+    const t = input.theatricalDate ? Date.parse(input.theatricalDate) : NaN
+    const RECENT_LIVE_CHECK_MS = 60 * 24 * 60 * 60 * 1000
+    if (Number.isFinite(t) && (t > Date.now() || Date.now() - t < RECENT_LIVE_CHECK_MS)) {
+      return detectLive(input)
+    }
+    return { phase: null, digitalDate: null, jwAvailable: false }
+  }
   return detectListed(input, snap.entry)
 }
 

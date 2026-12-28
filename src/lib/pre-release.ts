@@ -189,24 +189,33 @@ export function resolveTheatricalPhase(input: PreReleaseInput): TheatricalPhase 
   // JustWatch ha la precedenza: offerte presenti = disponibile, punto.
   if (input.jwAvailable === true) return null
   const now = input.now ?? Date.now()
+  const theatricalTime = input.theatricalDate ? Date.parse(input.theatricalDate) : NaN
+  const inPastTheatricalWindow =
+    Number.isFinite(theatricalTime) &&
+    theatricalTime <= now &&
+    now - theatricalTime < THEATRICAL_WINDOW_MS
 
   if (input.digitalDate) {
     const t = Date.parse(`${input.digitalDate}T00:00:00Z`)
     if (!Number.isFinite(t)) return null
-    return t > now ? "upcoming" : null
+    if (t <= now) return null
+    // Future digital date + already released in theaters -> currently in theaters
+    return inPastTheatricalWindow ? "inTheaters" : "upcoming"
   }
 
-  // Senza data digitale: pre-release solo con prova POSITIVA, cioè JustWatch
-  // ha trovato il titolo e NON ha offerte digitali (false) E il film è in
-  // finestra theatrical (uscito da <120gg o futuro). Dato ignoto (null:
-  // errore, titolo non trovato, timeout) → nessun nastro: si preferisce non
-  // mostrarlo che sbagliare; il render ignoto è effimero e viene ricontrollato.
-  // Un film vecchio senza offerte è quasi sempre un buco dati → normale.
-  if (input.jwAvailable === false && input.theatricalDate) {
-    const t = Date.parse(input.theatricalDate)
-    if (!Number.isFinite(t)) return null
-    if (t > now) return "upcoming"
-    return now - t < THEATRICAL_WINDOW_MS ? "inTheaters" : null
+  // Senza data digitale:
+  // - data teatrale futura (non ancora uscito) e nessuna offerta streaming → "upcoming"
+  // - dentro la finestra teatrale passata → "inTheaters" se JW conferma assenza (false)
+  //   oppure entro i primi 60 giorni se JW non ha risposto (null).
+  if (Number.isFinite(theatricalTime)) {
+    if (theatricalTime > now) return "upcoming"
+    if (inPastTheatricalWindow) {
+      if (input.jwAvailable === false) return "inTheaters"
+      const RECENT_IN_THEATERS_MS = 60 * 24 * 60 * 60 * 1000
+      if (input.jwAvailable == null && now - theatricalTime < RECENT_IN_THEATERS_MS) {
+        return "inTheaters"
+      }
+    }
   }
   return null
 }

@@ -239,6 +239,10 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   defaultNetworkLogoPosition: NetworkLogoPosition
   defaultNetworkLogoStyle: NetworkLogoStyle
   defaultNetworkLogoMoveRightOnRank: boolean
+  defaultTheatricalInTheaters: boolean
+  defaultTheatricalUpcoming: boolean
+  defaultTheatricalStremioPill: boolean
+  defaultTheatricalSeriesPremiere: boolean
   defaultLogoAnchor: LogoAnchor
   defaultQualityAnchor: QualityAnchor
   /** Cornice qualità globale portrait (permille `x,y,w,h`); null = nessuna. Persistita (chiave flat `qualityFrame`). */
@@ -340,6 +344,10 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   networkLogoPosition: NetworkLogoPosition
   networkLogoStyle: NetworkLogoStyle
   networkLogoMoveRightOnRank: boolean
+  theatricalInTheaters: boolean
+  theatricalUpcoming: boolean
+  theatricalStremioPill: boolean
+  theatricalSeriesPremiere: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** Cornice qualità permille `x,y,w,h` (portrait); null = eredita; "0" = none. */
@@ -532,6 +540,10 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   defaultNetworkLogoPosition: "auto",
   defaultNetworkLogoStyle: "logo",
   defaultNetworkLogoMoveRightOnRank: false,
+  defaultTheatricalInTheaters: true,
+  defaultTheatricalUpcoming: true,
+  defaultTheatricalStremioPill: false,
+  defaultTheatricalSeriesPremiere: true,
   defaultLogoAnchor: "auto",
   defaultQualityAnchor: "auto",
   defaultQualityFrame: null,
@@ -599,6 +611,10 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   networkLogoPosition: "auto",
   networkLogoStyle: "logo",
   networkLogoMoveRightOnRank: false,
+  theatricalInTheaters: true,
+  theatricalUpcoming: true,
+  theatricalStremioPill: false,
+  theatricalSeriesPremiere: true,
   logoAnchor: "auto",
   qualityAnchor: "auto",
   qualityFrame: null,
@@ -883,6 +899,10 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   defaultNetworkLogoPosition?: NetworkLogoPosition
   defaultNetworkLogoStyle?: NetworkLogoStyle
   defaultNetworkLogoMoveRightOnRank?: boolean
+  defaultTheatricalInTheaters?: boolean
+  defaultTheatricalUpcoming?: boolean
+  defaultTheatricalStremioPill?: boolean
+  defaultTheatricalSeriesPremiere?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   defaultSeparateAnchor?: SeparateAnchor
@@ -893,6 +913,10 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   networkLogoPosition?: NetworkLogoPosition
   networkLogoStyle?: NetworkLogoStyle
   networkLogoMoveRightOnRank?: boolean
+  theatricalInTheaters?: boolean
+  theatricalUpcoming?: boolean
+  theatricalStremioPill?: boolean
+  theatricalSeriesPremiere?: boolean
   logoAnchor?: LogoAnchor
   qualityAnchor?: QualityAnchor
   qualityFrame?: string | null
@@ -1381,6 +1405,10 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
       ? d.defaultNetworkLogoStyle
       : (isNetworkLogoStyle(d.networkLogoStyle) ? d.networkLogoStyle : "logo"),
     defaultNetworkLogoMoveRightOnRank: d.defaultNetworkLogoMoveRightOnRank ?? d.networkLogoMoveRightOnRank ?? false,
+    defaultTheatricalInTheaters: d.defaultTheatricalInTheaters ?? d.theatricalInTheaters ?? true,
+    defaultTheatricalUpcoming: d.defaultTheatricalUpcoming ?? d.theatricalUpcoming ?? true,
+    defaultTheatricalStremioPill: d.defaultTheatricalStremioPill ?? d.theatricalStremioPill ?? false,
+    defaultTheatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere ?? d.theatricalSeriesPremiere ?? true,
     defaultLogoAnchor: isLogoAnchor(d.defaultLogoAnchor)
       ? d.defaultLogoAnchor
       : (isLogoAnchor(d.logoAnchor) ? d.logoAnchor : "auto"),
@@ -1487,6 +1515,10 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
       ? d.networkLogoStyle
       : (isNetworkLogoStyle(d.defaultNetworkLogoStyle) ? d.defaultNetworkLogoStyle : "logo"),
     networkLogoMoveRightOnRank: d.networkLogoMoveRightOnRank ?? d.defaultNetworkLogoMoveRightOnRank ?? false,
+    theatricalInTheaters: d.theatricalInTheaters ?? d.defaultTheatricalInTheaters ?? true,
+    theatricalUpcoming: d.theatricalUpcoming ?? d.defaultTheatricalUpcoming ?? true,
+    theatricalStremioPill: d.theatricalStremioPill ?? d.defaultTheatricalStremioPill ?? false,
+    theatricalSeriesPremiere: d.theatricalSeriesPremiere ?? d.defaultTheatricalSeriesPremiere ?? true,
     logoAnchor: isLogoAnchor(d.logoAnchor)
       ? d.logoAnchor
       : (isLogoAnchor(d.defaultLogoAnchor) ? d.defaultLogoAnchor : "auto"),
@@ -1719,6 +1751,10 @@ export function defaultsToPayload(d: DefaultsState): Record<string, unknown> {
     networkLogoPosition: d.defaultNetworkLogoPosition,
     networkLogoStyle: d.defaultNetworkLogoStyle,
     networkLogoMoveRightOnRank: d.defaultNetworkLogoMoveRightOnRank,
+    theatricalInTheaters: d.defaultTheatricalInTheaters,
+    theatricalUpcoming: d.defaultTheatricalUpcoming,
+    theatricalStremioPill: d.defaultTheatricalStremioPill,
+    theatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere,
     logoAnchor: d.defaultLogoAnchor,
     qualityAnchor: d.defaultQualityAnchor,
     // Sempre emesse (PUT fa merge): null = nessuna cornice, chiave rimossa dallo storage.

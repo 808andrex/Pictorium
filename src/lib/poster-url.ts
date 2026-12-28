@@ -177,6 +177,10 @@ interface BadgeParams {
   networkLogoPosition?: NetworkLogoPosition
   networkLogoStyle?: NetworkLogoStyle
   networkLogoMoveRightOnRank?: boolean
+  theatricalInTheaters?: boolean
+  theatricalUpcoming?: boolean
+  theatricalStremioPill?: boolean
+  theatricalSeriesPremiere?: boolean
   /** Cornice `qfr` (permille, portrait). `null` = esplicito "nessuna"; undefined = non emesso. */
   qualityFrame?: BadgeFrame | null
   /** Cornice `nfr` (permille, shape aperta). `null` = esplicito "nessuna"; undefined = non emesso. */
@@ -469,6 +473,10 @@ export function buildUrlPattern(bp: BadgeParams & {
     networkLogoPosition: bp.networkLogoPosition,
     networkLogoStyle: bp.networkLogoStyle,
     networkLogoMoveRightOnRank: bp.networkLogoMoveRightOnRank,
+    theatricalInTheaters: bp.theatricalInTheaters,
+    theatricalUpcoming: bp.theatricalUpcoming,
+    theatricalStremioPill: bp.theatricalStremioPill,
+    theatricalSeriesPremiere: bp.theatricalSeriesPremiere,
     logoAnchor: bp.logoAnchor,
     qualityAnchor: bp.qualityAnchor,
     separateAnchor: bp.separateAnchor,
@@ -732,6 +740,18 @@ export function buildPreviewUrl(ps: PosterState, bp: BadgeParams, configToken?: 
   if (bp.networkLogoMoveRightOnRank !== undefined) {
     params.push(`netRankRight=${bp.networkLogoMoveRightOnRank ? "1" : "0"}`)
   }
+  if (bp.theatricalInTheaters !== undefined) {
+    params.push(`thtIn=${bp.theatricalInTheaters ? "1" : "0"}`)
+  }
+  if (bp.theatricalUpcoming !== undefined) {
+    params.push(`thtUp=${bp.theatricalUpcoming ? "1" : "0"}`)
+  }
+  if (bp.theatricalStremioPill !== undefined) {
+    params.push(`thtPill=${bp.theatricalStremioPill ? "1" : "0"}`)
+  }
+  if (bp.theatricalSeriesPremiere !== undefined) {
+    params.push(`thtTv=${bp.theatricalSeriesPremiere ? "1" : "0"}`)
+  }
   params.push(`lanc=${bp.logoAnchor ?? "auto"}`)
   params.push(`qanc=${bp.qualityAnchor ?? "auto"}`)
   // Cornice: emessa esplicita quando il chiamante la imposta (`null` = "0"
@@ -983,6 +1003,10 @@ export interface DefaultsPreviewParams {
   defaultNetworkLogoPosition?: NetworkLogoPosition
   defaultNetworkLogoStyle?: NetworkLogoStyle
   defaultNetworkLogoMoveRightOnRank?: boolean
+  defaultTheatricalInTheaters?: boolean
+  defaultTheatricalUpcoming?: boolean
+  defaultTheatricalStremioPill?: boolean
+  defaultTheatricalSeriesPremiere?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   /** Cornice qualità globale permille (portrait); null/assente = nessuna (come Stremio via `sd`). */
@@ -1387,6 +1411,10 @@ export function buildDefaultsPreviewUrl(bp: DefaultsPreviewParams): string {
   const landNetStyle = pick(land.networkLogoStyle ?? undefined, bp.defaultNetworkLogoStyle)
   if (isNetworkLogoStyle(landNetStyle)) params.push(`netStyle=${landNetStyle}`)
   params.push(`netRankRight=${pick(land.networkLogoMoveRightOnRank ?? undefined, bp.defaultNetworkLogoMoveRightOnRank) === true ? "1" : "0"}`)
+  params.push(`thtIn=${pick(land.theatricalInTheaters ?? undefined, bp.defaultTheatricalInTheaters) !== false ? "1" : "0"}`)
+  params.push(`thtUp=${pick(land.theatricalUpcoming ?? undefined, bp.defaultTheatricalUpcoming) !== false ? "1" : "0"}`)
+  params.push(`thtPill=${pick(land.theatricalStremioPill ?? undefined, bp.defaultTheatricalStremioPill) === true ? "1" : "0"}`)
+  params.push(`thtTv=${pick(land.theatricalSeriesPremiere ?? undefined, bp.defaultTheatricalSeriesPremiere) !== false ? "1" : "0"}`)
   params.push(`lanc=${pick(land.logoAnchor ?? undefined, bp.defaultLogoAnchor) ?? "auto"}`)
   params.push(`qanc=${pick(land.qualityAnchor ?? undefined, bp.defaultQualityAnchor) ?? "auto"}`)
   params.push(`sepanc=${pick(land.separateAnchor ?? undefined, bp.defaultSeparateAnchor) ?? "auto"}`)

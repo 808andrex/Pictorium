@@ -286,6 +286,10 @@ export interface Mapping extends BadgeGeometryFields<number | null>, FrameFields
   networkLogoFollowTitle?: boolean | null
   /** Move network logo to top-right when the title has a rank badge (default false). */
   networkLogoMoveRightOnRank?: boolean | null
+  theatricalInTheaters?: boolean | null
+  theatricalUpcoming?: boolean | null
+  theatricalStremioPill?: boolean | null
+  theatricalSeriesPremiere?: boolean | null
   backdropPath?: string | null
   backdropScale?: number | null
   backdropOffsetX?: number | null
@@ -467,6 +471,10 @@ export interface Mapping extends BadgeGeometryFields<number | null>, FrameFields
   networkLogoPosition?: NetworkLogoPosition | null
   networkLogoStyle?: NetworkLogoStyle | null
   networkLogoMoveRightOnRank?: boolean | null
+  theatricalInTheaters?: boolean | null
+  theatricalUpcoming?: boolean | null
+  theatricalStremioPill?: boolean | null
+  theatricalSeriesPremiere?: boolean | null
   logoAnchor?: LogoAnchor | null
   qualityAnchor?: QualityAnchor | null
   separateAnchor?: SeparateAnchor | null
@@ -578,6 +586,10 @@ export interface LandscapeSettings extends BadgeGeometryFields<number | null> {
   networkLogoFollowTitle?: boolean | null
   /** Move network logo to top-right when the title has a rank badge (default false). */
   networkLogoMoveRightOnRank?: boolean | null
+  theatricalInTheaters?: boolean | null
+  theatricalUpcoming?: boolean | null
+  theatricalStremioPill?: boolean | null
+  theatricalSeriesPremiere?: boolean | null
   gradientHeight?: number | null
   blurEnabled?: boolean | null
   blurIntensity?: number | null
@@ -641,6 +653,10 @@ export interface LandscapeSettings extends BadgeGeometryFields<number | null> {
   networkLogoPosition?: NetworkLogoPosition | null
   networkLogoStyle?: NetworkLogoStyle | null
   networkLogoMoveRightOnRank?: boolean | null
+  theatricalInTheaters?: boolean | null
+  theatricalUpcoming?: boolean | null
+  theatricalStremioPill?: boolean | null
+  theatricalSeriesPremiere?: boolean | null
   logoAnchor?: LogoAnchor | null
   qualityAnchor?: QualityAnchor | null
   separateAnchor?: SeparateAnchor | null
@@ -779,6 +795,10 @@ export function effectiveMappingForShape(mapping: Mapping | null, shape: PosterS
     networkLogoPosition: l.networkLogoPosition ?? mapping.networkLogoPosition,
     networkLogoStyle: l.networkLogoStyle ?? mapping.networkLogoStyle,
     networkLogoMoveRightOnRank: l.networkLogoMoveRightOnRank ?? mapping.networkLogoMoveRightOnRank,
+  theatricalInTheaters: l.theatricalInTheaters ?? mapping.theatricalInTheaters,
+  theatricalUpcoming: l.theatricalUpcoming ?? mapping.theatricalUpcoming,
+  theatricalStremioPill: l.theatricalStremioPill ?? mapping.theatricalStremioPill,
+  theatricalSeriesPremiere: l.theatricalSeriesPremiere ?? mapping.theatricalSeriesPremiere,
     logoAnchor: l.logoAnchor ?? mapping.logoAnchor,
     qualityAnchor: l.qualityAnchor ?? mapping.qualityAnchor,
     separateAnchor: l.separateAnchor ?? mapping.separateAnchor,

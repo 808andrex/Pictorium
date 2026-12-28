@@ -238,6 +238,14 @@ export interface PosterEditorCtx {
   setNetworkLogoPosition: (v: NetworkLogoPosition | ((prev: NetworkLogoPosition) => NetworkLogoPosition)) => void
   setNetworkLogoStyle: (v: NetworkLogoStyle | ((prev: NetworkLogoStyle) => NetworkLogoStyle)) => void
   setNetworkLogoMoveRightOnRank: (v: boolean | ((prev: boolean) => boolean)) => void
+  theatricalInTheaters: boolean
+  setTheatricalInTheaters: (v: boolean | ((prev: boolean) => boolean)) => void
+  theatricalUpcoming: boolean
+  setTheatricalUpcoming: (v: boolean | ((prev: boolean) => boolean)) => void
+  theatricalStremioPill: boolean
+  setTheatricalStremioPill: (v: boolean | ((prev: boolean) => boolean)) => void
+  theatricalSeriesPremiere: boolean
+  setTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
   setLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   /** Bozza per-title di una famiglia cornice (chiave = BADGE_FRAME_REGISTRY[family].key). */
@@ -588,6 +596,14 @@ export interface PosterEditorCtx {
   setDefaultNetworkLogoStyle: (v: NetworkLogoStyle | ((prev: NetworkLogoStyle) => NetworkLogoStyle)) => void
   defaultNetworkLogoMoveRightOnRank: boolean
   setDefaultNetworkLogoMoveRightOnRank: (v: boolean | ((prev: boolean) => boolean)) => void
+  defaultTheatricalInTheaters: boolean
+  setDefaultTheatricalInTheaters: (v: boolean | ((prev: boolean) => boolean)) => void
+  defaultTheatricalUpcoming: boolean
+  setDefaultTheatricalUpcoming: (v: boolean | ((prev: boolean) => boolean)) => void
+  defaultTheatricalStremioPill: boolean
+  setDefaultTheatricalStremioPill: (v: boolean | ((prev: boolean) => boolean)) => void
+  defaultTheatricalSeriesPremiere: boolean
+  setDefaultTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
   setDefaultLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setDefaultQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   setDefaultSeparateAnchor: (v: SeparateAnchor | ((prev: SeparateAnchor) => SeparateAnchor)) => void
