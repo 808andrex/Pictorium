@@ -619,8 +619,9 @@ export async function renderStremioTheatricalPill(
   kind: "inTheaters" | "upcoming" | "seriesPremiere",
   pw: number,
   maxWidth?: number,
+  sizeScale = 1,
 ): Promise<{ png: Buffer; w: number; h: number }> {
-  const s = pw / 500
+  const s = (pw / 500) * sizeScale
   let lines = label
     .split("\n")
     .map((l) => l.trim().toLocaleUpperCase())

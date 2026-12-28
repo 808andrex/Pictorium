@@ -1198,21 +1198,18 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
     const availLeft = leftOccRight !== null ? leftOccRight + pillGap : marginX
     const availRight = rightOccLeft !== null ? rightOccLeft - pillGap : CW - marginX
     const availW = Math.max(48, availRight - availLeft)
-    const pill = await renderStremioTheatricalPill(label, kind, badgePw, availW)
+    const isBetweenBoth = leftOccRight !== null && rightOccLeft !== null
+    // When unranked (not squeezed between Ranking and Network), render larger for mobile readability
+    const pillScale = isBetweenBoth ? 1 : 1.25
+    const pill = await renderStremioTheatricalPill(label, kind, badgePw, availW, pillScale)
 
     let pillLeft: number
-    if (leftOccRight !== null && rightOccLeft !== null) {
+    if (isBetweenBoth) {
       pillLeft = Math.round(availLeft + (availW - pill.w) / 2)
-    } else if (leftOccRight !== null && rightOccLeft === null) {
-      // Unranked with left corner occupied (e.g. Network on top-left): move pill to top-right
-      pillLeft = Math.max(availLeft, availRight - pill.w)
-    } else if (rightOccLeft !== null) {
-      const centeredLeft = Math.round((CW - pill.w) / 2)
-      pillLeft = centeredLeft >= availLeft && centeredLeft + pill.w <= availRight
-        ? centeredLeft
-        : Math.max(availLeft, availRight - pill.w)
     } else {
-      pillLeft = Math.round((CW - pill.w) / 2)
+      // Unranked: center on the poster without invading Network (or Nuvio's top-right checkmark)
+      const centeredLeft = Math.round((CW - pill.w) / 2)
+      pillLeft = Math.max(availLeft, Math.min(availRight - pill.w, centeredLeft))
     }
 
     let pillTop = Math.round(18 * CH / 570)

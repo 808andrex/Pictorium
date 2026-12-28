@@ -115,7 +115,7 @@ export async function detectPreDigital(input: PreDigitalDetectInput): Promise<Pr
   // futura, lo snapshot potrebbe non essere ancora aggiornato — verifica live.
   if (!snap.entry) {
     const t = input.theatricalDate ? Date.parse(input.theatricalDate) : NaN
-    const RECENT_LIVE_CHECK_MS = 60 * 24 * 60 * 60 * 1000
+    const RECENT_LIVE_CHECK_MS = 90 * 24 * 60 * 60 * 1000
     if (Number.isFinite(t) && (t > Date.now() || Date.now() - t < RECENT_LIVE_CHECK_MS)) {
       return detectLive(input)
     }

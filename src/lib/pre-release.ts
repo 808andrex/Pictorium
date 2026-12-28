@@ -211,7 +211,7 @@ export function resolveTheatricalPhase(input: PreReleaseInput): TheatricalPhase 
     if (theatricalTime > now) return "upcoming"
     if (inPastTheatricalWindow) {
       if (input.jwAvailable === false) return "inTheaters"
-      const RECENT_IN_THEATERS_MS = 60 * 24 * 60 * 60 * 1000
+      const RECENT_IN_THEATERS_MS = 90 * 24 * 60 * 60 * 1000
       if (input.jwAvailable == null && now - theatricalTime < RECENT_IN_THEATERS_MS) {
         return "inTheaters"
       }
