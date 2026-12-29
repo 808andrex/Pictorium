@@ -736,10 +736,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
     const watchProviderList = watchProvidersResolved.providers.slice(0, renderConfig.watchProvidersMax)
 
     // Blur non-clean + stato display dei rating separati (display-state.ts).
+    const noGenreOverride = !isPreview && hardenedParams.get("noGenre") === "1"
     const {
       effBlurHeight, effBlurFade, separateDisplay, useSeparate, bottomActive,
       effectiveBadgeRating, effectiveBadgeGenre, effectiveBadgeYear, logoBadgeVisibility,
-    } = resolveRenderDisplay({ renderConfig, isPreview, mapping, queryPoster, sepItems }, artwork)
+    } = resolveRenderDisplay({
+      renderConfig: noGenreOverride ? { ...renderConfig, badgeGenre: false } : renderConfig,
+      isPreview, mapping, queryPoster, sepItems,
+    }, artwork)
 
     // Tag "In theaters" spento (tab Tag e Network): film già in sala → né
     // nastro/effetti né badge beige, resta il badge di classifica.
@@ -886,7 +890,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       // mostrerebbe mai i separati. Standard invariato (usa gli effettivi).
       freshRawBadgeRating: badgeRating,
       freshRawSeparateRatings: separateRatings,
-      freshRawBadgeGenre: badgeGenre,
+      freshRawBadgeGenre: noGenreOverride ? false : badgeGenre,
       freshRawBadgeYear: badgeYear,
       sashOrder,
       disabledContentTags,

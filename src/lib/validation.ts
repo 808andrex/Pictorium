@@ -539,6 +539,7 @@ export const posterQuerySchema = z.object({
   thtPill: boundedQueryString(4),
   thtTv: boundedQueryString(4),
   rankCatOnly: boundedQueryString(4),
+  noGenre: boundedQueryString(4),
   lanc: boundedQueryString(8),
   qanc: boundedQueryString(8),
   // Cornice qualità/rating "x,y,w,h" permille (max 4×4 cifre + virgole, con margine).
