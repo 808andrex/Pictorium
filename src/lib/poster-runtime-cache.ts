@@ -680,6 +680,7 @@ export function posterHeaders(etag: string, immutable: boolean, isPreview: boole
       "Content-Type": contentType,
       "Cache-Control": LIVE_CACHE_CONTROL,
       "CDN-Cache-Control": LIVE_CACHE_CONTROL,
+      "Vercel-CDN-Cache-Control": LIVE_CACHE_CONTROL,
       "Surrogate-Control": LIVE_SURROGATE_CONTROL,
       "ETag": etag,
       ...accentMetaHeaders(accentMeta),
@@ -697,6 +698,7 @@ export function posterHeaders(etag: string, immutable: boolean, isPreview: boole
       "Content-Type": contentType,
       "Cache-Control": LIVE_CACHE_CONTROL,
       "CDN-Cache-Control": LIVE_CACHE_CONTROL,
+      "Vercel-CDN-Cache-Control": LIVE_CACHE_CONTROL,
       "Surrogate-Control": LIVE_SURROGATE_CONTROL,
       "ETag": etag,
       ...accentMetaHeaders(accentMeta),
@@ -710,6 +712,7 @@ export function posterHeaders(etag: string, immutable: boolean, isPreview: boole
       "Content-Type": contentType,
       "Cache-Control": LIVE_CACHE_CONTROL,
       "CDN-Cache-Control": LIVE_CACHE_CONTROL,
+      "Vercel-CDN-Cache-Control": LIVE_CACHE_CONTROL,
       "Surrogate-Control": LIVE_SURROGATE_CONTROL,
       "ETag": etag,
       ...accentMetaHeaders(accentMeta),
@@ -730,10 +733,11 @@ export function posterHeaders(etag: string, immutable: boolean, isPreview: boole
   // Uncapped keeps the historical SWR policy byte-identical.
   if (factCapped) {
     const cappedSec = Math.max(0, Math.floor(dynSec))
+    const cappedClientSec = Math.min(cappedSec, 900)
     const cappedCacheControl =
       cappedSec <= 0
         ? "public, no-cache, max-age=0, must-revalidate"
-        : `public, max-age=${cappedSec}, s-maxage=${cappedSec}, must-revalidate`
+        : `public, max-age=${cappedClientSec}, must-revalidate`
     const cappedCdn =
       cappedSec <= 0 ? "public, max-age=0, must-revalidate" : `public, max-age=${cappedSec}, s-maxage=${cappedSec}, must-revalidate`
     const cappedSurrogate = cappedSec <= 0 ? "max-age=0, must-revalidate" : `max-age=${cappedSec}, must-revalidate`
@@ -742,17 +746,19 @@ export function posterHeaders(etag: string, immutable: boolean, isPreview: boole
       "Content-Type": contentType,
       "Cache-Control": cappedCacheControl,
       "CDN-Cache-Control": cappedCdn,
+      "Vercel-CDN-Cache-Control": cappedCdn,
       "Surrogate-Control": cappedSurrogate,
       "ETag": etag,
       ...accentMetaHeaders(accentMeta),
     }
   }
-  const dynamicCacheControl = `public, max-age=${dynSec}, s-maxage=${dynSec}, stale-while-revalidate=86400`
-  const dynamicSurrogate = `max-age=${dynSec}, stale-while-revalidate=86400`
+  const dynamicClientCacheControl = `public, max-age=${Math.min(dynSec, 1800)}, must-revalidate`
+  const dynamicCacheControl = `public, max-age=${dynSec}, s-maxage=${dynSec}, stale-while-revalidate=300`
+  const dynamicSurrogate = `max-age=${dynSec}, stale-while-revalidate=300`
   // Task D: a fact-capped entry must NEVER advertise the 1y immutable policy —
   // the fact deadline owns the lifetime, even when the request looked static.
   const effectiveImmutable = immutable && !factCapped
-  const cacheControl = effectiveImmutable ? POSTER_IMMUTABLE_CACHE_CONTROL : (dynamic || explicitTtl) ? dynamicCacheControl : POSTER_CACHE_CONTROL
+  const cacheControl = effectiveImmutable ? POSTER_IMMUTABLE_CACHE_CONTROL : (dynamic || explicitTtl) ? dynamicClientCacheControl : POSTER_CACHE_CONTROL
   const cdnCacheControl = effectiveImmutable ? POSTER_IMMUTABLE_CACHE_CONTROL : (dynamic || explicitTtl) ? dynamicCacheControl : POSTER_CDN_CACHE_CONTROL
   const surrogate = effectiveImmutable ? "max-age=31536000" : (dynamic || explicitTtl) ? dynamicSurrogate : "max-age=86400, stale-while-revalidate=604800"
   return {
@@ -760,6 +766,7 @@ export function posterHeaders(etag: string, immutable: boolean, isPreview: boole
     "Content-Type": contentType,
     "Cache-Control": cacheControl,
     "CDN-Cache-Control": cdnCacheControl,
+    "Vercel-CDN-Cache-Control": cdnCacheControl,
     "Surrogate-Control": surrogate,
     "ETag": etag,
     ...accentMetaHeaders(accentMeta),
@@ -773,6 +780,7 @@ export function posterNotModifiedHeaders(etag: string, immutable: boolean, dynam
       ...CORS_HEADERS,
       "Cache-Control": LIVE_CACHE_CONTROL,
       "CDN-Cache-Control": LIVE_CACHE_CONTROL,
+      "Vercel-CDN-Cache-Control": LIVE_CACHE_CONTROL,
       "Surrogate-Control": LIVE_SURROGATE_CONTROL,
       "ETag": etag,
       ...accentMetaHeaders(accentMeta),
@@ -783,10 +791,11 @@ export function posterNotModifiedHeaders(etag: string, immutable: boolean, dynam
   // Task D cycle2: capped 304 mirrors the capped 200 — no SWR anywhere.
   if (factCapped) {
     const cappedSec = Math.max(0, Math.floor(dynamicTtlSec ?? DYNAMIC_POSTER_TTL_SEC))
+    const cappedClientSec = Math.min(cappedSec, 900)
     const cappedCacheControl =
       cappedSec <= 0
         ? "public, no-cache, max-age=0, must-revalidate"
-        : `public, max-age=${cappedSec}, s-maxage=${cappedSec}, must-revalidate`
+        : `public, max-age=${cappedClientSec}, must-revalidate`
     const cappedCdn =
       cappedSec <= 0 ? "public, max-age=0, must-revalidate" : `public, max-age=${cappedSec}, s-maxage=${cappedSec}, must-revalidate`
     const cappedSurrogate = cappedSec <= 0 ? "max-age=0, must-revalidate" : `max-age=${cappedSec}, must-revalidate`
@@ -794,6 +803,7 @@ export function posterNotModifiedHeaders(etag: string, immutable: boolean, dynam
       ...CORS_HEADERS,
       "Cache-Control": cappedCacheControl,
       "CDN-Cache-Control": cappedCdn,
+      "Vercel-CDN-Cache-Control": cappedCdn,
       "Surrogate-Control": cappedSurrogate,
       "ETag": etag,
       ...accentMetaHeaders(accentMeta),
@@ -801,16 +811,18 @@ export function posterNotModifiedHeaders(etag: string, immutable: boolean, dynam
   }
   const dynSec = dynamicTtlSec ?? DYNAMIC_POSTER_TTL_SEC
   const explicitTtl = dynamicTtlSec !== undefined
-  const dynamicCacheControl = `public, max-age=${dynSec}, s-maxage=${dynSec}, stale-while-revalidate=86400`
-  const dynamicSurrogate = `max-age=${dynSec}, stale-while-revalidate=86400`
+  const dynamicClientCacheControl = `public, max-age=${Math.min(dynSec, 1800)}, must-revalidate`
+  const dynamicCacheControl = `public, max-age=${dynSec}, s-maxage=${dynSec}, stale-while-revalidate=300`
+  const dynamicSurrogate = `max-age=${dynSec}, stale-while-revalidate=300`
   const effectiveImmutable = immutable && !factCapped
-  const cacheControl = effectiveImmutable ? POSTER_IMMUTABLE_CACHE_CONTROL : (dynamic || explicitTtl) ? dynamicCacheControl : POSTER_CACHE_CONTROL
+  const cacheControl = effectiveImmutable ? POSTER_IMMUTABLE_CACHE_CONTROL : (dynamic || explicitTtl) ? dynamicClientCacheControl : POSTER_CACHE_CONTROL
   const cdnCacheControl = effectiveImmutable ? POSTER_IMMUTABLE_CACHE_CONTROL : (dynamic || explicitTtl) ? dynamicCacheControl : POSTER_CDN_CACHE_CONTROL
   const surrogate = effectiveImmutable ? "max-age=31536000" : (dynamic || explicitTtl) ? dynamicSurrogate : "max-age=86400, stale-while-revalidate=604800"
   return {
     ...CORS_HEADERS,
     "Cache-Control": cacheControl,
     "CDN-Cache-Control": cdnCacheControl,
+    "Vercel-CDN-Cache-Control": cdnCacheControl,
     "Surrogate-Control": surrogate,
     "ETag": etag,
     ...accentMetaHeaders(accentMeta),

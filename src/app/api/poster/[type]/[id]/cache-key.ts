@@ -163,7 +163,10 @@ export async function resolvePosterCacheIdentity(ctx: PosterCacheIdentityContext
   const theatricalKey = theatrical
     ? `:th${theatrical.phase}${theatrical.digital ?? ""}`
     : secondDigital ? `:th2${secondDigital}` : ""
-  const keyBase = `poster:v${RENDER_VERSION}:${mediaType}:${tmdbId}:reg${posterRegion.code}:r${cachedRank ?? "x"}:lr${preTrendRank ?? "x"}${rankTrend ? `:lt${rankTrend === "up" ? "u" : "d"}` : ""}:la${preAnimeRank ?? "x"}:sd${sdHash}:${cacheParams.toString()}${rotateKey}${mapVersion}${dynamicBucketKey}${portraitBaseKey}${configHash ? `:cfg${configHash}` : ""}${formatKey}${qualityKey}${theatricalKey}`
+  const rankSlotKey = (preTrendRank != null || preAnimeRank != null) && !mapping?.badgeRank && !hardenedParams.has("rank") && !hardenedParams.has("rk")
+    ? `:rs${Math.floor(startTime / (6 * 60 * 60 * 1000))}`
+    : ""
+  const keyBase = `poster:v${RENDER_VERSION}:${mediaType}:${tmdbId}:reg${posterRegion.code}:r${cachedRank ?? "x"}:lr${preTrendRank ?? "x"}${rankTrend ? `:lt${rankTrend === "up" ? "u" : "d"}` : ""}:la${preAnimeRank ?? "x"}${rankSlotKey}:sd${sdHash}:${cacheParams.toString()}${rotateKey}${mapVersion}${dynamicBucketKey}${portraitBaseKey}${configHash ? `:cfg${configHash}` : ""}${formatKey}${qualityKey}${theatricalKey}`
   const cacheKey = `${keyBase}${avKey}`
   // A data update changes `avKey` for every title. Instead of a cold miss storm,
   // the previous epoch's body (or the pre-load key right after a restart) is
