@@ -202,6 +202,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
   const setDefaultTheatricalUpcoming = useDefaultsSetter(update, "defaultTheatricalUpcoming")
   const setDefaultTheatricalStremioPill = useDefaultsSetter(update, "defaultTheatricalStremioPill")
   const setDefaultTheatricalSeriesPremiere = useDefaultsSetter(update, "defaultTheatricalSeriesPremiere")
+  const setDefaultRankingOnlyInTop20 = useDefaultsSetter(update, "defaultRankingOnlyInTop20")
   const setDefaultLogoAnchor = useDefaultsSetter(update, "defaultLogoAnchor")
   const setDefaultQualityAnchor = useDefaultsSetter(update, "defaultQualityAnchor")
   const setDefaultSeparateAnchor = useDefaultsSetter(update, "defaultSeparateAnchor")
@@ -257,7 +258,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
     setDefaultDisableCleanPosters, setDefaultPortraitBackdropFallback, setDefaultAutoWordmark,
     setDefaultUppercaseBottom, setDefaultGenreSeparator, setDefaultGenreStarTone, setDefaultUppercaseTop, setDefaultSeparateNativeScale, setDefaultShowVoteCounts, setDefaultSepColor, setDefaultPortraitFitEnabled,
     setDefaultLandscapeFitEnabled, setDefaultNetworkLogo, setDefaultNetworkLogoPosition, setDefaultNetworkLogoStyle,
-    setDefaultNetworkLogoMoveRightOnRank, setDefaultTheatricalInTheaters, setDefaultTheatricalUpcoming, setDefaultTheatricalStremioPill, setDefaultTheatricalSeriesPremiere,
+    setDefaultNetworkLogoMoveRightOnRank, setDefaultTheatricalInTheaters, setDefaultTheatricalUpcoming, setDefaultTheatricalStremioPill, setDefaultTheatricalSeriesPremiere, setDefaultRankingOnlyInTop20,
     setDefaultLogoAnchor, setDefaultQualityAnchor, setDefaultSeparateAnchor, setDefaultTopBadgeAnchor,
     setDefaultExtraBadgeAnchor, setDefaultBottomAnchor, setDefaultNetworkLogoFollowTitle,
     setDefaultPreRelease, setDefaultPreEffects, setDefaultRibbonSide, setDefaultRibbonEnabled, setDefaultPosterShape,

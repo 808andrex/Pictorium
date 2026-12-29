@@ -66,6 +66,7 @@ export function RankingPage({ shape, onPreviewFamilyChange, onOpenLayout, painte
   const [y, setY] = scoped("topBadgeOffsetY", ed.defaultTopBadgeOffsetY, ed.setDefaultTopBadgeOffsetY)
   const trend = (isLandscape ? ed.defaultRankTrendLandscape : ed.defaultRankTrend) === true
   const setTrend = isLandscape ? ed.setDefaultRankTrendLandscape : ed.setDefaultRankTrend
+  const [rankingOnlyInTop20, setRankingOnlyInTop20] = scoped("rankingOnlyInTop20", ed.defaultRankingOnlyInTop20, ed.setDefaultRankingOnlyInTop20)
 
   if (!top.rankMasterVisible) return <Notice role="note">{t("ui.settingsTurnOn")}</Notice>
 
@@ -78,6 +79,9 @@ export function RankingPage({ shape, onPreviewFamilyChange, onOpenLayout, painte
       <p className="max-w-[660px] pb-1 text-[13px] leading-relaxed text-muted">{t("ui.rankingsToggleHint")}</p>
       <Row label={t("ui.rankTrendLabel")} hint={t("ui.rankTrendHint")}>
         <Toggle value={trend} onChange={setTrend} label={t("ui.rankTrendLabel")} />
+      </Row>
+      <Row label={t("ui.rankingOnlyInTop20")} hint={t("ui.rankingOnlyInTop20Hint")}>
+        <Toggle value={rankingOnlyInTop20} onChange={setRankingOnlyInTop20} label={t("ui.rankingOnlyInTop20")} />
       </Row>
       {standard ? (
         <>

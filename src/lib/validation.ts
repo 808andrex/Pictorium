@@ -271,6 +271,7 @@ export const mappingSchema = z.object({
   theatricalUpcoming: z.boolean().nullable().optional(),
   theatricalStremioPill: z.boolean().nullable().optional(),
   theatricalSeriesPremiere: z.boolean().nullable().optional(),
+  rankingOnlyInTop20: z.boolean().nullable().optional(),
   logoAnchor: z.enum(LOGO_ANCHORS).nullable().optional(),
   qualityAnchor: z.enum(QUALITY_ANCHORS).nullable().optional(),
   ...frameFieldSchemas(),
@@ -357,6 +358,7 @@ export const mappingSchema = z.object({
   theatricalUpcoming: z.boolean().nullable().optional(),
   theatricalStremioPill: z.boolean().nullable().optional(),
   theatricalSeriesPremiere: z.boolean().nullable().optional(),
+  rankingOnlyInTop20: z.boolean().nullable().optional(),
     logoAnchor: z.enum(LOGO_ANCHORS).nullable().optional(),
     qualityAnchor: z.enum(QUALITY_ANCHORS).nullable().optional(),
   separateAnchor: z.enum(SEPARATE_ANCHORS).nullable().optional(),
@@ -536,6 +538,7 @@ export const posterQuerySchema = z.object({
   thtUp: boundedQueryString(4),
   thtPill: boundedQueryString(4),
   thtTv: boundedQueryString(4),
+  rankCatOnly: boundedQueryString(4),
   lanc: boundedQueryString(8),
   qanc: boundedQueryString(8),
   // Cornice qualità/rating "x,y,w,h" permille (max 4×4 cifre + virgole, con margine).

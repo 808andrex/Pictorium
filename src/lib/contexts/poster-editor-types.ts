@@ -247,6 +247,8 @@ export interface PosterEditorCtx {
   setTheatricalStremioPill: (v: boolean | ((prev: boolean) => boolean)) => void
   theatricalSeriesPremiere: boolean
   setTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
+  rankingOnlyInTop20: boolean
+  setRankingOnlyInTop20: (v: boolean | ((prev: boolean) => boolean)) => void
   setLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   /** Bozza per-title di una famiglia cornice (chiave = BADGE_FRAME_REGISTRY[family].key). */
@@ -605,6 +607,8 @@ export interface PosterEditorCtx {
   setDefaultTheatricalStremioPill: (v: boolean | ((prev: boolean) => boolean)) => void
   defaultTheatricalSeriesPremiere: boolean
   setDefaultTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
+  defaultRankingOnlyInTop20: boolean
+  setDefaultRankingOnlyInTop20: (v: boolean | ((prev: boolean) => boolean)) => void
   setDefaultLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setDefaultQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   setDefaultSeparateAnchor: (v: SeparateAnchor | ((prev: SeparateAnchor) => SeparateAnchor)) => void

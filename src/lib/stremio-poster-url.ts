@@ -277,6 +277,7 @@ export function buildStremioPosterUrl(input: BuildStremioPosterUrlInput): URL {
     theatricalUpcoming: (eff?.theatricalUpcoming ?? sd.theatricalUpcoming) !== false,
     theatricalStremioPill: (eff?.theatricalStremioPill ?? sd.theatricalStremioPill) === true,
     theatricalSeriesPremiere: (eff?.theatricalSeriesPremiere ?? sd.theatricalSeriesPremiere) !== false,
+    rankingOnlyInTop20: (eff?.rankingOnlyInTop20 ?? sd.rankingOnlyInTop20) === true,
     logoAnchor: eff?.logoAnchor ?? sd.logoAnchor,
     qualityAnchor: eff?.qualityAnchor ?? sd.qualityAnchor,
     // Cornice: catena completa risolta qui (eff > sd). Emissione minima (cache

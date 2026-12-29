@@ -80,6 +80,7 @@ export type BuildUrlPatternsEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalUpcoming"
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
+  | "defaultRankingOnlyInTop20"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -143,6 +144,7 @@ export type BuildUrlPatternsEditor = Pick<PosterEditorCtx,
   | "theatricalUpcoming"
   | "theatricalStremioPill"
   | "theatricalSeriesPremiere"
+  | "rankingOnlyInTop20"
   | "networkLogoScale"
   | "posterFreshScope"
   | "posterLayoutOthers"
@@ -260,6 +262,7 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     defaultTheatricalUpcoming,
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
+    defaultRankingOnlyInTop20,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -323,6 +326,7 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     theatricalUpcoming,
     theatricalStremioPill,
     theatricalSeriesPremiere,
+    rankingOnlyInTop20,
     networkLogoScale,
     posterFreshScope,
     posterLayoutOthers,
@@ -452,6 +456,7 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     theatricalUpcoming: noPreview ? defaultTheatricalUpcoming : theatricalUpcoming,
     theatricalStremioPill: noPreview ? defaultTheatricalStremioPill : theatricalStremioPill,
     theatricalSeriesPremiere: noPreview ? defaultTheatricalSeriesPremiere : theatricalSeriesPremiere,
+    rankingOnlyInTop20: noPreview ? defaultRankingOnlyInTop20 : rankingOnlyInTop20,
     logoAnchor: noPreview ? defaultLogoAnchor : logoAnchor,
     qualityAnchor: noPreview ? defaultQualityAnchor : qualityAnchor,
     separateAnchor: noPreview ? defaultSeparateAnchor : separateAnchor,

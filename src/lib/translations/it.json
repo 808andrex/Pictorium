@@ -1843,5 +1843,7 @@
   "badge.seriesPremiere": "Prima TV",
   "ui.theatricalSeriesPremiere": "Serie in prima TV",
   "ui.theatricalSeriesPremiereHint": "Mostra «PRIMA TV» nella pillola superiore per le serie o stagioni appena uscite.",
-  "badge.newEpisodesPill": "Nuovi\nEpisodi"
+  "badge.newEpisodesPill": "Nuovi\nEpisodi",
+  "ui.rankingOnlyInTop20": "Mostra classifica solo nei cataloghi Top 20",
+  "ui.rankingOnlyInTop20Hint": "Mostra il numero di classifica solo nei cataloghi Top 20 (nascosto in Trakt, Watchlist, ricerca e altre liste)."
 }

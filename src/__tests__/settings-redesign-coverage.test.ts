@@ -57,6 +57,7 @@ const SESSION_PAGES = {
   defaultLogoFrameLandscape: "title",
 
   defaultRankingBadges: "ranking",
+  defaultRankingOnlyInTop20: "ranking",
   defaultRankingBadgeStyle: "ranking",
   defaultRibbonEnabled: "ranking",
   defaultRibbonSide: "ranking",

@@ -64,6 +64,7 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalUpcoming"
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
+  | "defaultRankingOnlyInTop20"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -152,6 +153,7 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "setTheatricalUpcoming"
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
+  | "setRankingOnlyInTop20"
   | "setNetworkLogoScale"
   | "setPosterFreshScope"
   | "setPosterLayoutOthers"
@@ -258,6 +260,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     defaultTheatricalUpcoming,
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
+    defaultRankingOnlyInTop20,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -346,6 +349,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalUpcoming,
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
+    setRankingOnlyInTop20,
     setNetworkLogoScale,
     setPosterFreshScope,
     setPosterLayoutOthers,
@@ -490,6 +494,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalUpcoming(eff?.theatricalUpcoming ?? landDef?.theatricalUpcoming ?? defaultTheatricalUpcoming)
     setTheatricalStremioPill(eff?.theatricalStremioPill ?? landDef?.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(eff?.theatricalSeriesPremiere ?? landDef?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
+    setRankingOnlyInTop20(eff?.rankingOnlyInTop20 ?? landDef?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
     setLogoAnchor(eff?.logoAnchor ?? landDef?.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(eff?.qualityAnchor ?? landDef?.qualityAnchor ?? defaultQualityAnchor)
     // Bozza = cornice del titolo per la shape aperta (solo portrait).
@@ -778,6 +783,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalUpcoming(unmappedLand?.theatricalUpcoming ?? defaultTheatricalUpcoming)
     setTheatricalStremioPill(unmappedLand?.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(unmappedLand?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
+    setRankingOnlyInTop20(unmappedLand?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
     setLogoAnchor(unmappedLand?.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(unmappedLand?.qualityAnchor ?? defaultQualityAnchor)
     for (const f of BADGE_FRAME_FAMILIES) setFrame(f, null)

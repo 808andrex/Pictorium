@@ -1843,5 +1843,7 @@
   "badge.seriesPremiere": "Premiere",
   "ui.theatricalSeriesPremiere": "Series premiere",
   "ui.theatricalSeriesPremiereHint": "Shows «PREMIERE» in the top pill for newly released series or new seasons.",
-  "badge.newEpisodesPill": "New\nEpisodes"
+  "badge.newEpisodesPill": "New\nEpisodes",
+  "ui.rankingOnlyInTop20": "Show ranking only in Top 20 catalogs",
+  "ui.rankingOnlyInTop20Hint": "Burns the ranking number only on Top 20 catalog rows (hidden in Trakt, Watchlist, search, and other lists)."
 }

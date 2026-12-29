@@ -788,6 +788,7 @@ export interface PosterRenderConfig {
   theatricalUpcoming: boolean
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
+  rankingOnlyInTop20: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** `sepanc`: ancora manuale della colonna rating separati (`auto` = segue la qualità). */
@@ -1614,6 +1615,10 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
   const theatricalSeriesPremiere: boolean = rawThtTv !== null
     ? rawThtTv !== "0"
     : (m?.theatricalSeriesPremiere ?? configOverride?.theatricalSeriesPremiere ?? esd.theatricalSeriesPremiere ?? sd.theatricalSeriesPremiere ?? true)
+  const rawRankCatOnly = q.get("rankCatOnly")
+  const rankingOnlyInTop20: boolean = rawRankCatOnly !== null
+    ? rawRankCatOnly !== "0"
+    : (m?.rankingOnlyInTop20 ?? configOverride?.rankingOnlyInTop20 ?? esd.rankingOnlyInTop20 ?? sd.rankingOnlyInTop20 ?? false)
   // logoAnchor arriva da `resolveLogoFitGeometry` (catena unica con il
   // best-fit): qui restano solo le altre ancore.
   const qualityAnchor: QualityAnchor = resolveQualityAnchor({
@@ -1824,6 +1829,7 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
     theatricalUpcoming,
     theatricalStremioPill,
     theatricalSeriesPremiere,
+    rankingOnlyInTop20,
     logoAnchor,
     qualityAnchor,
     separateAnchor,

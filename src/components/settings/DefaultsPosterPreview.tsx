@@ -111,6 +111,7 @@ interface DefaultsPosterPreviewProps {
     defaultTheatricalUpcoming: boolean
     defaultTheatricalStremioPill: boolean
     defaultTheatricalSeriesPremiere: boolean
+    defaultRankingOnlyInTop20: boolean
     defaultLogoAnchor: import("@/lib/types").LogoAnchor
     defaultQualityAnchor: import("@/lib/types").QualityAnchor
     defaultQualityFrame: string | null
@@ -355,6 +356,7 @@ export function buildDefaultsPreviewUrlFromEditor(
       defaultTheatricalUpcoming: ed.defaultTheatricalUpcoming,
       defaultTheatricalStremioPill: ed.defaultTheatricalStremioPill,
       defaultTheatricalSeriesPremiere: ed.defaultTheatricalSeriesPremiere,
+      defaultRankingOnlyInTop20: ed.defaultRankingOnlyInTop20,
       defaultLogoAnchor: ed.defaultLogoAnchor,
       defaultQualityAnchor: ed.defaultQualityAnchor,
       defaultQualityFrame: ed.defaultQualityFrame,
@@ -635,6 +637,7 @@ export function DefaultsPosterPreview({ suspended, previewShape, demoMedia, onDe
     ed.defaultTheatricalUpcoming,
     ed.defaultTheatricalStremioPill,
     ed.defaultTheatricalSeriesPremiere,
+    ed.defaultRankingOnlyInTop20,
     ed.defaultLogoAnchor,
     ed.defaultQualityAnchor,
     ed.defaultQualityFrame,

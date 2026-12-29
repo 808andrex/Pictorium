@@ -235,7 +235,11 @@ export async function jwCatalog(ctx: BranchContext): Promise<Response | BranchRe
       d = null
     }
     if (!d && !(row.title && row.title.length > 0)) return null
-    const posterAndShape = await buildPosterRowUrls(posterCtx, stType, row.tmdbId)
+    const top20RankBuster = !isJwPopularOrTrending && posterCtx.defaults.rankingOnlyInTop20 === true
+      && typeof row.rank === "number" && Number.isInteger(row.rank) && row.rank >= 1 && row.rank <= 20
+      ? row.rank
+      : undefined
+    const posterAndShape = await buildPosterRowUrls(posterCtx, stType, row.tmdbId, null, top20RankBuster)
     const logo = rowLogoSuppressed(posterAndShape.posterShape, posterAndShape.landscapePoster) || !apiKey
       ? undefined
       : await catalogLogo(rowMedia, row.tmdbId, apiKey, titleLang)

@@ -166,6 +166,7 @@ export const configTokenSchema = z.object({
   theatricalUpcoming: z.boolean().optional(),
   theatricalStremioPill: z.boolean().optional(),
   theatricalSeriesPremiere: z.boolean().optional(),
+  rankingOnlyInTop20: z.boolean().optional(),
   logoAnchor: z.enum(LOGO_ANCHORS).optional(),
   qualityAnchor: z.enum(QUALITY_ANCHORS).optional(),
   // Cornici chrome "x,y,w,h" (permille) o "0"; forma validata da badge-frame.

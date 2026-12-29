@@ -642,7 +642,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
     // il badge, mai fallback al live). `rk` invalido = assente (legacy).
     const qRank = hardenedParams.get("rank")
     const qLabel = hardenedParams.get("label")
-    const finalRank = resolveFinalRankWithListContext(qRank, hardenedParams.get("rk"), rankingRank)
+    const rawFinalRank = resolveFinalRankWithListContext(qRank, hardenedParams.get("rk"), rankingRank)
+    const rawRankCatOnly = hardenedParams.get("rankCatOnly")
+    const earlyRankingOnlyInTop20: boolean = rawRankCatOnly !== null
+      ? rawRankCatOnly !== "0"
+      : (earlyEffMapping?.rankingOnlyInTop20 ?? configOverride?.rankingOnlyInTop20 ?? earlyEffSd.rankingOnlyInTop20 ?? sd.rankingOnlyInTop20 ?? false)
+    const suppressNonCatalogRank = !isPreview && earlyRankingOnlyInTop20 && hardenedParams.get("rk") === null && qRank === null
+    const finalRank = suppressNonCatalogRank ? null : rawFinalRank
 
     // Fase 6 (observability): fine della fase fetch (mapping/defaults + TMDB +
     // JW + premi + immagini + selezione logo). Da qui in poi solo CPU locale.
@@ -900,7 +906,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       genreBadgeOffsetX, genreBadgeOffsetY, qualityBadgeOffsetX, qualityBadgeOffsetY,
       networkLogoOffsetX, networkLogoOffsetY,
       mediaType: mediaType as "movie" | "tv",
-      finalRank, animeRankResult, rankingResult,
+      finalRank, animeRankResult: suppressNonCatalogRank ? null : animeRankResult, rankingResult: suppressNonCatalogRank ? null : rankingResult,
       // Il suffisso vale solo se il rank finale è proprio quello automatico.
       rankTrend: hardenedParams.get("rt") !== "1" || finalRank === null
         ? null

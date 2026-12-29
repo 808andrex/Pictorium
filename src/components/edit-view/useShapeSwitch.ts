@@ -186,7 +186,7 @@ export function useShapeSwitch({ selectedMapping, setPendingRemove }: {
       customRatings: ed.customRatings, separateRatings: ed.separateRatings,
       badgeStyle: ed.badgeStyle, rankingBadgeStyle: ed.rankingBadgeStyle, extraBadgeStyle: ed.extraBadgeStyle,
       badgeFont: ed.badgeFont, qualityBadgeStyle: ed.qualityBadgeStyle, videoFormats: ed.videoFormats,
-      networkLogo: ed.networkLogo, networkLogoPosition: ed.networkLogoPosition, networkLogoStyle: ed.networkLogoStyle, networkLogoMoveRightOnRank: ed.networkLogoMoveRightOnRank, theatricalInTheaters: ed.theatricalInTheaters, theatricalUpcoming: ed.theatricalUpcoming, theatricalStremioPill: ed.theatricalStremioPill, theatricalSeriesPremiere: ed.theatricalSeriesPremiere, ribbonEnabled: ed.ribbonEnabled,
+      networkLogo: ed.networkLogo, networkLogoPosition: ed.networkLogoPosition, networkLogoStyle: ed.networkLogoStyle, networkLogoMoveRightOnRank: ed.networkLogoMoveRightOnRank, theatricalInTheaters: ed.theatricalInTheaters, theatricalUpcoming: ed.theatricalUpcoming, theatricalStremioPill: ed.theatricalStremioPill, theatricalSeriesPremiere: ed.theatricalSeriesPremiere, rankingOnlyInTop20: ed.rankingOnlyInTop20, ribbonEnabled: ed.ribbonEnabled,
       logoAnchor: ed.logoAnchor,
       qualityAnchor: ed.qualityAnchor,
       networkFrame: ed.networkFrame,
@@ -459,6 +459,7 @@ export function useShapeSwitch({ selectedMapping, setPendingRemove }: {
         theatricalUpcoming: ed.defaultTheatricalUpcoming,
         theatricalStremioPill: ed.defaultTheatricalStremioPill,
         theatricalSeriesPremiere: ed.defaultTheatricalSeriesPremiere,
+        rankingOnlyInTop20: ed.defaultRankingOnlyInTop20,
         logoAnchor: ed.defaultLogoAnchor,
         qualityAnchor: ed.defaultQualityAnchor,
         networkFrame: ed.defaultNetworkFrame,
@@ -516,6 +517,7 @@ export function useShapeSwitch({ selectedMapping, setPendingRemove }: {
       ed.setTheatricalUpcoming(resolveBadge("theatricalUpcoming") as boolean)
       ed.setTheatricalStremioPill(resolveBadge("theatricalStremioPill") as boolean)
       ed.setTheatricalSeriesPremiere(resolveBadge("theatricalSeriesPremiere") as boolean)
+      ed.setRankingOnlyInTop20(resolveBadge("rankingOnlyInTop20") as boolean)
       ed.setLogoAnchor(resolveBadge("logoAnchor") as typeof ed.logoAnchor)
       ed.setQualityAnchor(resolveBadge("qualityAnchor") as typeof ed.qualityAnchor)
       for (const f of BADGE_FRAME_FAMILIES) ed.setFrame(f, titleOwnFrame(f))

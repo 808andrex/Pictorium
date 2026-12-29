@@ -66,6 +66,7 @@ const PLACES = {
   logoAnchor: "title",
 
   rankingBadges: "ranking",
+  rankingOnlyInTop20: "ranking",
   rankingBadgeStyle: "ranking",
   ribbonEnabled: "ranking",
   topBadgeAnchor: "ranking",

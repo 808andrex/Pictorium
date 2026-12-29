@@ -243,6 +243,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   defaultTheatricalUpcoming: boolean
   defaultTheatricalStremioPill: boolean
   defaultTheatricalSeriesPremiere: boolean
+  defaultRankingOnlyInTop20: boolean
   defaultLogoAnchor: LogoAnchor
   defaultQualityAnchor: QualityAnchor
   /** Cornice qualità globale portrait (permille `x,y,w,h`); null = nessuna. Persistita (chiave flat `qualityFrame`). */
@@ -348,6 +349,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   theatricalUpcoming: boolean
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
+  rankingOnlyInTop20: boolean
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** Cornice qualità permille `x,y,w,h` (portrait); null = eredita; "0" = none. */
@@ -544,6 +546,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   defaultTheatricalUpcoming: true,
   defaultTheatricalStremioPill: false,
   defaultTheatricalSeriesPremiere: true,
+  defaultRankingOnlyInTop20: false,
   defaultLogoAnchor: "auto",
   defaultQualityAnchor: "auto",
   defaultQualityFrame: null,
@@ -615,6 +618,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   theatricalUpcoming: true,
   theatricalStremioPill: false,
   theatricalSeriesPremiere: true,
+  rankingOnlyInTop20: false,
   logoAnchor: "auto",
   qualityAnchor: "auto",
   qualityFrame: null,
@@ -903,6 +907,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   defaultTheatricalUpcoming?: boolean
   defaultTheatricalStremioPill?: boolean
   defaultTheatricalSeriesPremiere?: boolean
+  defaultRankingOnlyInTop20?: boolean
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   defaultSeparateAnchor?: SeparateAnchor
@@ -917,6 +922,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   theatricalUpcoming?: boolean
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
+  rankingOnlyInTop20?: boolean
   logoAnchor?: LogoAnchor
   qualityAnchor?: QualityAnchor
   qualityFrame?: string | null
@@ -1409,6 +1415,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     defaultTheatricalUpcoming: d.defaultTheatricalUpcoming ?? d.theatricalUpcoming ?? true,
     defaultTheatricalStremioPill: d.defaultTheatricalStremioPill ?? d.theatricalStremioPill ?? false,
     defaultTheatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere ?? d.theatricalSeriesPremiere ?? true,
+    defaultRankingOnlyInTop20: d.defaultRankingOnlyInTop20 ?? d.rankingOnlyInTop20 ?? false,
     defaultLogoAnchor: isLogoAnchor(d.defaultLogoAnchor)
       ? d.defaultLogoAnchor
       : (isLogoAnchor(d.logoAnchor) ? d.logoAnchor : "auto"),
@@ -1519,6 +1526,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     theatricalUpcoming: d.theatricalUpcoming ?? d.defaultTheatricalUpcoming ?? true,
     theatricalStremioPill: d.theatricalStremioPill ?? d.defaultTheatricalStremioPill ?? false,
     theatricalSeriesPremiere: d.theatricalSeriesPremiere ?? d.defaultTheatricalSeriesPremiere ?? true,
+    rankingOnlyInTop20: d.rankingOnlyInTop20 ?? d.defaultRankingOnlyInTop20 ?? false,
     logoAnchor: isLogoAnchor(d.logoAnchor)
       ? d.logoAnchor
       : (isLogoAnchor(d.defaultLogoAnchor) ? d.defaultLogoAnchor : "auto"),
@@ -1755,6 +1763,7 @@ export function defaultsToPayload(d: DefaultsState): Record<string, unknown> {
     theatricalUpcoming: d.defaultTheatricalUpcoming,
     theatricalStremioPill: d.defaultTheatricalStremioPill,
     theatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere,
+    rankingOnlyInTop20: d.defaultRankingOnlyInTop20,
     logoAnchor: d.defaultLogoAnchor,
     qualityAnchor: d.defaultQualityAnchor,
     // Sempre emesse (PUT fa merge): null = nessuna cornice, chiave rimossa dallo storage.

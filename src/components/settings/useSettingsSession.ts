@@ -803,6 +803,7 @@ export function useSettingsSession(): SettingsSessionResult {
       setDefaultTheatricalUpcoming: makeSimpleSetter(updateSession, "defaultTheatricalUpcoming"),
       setDefaultTheatricalStremioPill: makeSimpleSetter(updateSession, "defaultTheatricalStremioPill"),
       setDefaultTheatricalSeriesPremiere: makeSimpleSetter(updateSession, "defaultTheatricalSeriesPremiere"),
+      setDefaultRankingOnlyInTop20: makeSimpleSetter(updateSession, "defaultRankingOnlyInTop20"),
       setDefaultLogoAnchor: makeSimpleSetter(updateSession, "defaultLogoAnchor"),
       setDefaultQualityAnchor: makeSimpleSetter(updateSession, "defaultQualityAnchor"),
       setDefaultFrame: (family: BadgeFrameFamily, v: string | null, shape?: string | null, layout: FrameLayout = "standard") =>
