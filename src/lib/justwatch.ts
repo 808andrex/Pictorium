@@ -3,6 +3,7 @@ import { combineAbortSignals } from "./abort-signal"
 import { joinFlight, type Flight } from "./shared-flight"
 import { timedFetch } from "./outbound-stats"
 import { envWithFallback } from "@/lib/env-compat"
+import { tmdbFindByImdb } from "./tmdb"
 import { createCircuitBreaker } from "@/lib/circuit-breaker"
 import { GLOBAL_REGION_CODE } from "./regions"
 import type { VideoFormat } from "./av-specs"
@@ -551,6 +552,7 @@ export async function getJWRankings(
    * publish as a genuine empty snapshot.
    */
   strict?: boolean,
+  tmdbApiKey?: string,
 ): Promise<JWRankEntry[]> {
   const cacheKey = jwRankingsCacheKey(objectType, country, first, packages, language)
   const cached = rankingsCache.get(cacheKey)
@@ -670,6 +672,15 @@ export async function getJWRankings(
   const edges = (json?.data?.streamingCharts?.edges ?? []) as JWLooseEdge[]
   const seenTmdb = new Set<number>()
   const result: JWRankEntry[] = []
+  const pendingImdb: Array<{
+    imdbId: string
+    rank: number
+    title: string | null
+    trend?: "UP" | "DOWN" | "STABLE"
+    trendDifference?: number
+    topRank?: number
+    daysInTop10?: number
+  }> = []
   // La classifica rispecchia la fonte: i titoli annunciati ma non ancora usciti
   // restano al loro rank. Per nasconderli c'è l'opt-in `hideUnreleasedMovies`.
 
@@ -681,18 +692,56 @@ export async function getJWRankings(
     const title = showContent?.title || nodeContent?.title || null
     const info = e?.streamingChartInfo
     const rank = info?.rank
-    if (!tmdbId || !rank || seenTmdb.has(tmdbId)) continue
-    seenTmdb.add(tmdbId)
-    // Campi trend solo se presenti: le righe senza restano identiche a prima.
-    const trend = info?.trend === "UP" || info?.trend === "DOWN" || info?.trend === "STABLE" ? info.trend : undefined
-    result.push({
-      tmdbId, imdbId, rank, title,
+    if (!rank) continue
+    const trend: "UP" | "DOWN" | "STABLE" | undefined =
+      info?.trend === "UP" || info?.trend === "DOWN" || info?.trend === "STABLE" ? info.trend : undefined
+    const extras = {
       ...(trend ? { trend } : {}),
       ...(typeof info?.trendDifference === "number" ? { trendDifference: info.trendDifference } : {}),
       ...(typeof info?.topRank === "number" ? { topRank: info.topRank } : {}),
       ...(typeof info?.daysInTop10 === "number" ? { daysInTop10: info.daysInTop10 } : {}),
-    })
-    if (result.length >= first) break
+    }
+    if (!tmdbId) {
+      if (imdbId && pendingImdb.length + result.length < first * 2) {
+        pendingImdb.push({ imdbId, rank, title, ...extras })
+      }
+      continue
+    }
+    if (seenTmdb.has(tmdbId)) continue
+    seenTmdb.add(tmdbId)
+    result.push({ tmdbId, imdbId, rank, title, ...extras })
+    if (result.length >= first && pendingImdb.length === 0) break
+  }
+
+  if (pendingImdb.length > 0) {
+    const resolveKey = tmdbApiKey || envWithFallback("TMDB_API_KEY") || process.env.TMDB_API_KEY || process.env.TMDB_KEY || undefined
+    const media = objectType === "MOVIE" ? "movie" : "tv"
+    const resolved = await Promise.all(
+      pendingImdb.map(async (item) => {
+        try {
+          const id = await tmdbFindByImdb(item.imdbId, media, resolveKey, requestSignal)
+          return id ? { ...item, tmdbId: id } : null
+        } catch {
+          return null
+        }
+      }),
+    )
+    for (const r of resolved) {
+      if (!r || seenTmdb.has(r.tmdbId)) continue
+      seenTmdb.add(r.tmdbId)
+      result.push({
+        tmdbId: r.tmdbId,
+        imdbId: r.imdbId,
+        rank: r.rank,
+        title: r.title,
+        ...(r.trend ? { trend: r.trend } : {}),
+        ...(r.trendDifference !== undefined ? { trendDifference: r.trendDifference } : {}),
+        ...(r.topRank !== undefined ? { topRank: r.topRank } : {}),
+        ...(r.daysInTop10 !== undefined ? { daysInTop10: r.daysInTop10 } : {}),
+      })
+    }
+    result.sort((a, b) => a.rank - b.rank)
+    if (result.length > first) result.length = first
   }
 
   cacheRankingsResult(cacheKey, result)
