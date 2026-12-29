@@ -201,10 +201,13 @@ export async function jwCatalog(ctx: BranchContext): Promise<Response | BranchRe
         ? ranking.items.filter((item) => item.rank > top20Skip && item.rank <= top20Skip + 20)
         : ranking.items.slice(top20Skip, top20Skip + 20)
       uniqueRows = rankedRows
-        // No automatic rank override on any catalog row (Top-20-only
-        // contract): the badge resolves live from the effective
-        // ranking source at render.
-        .map((item) => ({ tmdbId: item.tmdbId, imdbId: item.imdbId, title: item.title, rank: undefined }))
+        // No automatic rank override on any catalog row unless rankingOnlyInTop20 is enabled.
+        .map((item, idx) => ({
+          tmdbId: item.tmdbId,
+          imdbId: item.imdbId,
+          title: item.title,
+          rank: posterCtx.defaults.rankingOnlyInTop20 === true ? (item.rank ?? (top20Skip + idx + 1)) : undefined,
+        }))
       // Canonical slice of the published snapshot: eligible for the
       // 12h fenced ready body (empty slices stay 60s via responseTtl).
       servedCanonical = true

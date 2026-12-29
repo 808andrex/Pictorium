@@ -22,6 +22,14 @@ const QUERY = `query GetStreamingChartInfo($country: Country!, $countryStreaming
             externalIds { tmdbId imdbId }
           }
         }
+        ... on Season {
+          show {
+            content(country: $country, language: $language) {
+              title
+              externalIds { tmdbId imdbId }
+            }
+          }
+        }
       }
     }
   }
@@ -457,6 +465,12 @@ interface JWLooseEdge {
       readonly originalReleaseDate?: string | null
       readonly externalIds?: { readonly tmdbId?: number | string | null; readonly imdbId?: string | null }
     }
+    readonly show?: {
+      readonly content?: {
+        readonly title?: string | null
+        readonly externalIds?: { readonly tmdbId?: number | string | null; readonly imdbId?: string | null }
+      }
+    }
   }
   readonly streamingChartInfo?: {
     readonly rank?: number | null
@@ -481,7 +495,8 @@ function assertStrictJWChartsShape(json: unknown, objectType: string): asserts j
   }
   if (charts.edges.length > 0) {
     const hasId = charts.edges.some((e) => {
-      const raw = (e as { node?: { content?: { externalIds?: { tmdbId?: unknown } } } } | null)?.node?.content?.externalIds?.tmdbId
+      const node = (e as { node?: { content?: { externalIds?: { tmdbId?: unknown } }; show?: { content?: { externalIds?: { tmdbId?: unknown } } } } } | null)?.node
+      const raw = node?.content?.externalIds?.tmdbId ?? node?.show?.content?.externalIds?.tmdbId
       const n = Number(raw)
       return Number.isFinite(n) && n > 0
     })
@@ -659,9 +674,11 @@ export async function getJWRankings(
   // restano al loro rank. Per nasconderli c'è l'opt-in `hideUnreleasedMovies`.
 
   for (const e of edges) {
-    const tmdbId = Number(e?.node?.content?.externalIds?.tmdbId)
-    const imdbId = e?.node?.content?.externalIds?.imdbId || null
-    const title = e?.node?.content?.title || null
+    const nodeContent = e?.node?.content
+    const showContent = e?.node?.show?.content
+    const tmdbId = Number(nodeContent?.externalIds?.tmdbId || showContent?.externalIds?.tmdbId)
+    const imdbId = nodeContent?.externalIds?.imdbId || showContent?.externalIds?.imdbId || null
+    const title = showContent?.title || nodeContent?.title || null
     const info = e?.streamingChartInfo
     const rank = info?.rank
     if (!tmdbId || !rank || seenTmdb.has(tmdbId)) continue
