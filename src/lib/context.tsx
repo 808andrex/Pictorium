@@ -775,7 +775,7 @@ export function usePictorium(): PictoriumCtx {
     defaultGlobalBadges, defaultRankingBadges, defaultBadgeGenre, defaultBadgeYear, defaultBadgeRating,
     defaultBadgeQuality, defaultAgeBadge, defaultAgeCountry, defaultAgeBadgeStyle, defaultAwardBadgeStyle,
     defaultCustomRatings, defaultSeparateRatings, defaultBadgeFont, defaultQualityBadgeStyle,
-    defaultQualityGroupLayout, defaultVideoFormats, defaultNetworkLogo, defaultNetworkLogoPosition, defaultNetworkLogoStyle, defaultNetworkLogoMoveRightOnRank, defaultTheatricalInTheaters, defaultTheatricalUpcoming, defaultTheatricalStremioPill,
+    defaultQualityGroupLayout, defaultVideoFormats, defaultNetworkLogo, defaultNetworkLogoPosition, defaultNetworkLogoStyle, defaultNetworkLogoMoveRightOnRank, defaultTheatricalInTheaters, defaultTheatricalUpcoming, defaultTheatricalStremioPill, defaultGenreTextColor,
     defaultRibbonEnabled,
     defaultLogoAnchor,
     defaultQualityAnchor,
