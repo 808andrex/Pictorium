@@ -128,6 +128,7 @@ const USER_SAVED = {
   theatricalStremioPill: false,
   theatricalSeriesPremiere: true,
   theatricalDateWindow: true,
+  showRecentNewBadge: true,
   rankingOnlyInTop20: false,
   genreTextColor: "",
   logoAnchor: "auto",

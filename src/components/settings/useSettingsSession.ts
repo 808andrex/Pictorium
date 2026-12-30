@@ -805,6 +805,7 @@ export function useSettingsSession(): SettingsSessionResult {
       setDefaultTheatricalStremioPill: makeSimpleSetter(updateSession, "defaultTheatricalStremioPill"),
       setDefaultTheatricalSeriesPremiere: makeSimpleSetter(updateSession, "defaultTheatricalSeriesPremiere"),
       setDefaultTheatricalDateWindow: makeSimpleSetter(updateSession, "defaultTheatricalDateWindow"),
+      setDefaultShowRecentNewBadge: makeSimpleSetter(updateSession, "defaultShowRecentNewBadge"),
       setDefaultRankingOnlyInTop20: makeSimpleSetter(updateSession, "defaultRankingOnlyInTop20"),
       setDefaultLogoAnchor: makeSimpleSetter(updateSession, "defaultLogoAnchor"),
       setDefaultQualityAnchor: makeSimpleSetter(updateSession, "defaultQualityAnchor"),

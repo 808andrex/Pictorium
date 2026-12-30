@@ -1851,5 +1851,8 @@
   "ui.genreTextColorWhite": "White",
   "ui.genreTextColorBlack": "Black",
   "ui.theatricalDateWindow": "Show arrival date (3-month window)",
-  "ui.theatricalDateWindowHint": "When the release is within the next 3 months (1–92 days), shows the short date in the top pill; otherwise keeps «COMING SOON»."
+  "ui.theatricalDateWindowHint": "When the release is within the next 3 months (1–92 days), shows the short date in the top pill; otherwise keeps «COMING SOON».",
+  "badge.recentNewPill": "NEW",
+  "ui.showRecentNewBadge": "Show NEW badge (8–30 days)",
+  "ui.showRecentNewBadgeHint": "Shows «NEW» in the top pill between days 8 and 30 after movie or series release (days 0–7 show «PREMIERE»)."
 }

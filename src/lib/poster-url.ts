@@ -182,6 +182,7 @@ interface BadgeParams {
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   theatricalDateWindow?: boolean
+  showRecentNewBadge?: boolean
   rankingOnlyInTop20?: boolean
   genreTextColor?: string | null
   /** Cornice `qfr` (permille, portrait). `null` = esplicito "nessuna"; undefined = non emesso. */
@@ -481,6 +482,7 @@ export function buildUrlPattern(bp: BadgeParams & {
     theatricalStremioPill: bp.theatricalStremioPill,
     theatricalSeriesPremiere: bp.theatricalSeriesPremiere,
     theatricalDateWindow: bp.theatricalDateWindow,
+    showRecentNewBadge: bp.showRecentNewBadge,
     rankingOnlyInTop20: bp.rankingOnlyInTop20,
     genreTextColor: bp.genreTextColor,
     logoAnchor: bp.logoAnchor,
@@ -761,6 +763,9 @@ export function buildPreviewUrl(ps: PosterState, bp: BadgeParams, configToken?: 
   if (bp.theatricalDateWindow !== undefined) {
     params.push(`thtDate=${bp.theatricalDateWindow ? "1" : "0"}`)
   }
+  if (bp.showRecentNewBadge !== undefined) {
+    params.push(`rnew=${bp.showRecentNewBadge ? "1" : "0"}`)
+  }
   if (bp.rankingOnlyInTop20 !== undefined) {
     params.push(`rankCatOnly=${bp.rankingOnlyInTop20 ? "1" : "0"}`)
   }
@@ -1024,6 +1029,7 @@ export interface DefaultsPreviewParams {
   defaultTheatricalStremioPill?: boolean
   defaultTheatricalSeriesPremiere?: boolean
   defaultTheatricalDateWindow?: boolean
+  defaultShowRecentNewBadge?: boolean
   defaultRankingOnlyInTop20?: boolean
   defaultGenreTextColor?: string | null
   defaultLogoAnchor?: LogoAnchor
@@ -1435,6 +1441,7 @@ export function buildDefaultsPreviewUrl(bp: DefaultsPreviewParams): string {
   params.push(`thtPill=${pick(land.theatricalStremioPill ?? undefined, bp.defaultTheatricalStremioPill) === true ? "1" : "0"}`)
   params.push(`thtTv=${pick(land.theatricalSeriesPremiere ?? undefined, bp.defaultTheatricalSeriesPremiere) !== false ? "1" : "0"}`)
   params.push(`thtDate=${pick(land.theatricalDateWindow ?? undefined, bp.defaultTheatricalDateWindow) !== false ? "1" : "0"}`)
+  params.push(`rnew=${pick(land.showRecentNewBadge ?? undefined, bp.defaultShowRecentNewBadge) !== false ? "1" : "0"}`)
   params.push(`rankCatOnly=${pick(land.rankingOnlyInTop20 ?? undefined, bp.defaultRankingOnlyInTop20) === true ? "1" : "0"}`)
   const landGtc = pick(land.genreTextColor ?? undefined, bp.defaultGenreTextColor)
   params.push(`gtc=${encodeURIComponent(landGtc && landGtc.trim() && landGtc.trim().toLowerCase() !== "auto" ? landGtc.trim().toLowerCase() : "auto")}`)

@@ -1,5 +1,5 @@
 import sharp from "sharp"
-import { formatUpcomingDateLabel, selectNearestFutureDate } from "./pre-release"
+import { formatUpcomingDateLabel, resolveRecentReleaseTier, selectNearestFutureDate } from "./pre-release"
 import { cardLayoutGeometry, isCardRankDisplayable } from "./card-layout-geometry"
 import { applyLayoutGeometry, resolvePosterGeometryLayout } from "./fallback-geometry"
 import { attachRankTrendArrow, buildRankTrendArrowSvg, placeRankTrendArrow, rankTrendModeFor } from "./rank-trend-label"
@@ -125,11 +125,13 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
     preEffects = PRE_EFFECTS_DEFAULT,
     preBeige = false,
     preInTheaters = false,
+    preTheatricalStatusShown = false,
     preTheatricalDate = null,
     preDigitalDate = null,
     theatricalStremioPill = false,
     theatricalSeriesPremiere = true,
     theatricalDateWindow = true,
+    showRecentNewBadge = true,
     hideLogo = false,
     seasonalTheme = null,
     logoScrimDisabled,
@@ -208,10 +210,23 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
   })
   const { computed, studioBadge, isNetStudio, gatedQueryExtra, showComingSoon, ribbonTextLabel, ribbonLayout } = sel
   let topBadge: TopBadge | null = sel.topBadge
-  const showSeriesPremierePill = theatricalStremioPill && theatricalSeriesPremiere && mediaType === "tv" && (computed.isNewSeries || !!computed.newSeason)
+  const recentSeriesTier = mediaType === "tv" ? resolveRecentReleaseTier([firstAirDate]) : null
+  const recentMovieTier = mediaType === "movie" ? resolveRecentReleaseTier([preDigitalDate, preTheatricalDate ?? releaseDate]) : null
+  const showSeriesPremierePill = theatricalStremioPill && mediaType === "tv" && (
+    (theatricalSeriesPremiere && (!!computed.newSeason || recentSeriesTier === "estreno")) ||
+    (showRecentNewBadge && !computed.newSeason && recentSeriesTier === "nuevo")
+  )
   const showSeriesUpcomingPill = theatricalStremioPill && !showSeriesPremierePill && mediaType === "tv" && !!computed.upcomingRelease
-  const showMovieTheatricalPill = theatricalStremioPill && mediaType === "movie"
-  if (showSeriesPremierePill && topBadge?.type === "extra" && (topBadge.label === t("badge.newSeries") || (computed.newSeason && topBadge.label === computed.newSeason))) {
+  const showMovieTheatricalStatusPill = theatricalStremioPill && mediaType === "movie" && preTheatricalStatusShown
+  const showMovieRecentPill = theatricalStremioPill && mediaType === "movie" && !showMovieTheatricalStatusPill && (
+    (theatricalSeriesPremiere && recentMovieTier === "estreno") ||
+    (showRecentNewBadge && recentMovieTier === "nuevo")
+  )
+  const showMovieTheatricalPill = showMovieTheatricalStatusPill || showMovieRecentPill
+  if (showSeriesPremierePill && topBadge?.type === "extra" && (topBadge.label === t("badge.newSeries") || topBadge.label === t("badge.justAddedSeries") || (computed.newSeason && topBadge.label === computed.newSeason))) {
+    topBadge = null
+  }
+  if (showMovieRecentPill && topBadge?.type === "extra" && (topBadge.label === t("badge.newMovie") || topBadge.label === t("badge.justAddedMovie"))) {
     topBadge = null
   }
   if (showSeriesUpcomingPill && topBadge?.type === "extra" && topBadge.label === computed.upcomingRelease) {
@@ -1166,11 +1181,15 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
   }
 
   if ((showMovieTheatricalPill || showSeriesPremierePill || showSeriesUpcomingPill) && !isFresh && !isCard) {
-    const kind: "inTheaters" | "upcoming" | "seriesPremiere" = showSeriesPremierePill
-      ? "seriesPremiere"
+    const isSeriesNewPill = showSeriesPremierePill && !computed.newSeason && recentSeriesTier === "nuevo"
+    const isMovieNewPill = showMovieRecentPill && recentMovieTier === "nuevo"
+    const kind: "inTheaters" | "upcoming" | "seriesPremiere" | "moviePremiere" | "recentNew" = showSeriesPremierePill
+      ? (isSeriesNewPill ? "recentNew" : "seriesPremiere")
       : showSeriesUpcomingPill
         ? "upcoming"
-        : (preInTheaters ? "inTheaters" : "upcoming")
+        : showMovieRecentPill
+          ? (isMovieNewPill ? "recentNew" : "moviePremiere")
+          : (preInTheaters ? "inTheaters" : "upcoming")
     const dateLabel = kind === "upcoming" && theatricalDateWindow !== false
       ? formatUpcomingDateLabel(
           mediaType === "movie"
@@ -1180,10 +1199,12 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
         )
       : null
     const label = showSeriesPremierePill
-      ? (computed.isNewSeries ? t("badge.seriesPremiere") : t("badge.newEpisodesPill"))
+      ? (computed.newSeason ? t("badge.newEpisodesPill") : (isSeriesNewPill ? t("badge.recentNewPill") : t("badge.seriesPremiere")))
       : showSeriesUpcomingPill
         ? (dateLabel ?? t("badge.comingSoon"))
-        : (preInTheaters ? t("badge.inTheaters") : (dateLabel ?? t("badge.comingSoon")))
+        : showMovieRecentPill
+          ? (isMovieNewPill ? t("badge.recentNewPill") : t("badge.seriesPremiere"))
+          : (preInTheaters ? t("badge.inTheaters") : (dateLabel ?? t("badge.comingSoon")))
     const pillGap = Math.max(6, Math.round(8 * CW / 380))
     const marginX = Math.round(18 * CW / 380)
     const topZoneLimit = Math.round(CH * 0.25)

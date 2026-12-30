@@ -66,6 +66,7 @@ export type UseLiveTitleDefaultsEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
   | "defaultTheatricalDateWindow"
+  | "defaultShowRecentNewBadge"
   | "defaultRankingOnlyInTop20"
   | "defaultGenreTextColor"
   | "defaultNetworkLogoScale"
@@ -147,6 +148,7 @@ export type UseLiveTitleDefaultsEditor = Pick<PosterEditorCtx,
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
   | "setTheatricalDateWindow"
+  | "setShowRecentNewBadge"
   | "setRankingOnlyInTop20"
   | "setGenreTextColor"
   | "setNetworkLogoScale"
@@ -238,6 +240,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
     defaultTheatricalDateWindow,
+    defaultShowRecentNewBadge,
     defaultRankingOnlyInTop20,
     defaultGenreTextColor,
     defaultNetworkLogoScale,
@@ -319,6 +322,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
     setTheatricalDateWindow,
+    setShowRecentNewBadge,
     setRankingOnlyInTop20,
     setGenreTextColor,
     setNetworkLogoScale,
@@ -379,7 +383,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
       posterLayout: defaultPosterLayout,
       posterFreshScope: defaultPosterFreshScope,
       posterLayoutOthers: defaultPosterLayoutOthers,
-      networkLogo: defaultNetworkLogo, networkLogoPosition: defaultNetworkLogoPosition, networkLogoStyle: defaultNetworkLogoStyle, networkLogoMoveRightOnRank: defaultNetworkLogoMoveRightOnRank, theatricalInTheaters: defaultTheatricalInTheaters, theatricalUpcoming: defaultTheatricalUpcoming, theatricalStremioPill: defaultTheatricalStremioPill, theatricalSeriesPremiere: defaultTheatricalSeriesPremiere, theatricalDateWindow: defaultTheatricalDateWindow, rankingOnlyInTop20: defaultRankingOnlyInTop20, genreTextColor: defaultGenreTextColor, networkLogoFollowTitle: defaultNetworkLogoFollowTitle, preRelease: defaultPreRelease, ribbonSide: defaultRibbonSide, ribbonEnabled: defaultRibbonEnabled, posterShape: defaultPosterShape,
+      networkLogo: defaultNetworkLogo, networkLogoPosition: defaultNetworkLogoPosition, networkLogoStyle: defaultNetworkLogoStyle, networkLogoMoveRightOnRank: defaultNetworkLogoMoveRightOnRank, theatricalInTheaters: defaultTheatricalInTheaters, theatricalUpcoming: defaultTheatricalUpcoming, theatricalStremioPill: defaultTheatricalStremioPill, theatricalSeriesPremiere: defaultTheatricalSeriesPremiere, theatricalDateWindow: defaultTheatricalDateWindow, showRecentNewBadge: defaultShowRecentNewBadge, rankingOnlyInTop20: defaultRankingOnlyInTop20, genreTextColor: defaultGenreTextColor, networkLogoFollowTitle: defaultNetworkLogoFollowTitle, preRelease: defaultPreRelease, ribbonSide: defaultRibbonSide, ribbonEnabled: defaultRibbonEnabled, posterShape: defaultPosterShape,
       logoAnchor: defaultLogoAnchor,
       qualityAnchor: defaultQualityAnchor,
       separateAnchor: defaultSeparateAnchor,
@@ -537,6 +541,7 @@ export function useLiveTitleDefaults(ed: UseLiveTitleDefaultsEditor, p: UseLiveT
     if (changed("theatricalStremioPill")) setTheatricalStremioPill(cur.theatricalStremioPill as boolean)
     if (changed("theatricalSeriesPremiere")) setTheatricalSeriesPremiere(cur.theatricalSeriesPremiere as boolean)
     if (changed("theatricalDateWindow")) setTheatricalDateWindow(cur.theatricalDateWindow as boolean)
+    if (changed("showRecentNewBadge")) setShowRecentNewBadge(cur.showRecentNewBadge as boolean)
     if (changed("rankingOnlyInTop20")) setRankingOnlyInTop20(cur.rankingOnlyInTop20 as boolean)
     if (changed("genreTextColor")) setGenreTextColor(cur.genreTextColor as string)
     if (changed("logoAnchor")) setLogoAnchor(cur.logoAnchor as LogoAnchor)

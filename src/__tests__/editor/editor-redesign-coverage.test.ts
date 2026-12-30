@@ -120,6 +120,7 @@ const PLACES = {
   theatricalStremioPill: "labels",
   theatricalSeriesPremiere: "labels",
   theatricalDateWindow: "labels",
+  showRecentNewBadge: "labels",
   genreTextColor: "genre",
   networkLogoPosition: "network",
   networkLogoFollowTitle: "network",

@@ -695,7 +695,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       badgeItemTransforms, fallbackGeometry,
       genreBadgeOffsetX, genreBadgeOffsetY, qualityBadgeOffsetX, qualityBadgeOffsetY,
       networkLogoOffsetX, networkLogoOffsetY,
-      queryExtra, qNetLogo, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, theatricalInTheaters, theatricalUpcoming, theatricalStremioPill, theatricalSeriesPremiere, theatricalDateWindow, ribbonSide, ribbonEnabled, rankingBadgeAccent,
+      queryExtra, qNetLogo, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, theatricalInTheaters, theatricalUpcoming, theatricalStremioPill, theatricalSeriesPremiere, theatricalDateWindow, showRecentNewBadge, ribbonSide, ribbonEnabled, rankingBadgeAccent,
       logoAnchor,
       qualityAnchor,
       separateAnchor,
@@ -943,11 +943,16 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       accentOverride, imdbTop250, whatsonFeatures: aggregated?.whatsonFeatures ?? null, preRelease: applyPreRelease, preEffects,
       preBeige: applyPreBeige,
       preInTheaters,
+      preTheatricalStatusShown: preShown,
       preTheatricalDate,
       preDigitalDate: preDigital,
-      theatricalStremioPill: theatricalStremioPill && ((preShown && mediaType === "movie") || ((theatricalSeriesPremiere || (theatricalUpcoming && seriesUpcoming)) && mediaType === "tv")),
+      theatricalStremioPill: theatricalStremioPill && (
+        (mediaType === "movie" && (preShown || theatricalSeriesPremiere || showRecentNewBadge)) ||
+        (mediaType === "tv" && (theatricalSeriesPremiere || showRecentNewBadge || (theatricalUpcoming && seriesUpcoming)))
+      ),
       theatricalSeriesPremiere,
       theatricalDateWindow,
+      showRecentNewBadge,
       shape: posterShape,
       posterLayout,
       posterFreshScope,

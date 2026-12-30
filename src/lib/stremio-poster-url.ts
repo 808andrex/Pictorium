@@ -278,6 +278,7 @@ export function buildStremioPosterUrl(input: BuildStremioPosterUrlInput): URL {
     theatricalStremioPill: (eff?.theatricalStremioPill ?? sd.theatricalStremioPill) === true,
     theatricalSeriesPremiere: (eff?.theatricalSeriesPremiere ?? sd.theatricalSeriesPremiere) !== false,
     theatricalDateWindow: (eff?.theatricalDateWindow ?? sd.theatricalDateWindow) !== false,
+    showRecentNewBadge: (eff?.showRecentNewBadge ?? sd.showRecentNewBadge) !== false,
     rankingOnlyInTop20: (eff?.rankingOnlyInTop20 ?? sd.rankingOnlyInTop20) === true,
     genreTextColor: eff?.genreTextColor !== undefined ? eff.genreTextColor : (sd.genreTextColor ?? null),
     logoAnchor: eff?.logoAnchor ?? sd.logoAnchor,

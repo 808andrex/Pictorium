@@ -126,6 +126,7 @@ export interface PosterSaveDeps {
   defaultTheatricalStremioPill?: boolean
   defaultTheatricalSeriesPremiere?: boolean
   defaultTheatricalDateWindow?: boolean
+  defaultShowRecentNewBadge?: boolean
   defaultRankingOnlyInTop20?: boolean
   defaultGenreTextColor?: string
   defaultLogoAnchor?: LogoAnchor
@@ -263,6 +264,7 @@ export interface PosterSaveDeps {
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
   theatricalDateWindow: boolean
+  showRecentNewBadge: boolean
   rankingOnlyInTop20: boolean
   genreTextColor: string
   logoAnchor: LogoAnchor

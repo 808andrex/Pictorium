@@ -132,7 +132,7 @@ const INFLIGHT_TIMEOUT_MS = 60_000
 // che mantengono il proprio valore semantico.
 const POSTER_BOOLEAN_CACHE_PARAMS: ReadonlySet<string> = new Set([
   "badges", "ranking", "rt", "bg", "by", "gs", "br", "bq", "ribbon", "cr", "sep",
-  "netLogo", "netRankRight", "thtIn", "thtUp", "thtPill", "thtTv", "thtDate", "rankCatOnly", "noGenre", "netFollow", "pre", "hideLogo", "be", "lsh", "gtop", "wp", "ti",
+  "netLogo", "netRankRight", "thtIn", "thtUp", "thtPill", "thtTv", "thtDate", "rnew", "rankCatOnly", "noGenre", "netFollow", "pre", "hideLogo", "be", "lsh", "gtop", "wp", "ti",
 ])
 
 export function normalizePosterCacheParams(

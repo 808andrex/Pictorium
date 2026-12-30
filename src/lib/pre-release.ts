@@ -289,3 +289,30 @@ export function formatUpcomingDateLabel(
   }
   return `Llega ${parsed.d} ${MONTHS_ES_SHORT[parsed.m - 1]}`
 }
+
+export type RecentReleaseTier = "estreno" | "nuevo"
+
+/**
+ * Classifies a past release/launch date into the 30-day recency window:
+ * - `0..7` days ago -> `"estreno"` (`ESTRENO`)
+ * - `8..30` days ago -> `"nuevo"` (`NUEVO`)
+ * - future or `> 30` days ago -> `null`
+ */
+export function resolveRecentReleaseTier(
+  dates: ReadonlyArray<string | null | undefined>,
+  nowMs: number = Date.now(),
+): RecentReleaseTier | null {
+  const today = todayUtcMs(nowMs)
+  let bestDiff: number | null = null
+  for (const raw of dates) {
+    const parsed = parseUtcDate(raw)
+    if (!parsed) continue
+    const diffDays = Math.floor((today - parsed.utc) / 86_400_000)
+    if (diffDays < 0 || diffDays > 30) continue
+    if (bestDiff === null || diffDays < bestDiff) {
+      bestDiff = diffDays
+    }
+  }
+  if (bestDiff === null) return null
+  return bestDiff <= 7 ? "estreno" : "nuevo"
+}

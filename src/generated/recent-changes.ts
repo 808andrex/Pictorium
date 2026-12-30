@@ -11,6 +11,7 @@ export interface RecentChange {
 }
 
 export const RECENT_CHANGES: RecentChange[] = [
+  { type: "feature", text: "show Llega date pill within 3 months, fallback to Proximamente", sha: "79583b6", date: "2026-12-29" },
   { type: "feature", text: "corregion del color en genero", sha: "056cee3", date: "2026-12-29" },
   { type: "feature", text: "add custom genre text color option", sha: "5b85f64", date: "2026-12-29" },
   { type: "feature", text: "add noGenre=1 query param to hide genre outside Top 20 rows", sha: "00f16e5", date: "2026-12-29" },

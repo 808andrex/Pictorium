@@ -81,6 +81,7 @@ export type BuildUrlPatternsEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
   | "defaultTheatricalDateWindow"
+  | "defaultShowRecentNewBadge"
   | "defaultRankingOnlyInTop20"
   | "defaultGenreTextColor"
   | "defaultNetworkLogoScale"
@@ -147,6 +148,7 @@ export type BuildUrlPatternsEditor = Pick<PosterEditorCtx,
   | "theatricalStremioPill"
   | "theatricalSeriesPremiere"
   | "theatricalDateWindow"
+  | "showRecentNewBadge"
   | "rankingOnlyInTop20"
   | "genreTextColor"
   | "networkLogoScale"
@@ -267,6 +269,7 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
     defaultTheatricalDateWindow,
+    defaultShowRecentNewBadge,
     defaultRankingOnlyInTop20,
     defaultGenreTextColor,
     defaultNetworkLogoScale,
@@ -333,6 +336,7 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     theatricalStremioPill,
     theatricalSeriesPremiere,
     theatricalDateWindow,
+    showRecentNewBadge,
     rankingOnlyInTop20,
     genreTextColor,
     networkLogoScale,
@@ -465,6 +469,7 @@ export function buildUrlPatterns(ed: BuildUrlPatternsEditor, p: BuildUrlPatterns
     theatricalStremioPill: noPreview ? defaultTheatricalStremioPill : theatricalStremioPill,
     theatricalSeriesPremiere: noPreview ? defaultTheatricalSeriesPremiere : theatricalSeriesPremiere,
     theatricalDateWindow: noPreview ? defaultTheatricalDateWindow : theatricalDateWindow,
+    showRecentNewBadge: noPreview ? defaultShowRecentNewBadge : showRecentNewBadge,
     rankingOnlyInTop20: noPreview ? defaultRankingOnlyInTop20 : rankingOnlyInTop20,
     genreTextColor: noPreview ? defaultGenreTextColor : genreTextColor,
     logoAnchor: noPreview ? defaultLogoAnchor : logoAnchor,

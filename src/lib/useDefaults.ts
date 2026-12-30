@@ -244,6 +244,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   defaultTheatricalStremioPill: boolean
   defaultTheatricalSeriesPremiere: boolean
   defaultTheatricalDateWindow: boolean
+  defaultShowRecentNewBadge: boolean
   defaultRankingOnlyInTop20: boolean
   defaultGenreTextColor: string
   defaultLogoAnchor: LogoAnchor
@@ -352,6 +353,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
   theatricalDateWindow: boolean
+  showRecentNewBadge: boolean
   rankingOnlyInTop20: boolean
   genreTextColor: string
   logoAnchor: LogoAnchor
@@ -551,6 +553,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   defaultTheatricalStremioPill: false,
   defaultTheatricalSeriesPremiere: true,
   defaultTheatricalDateWindow: true,
+  defaultShowRecentNewBadge: true,
   defaultRankingOnlyInTop20: false,
   defaultGenreTextColor: "",
   defaultLogoAnchor: "auto",
@@ -625,6 +628,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   theatricalStremioPill: false,
   theatricalSeriesPremiere: true,
   theatricalDateWindow: true,
+  showRecentNewBadge: true,
   rankingOnlyInTop20: false,
   genreTextColor: "",
   logoAnchor: "auto",
@@ -916,6 +920,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   defaultTheatricalStremioPill?: boolean
   defaultTheatricalSeriesPremiere?: boolean
   defaultTheatricalDateWindow?: boolean
+  defaultShowRecentNewBadge?: boolean
   defaultRankingOnlyInTop20?: boolean
   defaultGenreTextColor?: string | null
   defaultLogoAnchor?: LogoAnchor
@@ -933,6 +938,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   theatricalDateWindow?: boolean
+  showRecentNewBadge?: boolean
   rankingOnlyInTop20?: boolean
   genreTextColor?: string | null
   logoAnchor?: LogoAnchor
@@ -1428,6 +1434,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     defaultTheatricalStremioPill: d.defaultTheatricalStremioPill ?? d.theatricalStremioPill ?? false,
     defaultTheatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere ?? d.theatricalSeriesPremiere ?? true,
     defaultTheatricalDateWindow: d.defaultTheatricalDateWindow ?? d.theatricalDateWindow ?? true,
+    defaultShowRecentNewBadge: d.defaultShowRecentNewBadge ?? d.showRecentNewBadge ?? true,
     defaultRankingOnlyInTop20: d.defaultRankingOnlyInTop20 ?? d.rankingOnlyInTop20 ?? false,
     defaultGenreTextColor: typeof d.defaultGenreTextColor === "string" ? d.defaultGenreTextColor : (typeof d.genreTextColor === "string" ? d.genreTextColor : ""),
     defaultLogoAnchor: isLogoAnchor(d.defaultLogoAnchor)
@@ -1541,6 +1548,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     theatricalStremioPill: d.theatricalStremioPill ?? d.defaultTheatricalStremioPill ?? false,
     theatricalSeriesPremiere: d.theatricalSeriesPremiere ?? d.defaultTheatricalSeriesPremiere ?? true,
     theatricalDateWindow: d.theatricalDateWindow ?? d.defaultTheatricalDateWindow ?? true,
+    showRecentNewBadge: d.showRecentNewBadge ?? d.defaultShowRecentNewBadge ?? true,
     rankingOnlyInTop20: d.rankingOnlyInTop20 ?? d.defaultRankingOnlyInTop20 ?? false,
     genreTextColor: typeof d.genreTextColor === "string" ? d.genreTextColor : (typeof d.defaultGenreTextColor === "string" ? d.defaultGenreTextColor : ""),
     logoAnchor: isLogoAnchor(d.logoAnchor)
@@ -1780,6 +1788,7 @@ export function defaultsToPayload(d: DefaultsState): Record<string, unknown> {
     theatricalStremioPill: d.defaultTheatricalStremioPill,
     theatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere,
     theatricalDateWindow: d.defaultTheatricalDateWindow,
+    showRecentNewBadge: d.defaultShowRecentNewBadge,
     rankingOnlyInTop20: d.defaultRankingOnlyInTop20,
     genreTextColor: d.defaultGenreTextColor,
     logoAnchor: d.defaultLogoAnchor,

@@ -143,6 +143,7 @@ const SESSION_PAGES = {
   defaultTheatricalStremioPill: "labels",
   defaultTheatricalSeriesPremiere: "labels",
   defaultTheatricalDateWindow: "labels",
+  defaultShowRecentNewBadge: "labels",
   defaultGenreTextColor: "genre",
   defaultNetworkLogoFollowTitle: "network",
   defaultWatchProviders: "network",

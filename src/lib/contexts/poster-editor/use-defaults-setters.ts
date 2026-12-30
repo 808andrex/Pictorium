@@ -204,6 +204,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
   const setDefaultTheatricalStremioPill = useDefaultsSetter(update, "defaultTheatricalStremioPill")
   const setDefaultTheatricalSeriesPremiere = useDefaultsSetter(update, "defaultTheatricalSeriesPremiere")
   const setDefaultTheatricalDateWindow = useDefaultsSetter(update, "defaultTheatricalDateWindow")
+  const setDefaultShowRecentNewBadge = useDefaultsSetter(update, "defaultShowRecentNewBadge")
   const setDefaultRankingOnlyInTop20 = useDefaultsSetter(update, "defaultRankingOnlyInTop20")
   const setDefaultLogoAnchor = useDefaultsSetter(update, "defaultLogoAnchor")
   const setDefaultQualityAnchor = useDefaultsSetter(update, "defaultQualityAnchor")
@@ -260,7 +261,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
     setDefaultDisableCleanPosters, setDefaultPortraitBackdropFallback, setDefaultAutoWordmark,
     setDefaultUppercaseBottom, setDefaultGenreSeparator, setDefaultGenreStarTone, setDefaultGenreTextColor, setDefaultUppercaseTop, setDefaultSeparateNativeScale, setDefaultShowVoteCounts, setDefaultSepColor, setDefaultPortraitFitEnabled,
     setDefaultLandscapeFitEnabled, setDefaultNetworkLogo, setDefaultNetworkLogoPosition, setDefaultNetworkLogoStyle,
-    setDefaultNetworkLogoMoveRightOnRank, setDefaultTheatricalInTheaters, setDefaultTheatricalUpcoming, setDefaultTheatricalStremioPill, setDefaultTheatricalSeriesPremiere, setDefaultTheatricalDateWindow, setDefaultRankingOnlyInTop20,
+    setDefaultNetworkLogoMoveRightOnRank, setDefaultTheatricalInTheaters, setDefaultTheatricalUpcoming, setDefaultTheatricalStremioPill, setDefaultTheatricalSeriesPremiere, setDefaultTheatricalDateWindow, setDefaultShowRecentNewBadge, setDefaultRankingOnlyInTop20,
     setDefaultLogoAnchor, setDefaultQualityAnchor, setDefaultSeparateAnchor, setDefaultTopBadgeAnchor,
     setDefaultExtraBadgeAnchor, setDefaultBottomAnchor, setDefaultNetworkLogoFollowTitle,
     setDefaultPreRelease, setDefaultPreEffects, setDefaultRibbonSide, setDefaultRibbonEnabled, setDefaultPosterShape,

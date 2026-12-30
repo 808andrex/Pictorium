@@ -120,6 +120,7 @@ export interface LandscapeServerDefaults extends BadgeGeometryFields<number, num
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   theatricalDateWindow?: boolean
+  showRecentNewBadge?: boolean
   rankingOnlyInTop20?: boolean
   genreTextColor?: string | null
   /** Overflow badge Auto per forma (assente = segue il flat, che vale "move"). */
@@ -323,6 +324,7 @@ export interface ServerDefaults extends BadgeGeometryFields<number, number | nul
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   theatricalDateWindow?: boolean
+  showRecentNewBadge?: boolean
   rankingOnlyInTop20?: boolean
   genreTextColor?: string | null
   logoAnchor?: import("@/lib/types").LogoAnchor

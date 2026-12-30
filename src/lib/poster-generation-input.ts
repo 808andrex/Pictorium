@@ -299,6 +299,8 @@ export interface GenerationInput {
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   theatricalDateWindow?: boolean
+  showRecentNewBadge?: boolean
+  preTheatricalStatusShown?: boolean
   preTheatricalDate?: string | null
   preDigitalDate?: string | null
   genreTextColor?: string | null

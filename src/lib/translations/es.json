@@ -1851,5 +1851,8 @@
   "ui.genreTextColorWhite": "Blanco",
   "ui.genreTextColorBlack": "Negro",
   "ui.theatricalDateWindow": "Mostrar fecha de llegada (3 meses)",
-  "ui.theatricalDateWindowHint": "Si el estreno está dentro de los próximos 3 meses (1–92 días), muestra «Llega D Mes» (ej. Llega 1 Ene) en la píldora superior; si falta más tiempo, muestra «PRÓXIMAMENTE»."
+  "ui.theatricalDateWindowHint": "Si el estreno está dentro de los próximos 3 meses (1–92 días), muestra «Llega D Mes» (ej. Llega 1 Ene) en la píldora superior; si falta más tiempo, muestra «PRÓXIMAMENTE».",
+  "badge.recentNewPill": "NUEVO",
+  "ui.showRecentNewBadge": "Mostrar badge NUEVO (8–30 días)",
+  "ui.showRecentNewBadgeHint": "Muestra «NUEVO» en la píldora superior entre los días 8 y 30 desde el estreno de la película o serie (los días 0–7 muestran «ESTRENO»)."
 }
