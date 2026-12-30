@@ -65,6 +65,7 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
   | "defaultRankingOnlyInTop20"
+  | "defaultGenreTextColor"
   | "defaultNetworkLogoScale"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
@@ -154,6 +155,7 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
   | "setRankingOnlyInTop20"
+  | "setGenreTextColor"
   | "setNetworkLogoScale"
   | "setPosterFreshScope"
   | "setPosterLayoutOthers"
@@ -261,6 +263,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
     defaultRankingOnlyInTop20,
+    defaultGenreTextColor,
     defaultNetworkLogoScale,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
@@ -350,6 +353,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
     setRankingOnlyInTop20,
+    setGenreTextColor,
     setNetworkLogoScale,
     setPosterFreshScope,
     setPosterLayoutOthers,
@@ -495,6 +499,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalStremioPill(eff?.theatricalStremioPill ?? landDef?.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(eff?.theatricalSeriesPremiere ?? landDef?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
     setRankingOnlyInTop20(eff?.rankingOnlyInTop20 ?? landDef?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
+    setGenreTextColor(eff?.genreTextColor ?? landDef?.genreTextColor ?? defaultGenreTextColor)
     setLogoAnchor(eff?.logoAnchor ?? landDef?.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(eff?.qualityAnchor ?? landDef?.qualityAnchor ?? defaultQualityAnchor)
     // Bozza = cornice del titolo per la shape aperta (solo portrait).
@@ -784,6 +789,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalStremioPill(unmappedLand?.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(unmappedLand?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
     setRankingOnlyInTop20(unmappedLand?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
+    setGenreTextColor(unmappedLand?.genreTextColor ?? defaultGenreTextColor)
     setLogoAnchor(unmappedLand?.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(unmappedLand?.qualityAnchor ?? defaultQualityAnchor)
     for (const f of BADGE_FRAME_FAMILIES) setFrame(f, null)

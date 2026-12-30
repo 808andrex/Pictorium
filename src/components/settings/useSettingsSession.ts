@@ -788,6 +788,7 @@ export function useSettingsSession(): SettingsSessionResult {
       setDefaultUppercaseBottom: makeSimpleSetter(updateSession, "defaultUppercaseBottom"),
       setDefaultGenreSeparator: makeSimpleSetter(updateSession, "defaultGenreSeparator"),
       setDefaultGenreStarTone: makeSimpleSetter(updateSession, "defaultGenreStarTone"),
+      setDefaultGenreTextColor: makeSimpleSetter(updateSession, "defaultGenreTextColor"),
       setDefaultUppercaseTop: makeSimpleSetter(updateSession, "defaultUppercaseTop"),
       setDefaultSeparateNativeScale: makeSimpleSetter(updateSession, "defaultSeparateNativeScale"),
       setDefaultShowVoteCounts: makeSimpleSetter(updateSession, "defaultShowVoteCounts"),

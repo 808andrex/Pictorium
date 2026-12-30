@@ -679,7 +679,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       lang: canonicalLang || posterRegion.lang2,
     })
     const {
-      badgeStyle, rankingBadgeStyle, qualityBadgeStyle, qualityGroupLayout, badgeFont, uppercaseBottom, genreSeparator, genreStarTone, uppercaseTop, sepColor,
+      badgeStyle, rankingBadgeStyle, qualityBadgeStyle, qualityGroupLayout, badgeFont, uppercaseBottom, genreSeparator, genreStarTone, genreTextColor, uppercaseTop, sepColor,
     extraBadgeStyle,
       blurEnabled, logoShadow, blurIntensity, blurDarkness, tintStrength, topShade, topShadeHeight,
       badgesEnabled, rankingEnabled,
@@ -878,7 +878,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       backdropScale: artwork.backdropScale, backdropOffsetX: artwork.backdropOffsetX, backdropOffsetY: artwork.backdropOffsetY,
       blurEnabled, logoShadow, blurHeight: effBlurHeight, blurIntensity, blurFade: effBlurFade, blurDarkness, tintStrength, topShade, topShadeHeight,
       badgesEnabled, rankingEnabled, genreName: titleMeta.genreName, voteAverage: titleMeta.voteAverage, voteCount, badgeStyle,
-      rankingBadgeStyle, extraBadgeStyle, badgeFont, uppercaseBottom, genreSeparator, genreStarTone, uppercaseTop, sepColor, badgeGenre: effectiveBadgeGenre, badgeYear: effectiveBadgeYear, badgeRating: effectiveBadgeRating, badgeQuality, genreShort, genreName2: secondGenre ? (titleMeta.genreName2 ?? null) : null,
+      rankingBadgeStyle, extraBadgeStyle, badgeFont, uppercaseBottom, genreSeparator, genreStarTone, genreTextColor, uppercaseTop, sepColor, badgeGenre: effectiveBadgeGenre, badgeYear: effectiveBadgeYear, badgeRating: effectiveBadgeRating, badgeQuality, genreShort, genreName2: secondGenre ? (titleMeta.genreName2 ?? null) : null,
       qualityBadgeStyle,
       qualityGroupLayout,
       videoFormats: finalVideoFormats,

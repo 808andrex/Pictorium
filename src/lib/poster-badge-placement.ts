@@ -2,7 +2,7 @@ import type { AwardBadgeMode, RankingBadgeStyle, QualityBadgeStyle, AgeBadgeStyl
 import type { BadgeItemTransform } from "./badge-item-transforms"
 import type { GenerationInput } from "./poster-generation-input"
 import { isActiveQualityAnchor, isLogoRelativePosition, type LogoRelativePosition, isActiveTopBadgeAnchor, isActiveBottomAnchor, anchorCol, type AnchorChoice } from "./badge-anchor"
-import { isFullWidthGenreStyle, isRibbonRankingStyle, notchMaterialOf, qualityGroupNotchMaterial, resolveQualityGroupLayout } from "./badge-styles"
+import { isFullWidthGenreStyle, isRibbonRankingStyle, notchMaterialOf, qualityGroupNotchMaterial, resolveQualityGroupLayout, sanitizeGenreTextColor } from "./badge-styles"
 import { qualityBadgeIconPath } from "./quality-badge-styles"
 import { effectiveBadgeItemTransforms, isQualityItemId, isRatingItemId, serializeBadgeItemTransforms } from "./badge-item-transforms"
 import { genreFrameApplies, isCornerAnchoredStyle, resolveTopBadgeStyle, isTopBadgeNumberRightCorner, topFrameApplies } from "./badge-layout"
@@ -264,8 +264,9 @@ export function resolveBadgePlacement({
   // Icona tipo: glifo inline nella riga del badge genere standard (Fresh/Card
   // non usano questo percorso: lì resta il fallback standalone).
   const genreTypeIcon: "movie" | "tv" | null = typeIcon && !isFresh && !isCard ? mediaType : null
+  const genreTextColor = sanitizeGenreTextColor(input.genreTextColor)
   const genreBadgeKey = hasGenreBadge
-    ? badgeCacheKey("genre", genreName, voteAverage, CW, year, badgeStyle, badgeFont, genreStdAccent, genreLight, badgeGenre, badgeYear, badgeRating, genreFrame ? 100 : genreBadgeScale, genreTypeIcon, input.genreSeparator ?? "auto", input.genreStarTone ?? "auto", genreName2 ?? "", genreColumnH !== undefined ? `col${genreColumnH}` : undefined, voteCount ?? undefined)
+    ? badgeCacheKey("genre", genreName, voteAverage, CW, year, badgeStyle, badgeFont, genreStdAccent, genreLight, badgeGenre, badgeYear, badgeRating, genreFrame ? 100 : genreBadgeScale, genreTypeIcon, input.genreSeparator ?? "auto", input.genreStarTone ?? "auto", genreName2 ?? "", genreColumnH !== undefined ? `col${genreColumnH}` : undefined, voteCount ?? undefined, genreTextColor ? `gtc${genreTextColor}` : undefined)
     : null
   // The award logo mode is part of the cache identity: the logo bitmap can
   // never be served for a textual request (or vice versa). Non-award extras

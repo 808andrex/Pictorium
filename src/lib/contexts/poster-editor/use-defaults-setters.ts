@@ -186,6 +186,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
   const setDefaultUppercaseBottom = useDefaultsSetter(update, "defaultUppercaseBottom")
   const setDefaultGenreSeparator = useDefaultsSetter(update, "defaultGenreSeparator")
   const setDefaultGenreStarTone = useDefaultsSetter(update, "defaultGenreStarTone")
+  const setDefaultGenreTextColor = useDefaultsSetter(update, "defaultGenreTextColor")
   const setDefaultUppercaseTop = useDefaultsSetter(update, "defaultUppercaseTop")
   const setDefaultSeparateNativeScale = useDefaultsSetter(update, "defaultSeparateNativeScale")
   const setDefaultShowVoteCounts = useDefaultsSetter(update, "defaultShowVoteCounts")
@@ -256,7 +257,7 @@ export function useEditorDefaultsSetters(defaults: EditorDefaults) {
     setDefaultRankTrendLandscape, setDefaultTypeIcon, setDefaultTypeIconLandscape, setDefaultAutoRotateClean,
     setDefaultRotationIncludeNonClean, setDefaultRotationIncludeOriginal, setDefaultAutoRotateBackdrop,
     setDefaultDisableCleanPosters, setDefaultPortraitBackdropFallback, setDefaultAutoWordmark,
-    setDefaultUppercaseBottom, setDefaultGenreSeparator, setDefaultGenreStarTone, setDefaultUppercaseTop, setDefaultSeparateNativeScale, setDefaultShowVoteCounts, setDefaultSepColor, setDefaultPortraitFitEnabled,
+    setDefaultUppercaseBottom, setDefaultGenreSeparator, setDefaultGenreStarTone, setDefaultGenreTextColor, setDefaultUppercaseTop, setDefaultSeparateNativeScale, setDefaultShowVoteCounts, setDefaultSepColor, setDefaultPortraitFitEnabled,
     setDefaultLandscapeFitEnabled, setDefaultNetworkLogo, setDefaultNetworkLogoPosition, setDefaultNetworkLogoStyle,
     setDefaultNetworkLogoMoveRightOnRank, setDefaultTheatricalInTheaters, setDefaultTheatricalUpcoming, setDefaultTheatricalStremioPill, setDefaultTheatricalSeriesPremiere, setDefaultRankingOnlyInTop20,
     setDefaultLogoAnchor, setDefaultQualityAnchor, setDefaultSeparateAnchor, setDefaultTopBadgeAnchor,

@@ -534,7 +534,7 @@ describe("editor Fresh-100 wiring (shared resolver, no baked 75)", () => {
         setLogoOffsetY: () => {},
         networkLogo: true,
         networkLogoPosition: "auto", networkLogoStyle: "logo" as const,
-        networkLogoMoveRightOnRank: false, theatricalInTheaters: true, theatricalUpcoming: true, theatricalStremioPill: false, theatricalSeriesPremiere: true, rankingOnlyInTop20: false,
+        networkLogoMoveRightOnRank: false, theatricalInTheaters: true, theatricalUpcoming: true, theatricalStremioPill: false, theatricalSeriesPremiere: true, rankingOnlyInTop20: false, genreTextColor: "",
         logoAnchor: "auto",
         qualityAnchor: "auto",
         networkFrame: null,

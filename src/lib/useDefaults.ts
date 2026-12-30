@@ -244,6 +244,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   defaultTheatricalStremioPill: boolean
   defaultTheatricalSeriesPremiere: boolean
   defaultRankingOnlyInTop20: boolean
+  defaultGenreTextColor: string
   defaultLogoAnchor: LogoAnchor
   defaultQualityAnchor: QualityAnchor
   /** Cornice qualità globale portrait (permille `x,y,w,h`); null = nessuna. Persistita (chiave flat `qualityFrame`). */
@@ -350,6 +351,7 @@ export interface DefaultsState extends DefaultLandFrameState, DefaultVariantFram
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
   rankingOnlyInTop20: boolean
+  genreTextColor: string
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** Cornice qualità permille `x,y,w,h` (portrait); null = eredita; "0" = none. */
@@ -547,6 +549,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   defaultTheatricalStremioPill: false,
   defaultTheatricalSeriesPremiere: true,
   defaultRankingOnlyInTop20: false,
+  defaultGenreTextColor: "",
   defaultLogoAnchor: "auto",
   defaultQualityAnchor: "auto",
   defaultQualityFrame: null,
@@ -619,6 +622,7 @@ const DEFAULT_FLAT_DEFAULTS: Omit<DefaultsState, "landscape"> = {
   theatricalStremioPill: false,
   theatricalSeriesPremiere: true,
   rankingOnlyInTop20: false,
+  genreTextColor: "",
   logoAnchor: "auto",
   qualityAnchor: "auto",
   qualityFrame: null,
@@ -908,6 +912,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   defaultTheatricalStremioPill?: boolean
   defaultTheatricalSeriesPremiere?: boolean
   defaultRankingOnlyInTop20?: boolean
+  defaultGenreTextColor?: string | null
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   defaultSeparateAnchor?: SeparateAnchor
@@ -923,6 +928,7 @@ interface StoredDefaults extends StoredLandFrameFields, StoredVariantFrameFields
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   rankingOnlyInTop20?: boolean
+  genreTextColor?: string | null
   logoAnchor?: LogoAnchor
   qualityAnchor?: QualityAnchor
   qualityFrame?: string | null
@@ -1416,6 +1422,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     defaultTheatricalStremioPill: d.defaultTheatricalStremioPill ?? d.theatricalStremioPill ?? false,
     defaultTheatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere ?? d.theatricalSeriesPremiere ?? true,
     defaultRankingOnlyInTop20: d.defaultRankingOnlyInTop20 ?? d.rankingOnlyInTop20 ?? false,
+    defaultGenreTextColor: typeof d.defaultGenreTextColor === "string" ? d.defaultGenreTextColor : (typeof d.genreTextColor === "string" ? d.genreTextColor : ""),
     defaultLogoAnchor: isLogoAnchor(d.defaultLogoAnchor)
       ? d.defaultLogoAnchor
       : (isLogoAnchor(d.logoAnchor) ? d.logoAnchor : "auto"),
@@ -1527,6 +1534,7 @@ function buildFromStored(d: StoredDefaults | null): DefaultsState {
     theatricalStremioPill: d.theatricalStremioPill ?? d.defaultTheatricalStremioPill ?? false,
     theatricalSeriesPremiere: d.theatricalSeriesPremiere ?? d.defaultTheatricalSeriesPremiere ?? true,
     rankingOnlyInTop20: d.rankingOnlyInTop20 ?? d.defaultRankingOnlyInTop20 ?? false,
+    genreTextColor: typeof d.genreTextColor === "string" ? d.genreTextColor : (typeof d.defaultGenreTextColor === "string" ? d.defaultGenreTextColor : ""),
     logoAnchor: isLogoAnchor(d.logoAnchor)
       ? d.logoAnchor
       : (isLogoAnchor(d.defaultLogoAnchor) ? d.defaultLogoAnchor : "auto"),
@@ -1764,6 +1772,7 @@ export function defaultsToPayload(d: DefaultsState): Record<string, unknown> {
     theatricalStremioPill: d.defaultTheatricalStremioPill,
     theatricalSeriesPremiere: d.defaultTheatricalSeriesPremiere,
     rankingOnlyInTop20: d.defaultRankingOnlyInTop20,
+    genreTextColor: d.defaultGenreTextColor,
     logoAnchor: d.defaultLogoAnchor,
     qualityAnchor: d.defaultQualityAnchor,
     // Sempre emesse (PUT fa merge): null = nessuna cornice, chiave rimossa dallo storage.

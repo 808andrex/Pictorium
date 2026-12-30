@@ -12,7 +12,7 @@ import {
   type GenreStarTone,
 } from "@/lib/badge-svg/genre-basic"
 import { GENRE_STYLE_GROUPS } from "@/lib/badge-style-groups"
-import { notchMaterialOf } from "@/lib/badge-styles"
+import { notchMaterialOf, sanitizeGenreTextColor } from "@/lib/badge-styles"
 import { isOnlySceneLayouts } from "@/lib/poster-layout-resolve"
 import type { DefaultsPreviewFamily } from "@/lib/poster-url"
 import {
@@ -86,6 +86,8 @@ export function GenrePage({ shape, onPreviewFamilyChange, onOpenLayout, painted 
   const [second, setSecond] = scoped("badgeSecondGenre", ed.defaultBadgeSecondGenre, ed.setDefaultBadgeSecondGenre)
   const [short, setShort] = scoped("badgeGenreShort", ed.defaultBadgeGenreShort, ed.setDefaultBadgeGenreShort)
   const [skipAnimation, setSkipAnimation] = scoped("badgeSkipAnimationGenre", ed.defaultBadgeSkipAnimationGenre, ed.setDefaultBadgeSkipAnimationGenre)
+  const [genreTextColor, setGenreTextColor] = scoped("genreTextColor", ed.defaultGenreTextColor, ed.setDefaultGenreTextColor)
+  const normalizedGenreColor = sanitizeGenreTextColor(genreTextColor)
   const [font] = scoped("badgeFont", ed.defaultBadgeFont, ed.setDefaultBadgeFont)
   const [freshScope] = scoped("posterFreshScope", ed.defaultPosterFreshScope, ed.setDefaultPosterFreshScope)
   const [custom] = scoped("customRatings", ed.defaultCustomRatings, ed.setDefaultCustomRatings)
@@ -195,6 +197,25 @@ export function GenrePage({ shape, onPreviewFamilyChange, onOpenLayout, painted 
                     onPick: () => ed.setDefaultGenreStarTone(s),
                   }))}
                 />
+              </Row>
+              <Row label={t("ui.genreTextColor")} hint={t("ui.genreTextColorHint")}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Choices
+                    label={t("ui.genreTextColor")}
+                    options={[
+                      { id: "auto", name: t("ui.auto"), active: !normalizedGenreColor, onPick: () => setGenreTextColor("") },
+                      { id: "white", name: t("ui.genreTextColorWhite"), active: normalizedGenreColor === "#ffffff", onPick: () => setGenreTextColor("#ffffff") },
+                      { id: "black", name: t("ui.genreTextColorBlack"), active: normalizedGenreColor === "#000000", onPick: () => setGenreTextColor("#000000") },
+                    ]}
+                  />
+                  <input
+                    type="color"
+                    aria-label={t("ui.genreTextColor")}
+                    value={normalizedGenreColor ?? "#ffffff"}
+                    onChange={(e) => setGenreTextColor(e.target.value)}
+                    className="h-7 w-9 cursor-pointer rounded border border-white/15 bg-transparent p-0.5"
+                  />
+                </div>
               </Row>
             </>
           )}

@@ -112,6 +112,7 @@ interface DefaultsPosterPreviewProps {
     defaultTheatricalStremioPill: boolean
     defaultTheatricalSeriesPremiere: boolean
     defaultRankingOnlyInTop20: boolean
+    defaultGenreTextColor: string
     defaultLogoAnchor: import("@/lib/types").LogoAnchor
     defaultQualityAnchor: import("@/lib/types").QualityAnchor
     defaultQualityFrame: string | null
@@ -311,6 +312,7 @@ export function buildDefaultsPreviewUrlFromEditor(
       defaultUppercaseBottom: ed.defaultUppercaseBottom,
       defaultGenreSeparator: ed.defaultGenreSeparator,
       defaultGenreStarTone: ed.defaultGenreStarTone,
+      defaultGenreTextColor: ed.defaultGenreTextColor,
       defaultUppercaseTop: ed.defaultUppercaseTop,
       defaultSeparateNativeScale: ed.defaultSeparateNativeScale,
       defaultShowVoteCounts: ed.defaultShowVoteCounts,
@@ -597,6 +599,7 @@ export function DefaultsPosterPreview({ suspended, previewShape, demoMedia, onDe
     ed.defaultUppercaseBottom,
     ed.defaultGenreSeparator,
     ed.defaultGenreStarTone,
+    ed.defaultGenreTextColor,
     ed.defaultUppercaseTop,
     ed.defaultSeparateNativeScale,
     ed.defaultShowVoteCounts,

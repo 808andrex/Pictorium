@@ -312,6 +312,31 @@ export function isBadgeStyle(v: string | null | undefined): v is BadgeStyle {
   return !!v && (BADGE_STYLES as readonly string[]).includes(v)
 }
 
+/**
+ * Normalizes a custom genre text color to `#rrggbb` lowercase, or returns `null`
+ * for `"auto"` / empty / invalid values.
+ */
+export function sanitizeGenreTextColor(raw: unknown): string | null {
+  if (typeof raw !== "string") return null
+  const s = raw.trim().toLowerCase()
+  if (!s || s === "auto") return null
+  if (/^#[0-9a-f]{6}$/.test(s)) return s
+  if (/^#[0-9a-f]{3}$/.test(s)) {
+    return `#${s[1]}${s[1]}${s[2]}${s[2]}${s[3]}${s[3]}`
+  }
+  return null
+}
+
+/** True when `color` is a dark hex color (luminance < 100/255). */
+export function isDarkHexColor(color: string | null | undefined): boolean {
+  const hex = sanitizeGenreTextColor(color)
+  if (!hex) return false
+  const r = parseInt(hex.slice(1, 3), 16)
+  const g = parseInt(hex.slice(3, 5), 16)
+  const b = parseInt(hex.slice(5, 7), 16)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 100
+}
+
 export function isRankingBadgeStyle(v: string | null | undefined): v is RankingBadgeStyle {
   return !!v && (RANKING_BADGE_STYLES as readonly string[]).includes(v)
 }

@@ -182,6 +182,7 @@ interface BadgeParams {
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   rankingOnlyInTop20?: boolean
+  genreTextColor?: string | null
   /** Cornice `qfr` (permille, portrait). `null` = esplicito "nessuna"; undefined = non emesso. */
   qualityFrame?: BadgeFrame | null
   /** Cornice `nfr` (permille, shape aperta). `null` = esplicito "nessuna"; undefined = non emesso. */
@@ -479,6 +480,7 @@ export function buildUrlPattern(bp: BadgeParams & {
     theatricalStremioPill: bp.theatricalStremioPill,
     theatricalSeriesPremiere: bp.theatricalSeriesPremiere,
     rankingOnlyInTop20: bp.rankingOnlyInTop20,
+    genreTextColor: bp.genreTextColor,
     logoAnchor: bp.logoAnchor,
     qualityAnchor: bp.qualityAnchor,
     separateAnchor: bp.separateAnchor,
@@ -757,6 +759,10 @@ export function buildPreviewUrl(ps: PosterState, bp: BadgeParams, configToken?: 
   if (bp.rankingOnlyInTop20 !== undefined) {
     params.push(`rankCatOnly=${bp.rankingOnlyInTop20 ? "1" : "0"}`)
   }
+  if (bp.genreTextColor !== undefined) {
+    const cleanGtc = bp.genreTextColor ? bp.genreTextColor.trim().toLowerCase() : ""
+    params.push(`gtc=${encodeURIComponent(cleanGtc && cleanGtc !== "auto" ? cleanGtc : "auto")}`)
+  }
   params.push(`lanc=${bp.logoAnchor ?? "auto"}`)
   params.push(`qanc=${bp.qualityAnchor ?? "auto"}`)
   // Cornice: emessa esplicita quando il chiamante la imposta (`null` = "0"
@@ -1013,6 +1019,7 @@ export interface DefaultsPreviewParams {
   defaultTheatricalStremioPill?: boolean
   defaultTheatricalSeriesPremiere?: boolean
   defaultRankingOnlyInTop20?: boolean
+  defaultGenreTextColor?: string | null
   defaultLogoAnchor?: LogoAnchor
   defaultQualityAnchor?: QualityAnchor
   /** Cornice qualità globale permille (portrait); null/assente = nessuna (come Stremio via `sd`). */
@@ -1422,6 +1429,8 @@ export function buildDefaultsPreviewUrl(bp: DefaultsPreviewParams): string {
   params.push(`thtPill=${pick(land.theatricalStremioPill ?? undefined, bp.defaultTheatricalStremioPill) === true ? "1" : "0"}`)
   params.push(`thtTv=${pick(land.theatricalSeriesPremiere ?? undefined, bp.defaultTheatricalSeriesPremiere) !== false ? "1" : "0"}`)
   params.push(`rankCatOnly=${pick(land.rankingOnlyInTop20 ?? undefined, bp.defaultRankingOnlyInTop20) === true ? "1" : "0"}`)
+  const landGtc = pick(land.genreTextColor ?? undefined, bp.defaultGenreTextColor)
+  params.push(`gtc=${encodeURIComponent(landGtc && landGtc.trim() && landGtc.trim().toLowerCase() !== "auto" ? landGtc.trim().toLowerCase() : "auto")}`)
   params.push(`lanc=${pick(land.logoAnchor ?? undefined, bp.defaultLogoAnchor) ?? "auto"}`)
   params.push(`qanc=${pick(land.qualityAnchor ?? undefined, bp.defaultQualityAnchor) ?? "auto"}`)
   params.push(`sepanc=${pick(land.separateAnchor ?? undefined, bp.defaultSeparateAnchor) ?? "auto"}`)

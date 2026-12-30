@@ -1845,5 +1845,9 @@
   "ui.theatricalSeriesPremiereHint": "Shows «PREMIERE» in the top pill for newly released series or new seasons.",
   "badge.newEpisodesPill": "New\nEpisodes",
   "ui.rankingOnlyInTop20": "Show ranking only in Top 20 catalogs",
-  "ui.rankingOnlyInTop20Hint": "Burns the ranking number only on Top 20 catalog rows (hidden in Trakt, Watchlist, search, and other lists)."
+  "ui.rankingOnlyInTop20Hint": "Burns the ranking number only on Top 20 catalog rows (hidden in Trakt, Watchlist, search, and other lists).",
+  "ui.genreTextColor": "Genre text color",
+  "ui.genreTextColorHint": "Overrides the genre text color (useful on light posters with Text / Minimalist style). Auto uses the style default.",
+  "ui.genreTextColorWhite": "White",
+  "ui.genreTextColorBlack": "Black"
 }

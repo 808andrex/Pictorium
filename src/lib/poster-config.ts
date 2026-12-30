@@ -11,7 +11,7 @@ import { resolveQualityAnchor, type QualityAnchor, resolveSeparateAnchor, type S
 import type { PictoriumUserConfig } from "./config-token"
 import type { AwardBadgeMode, SeparateBottomColor } from "./badge-styles"
 import { isGenreSeparator, isGenreStarTone, type GenreSeparator, type GenreStarTone } from "./badge-svg/genre-basic"
-import { isFullWidthGenreStyle, isSeparateBottomColor, normalizeSeparateBottomColor } from "./badge-styles"
+import { isFullWidthGenreStyle, isSeparateBottomColor, normalizeSeparateBottomColor, sanitizeGenreTextColor } from "./badge-styles"
 import { normalizeSeasonalTheme, resolveEffectiveSeasonalTheme, type SeasonalTheme } from "./seasonal-theme"
 import { effectiveMappingForShape, isNetworkLogoPosition, isNetworkLogoStyle, isPosterLayout, isPosterFreshScope, isPosterOtherLayout, DEFAULT_POSTER_LAYOUT, DEFAULT_POSTER_FRESH_SCOPE, DEFAULT_POSTER_LAYOUT_OTHERS, type Mapping, type NetworkLogoPosition, type NetworkLogoStyle, type PosterLayout, type PosterFreshScope, type PosterOtherLayout, type PosterShape } from "./types"
 import type { FanartSections } from "./fanart"
@@ -789,6 +789,7 @@ export interface PosterRenderConfig {
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
   rankingOnlyInTop20: boolean
+  genreTextColor: string | null
   logoAnchor: LogoAnchor
   qualityAnchor: QualityAnchor
   /** `sepanc`: ancora manuale della colonna rating separati (`auto` = segue la qualità). */
@@ -1619,6 +1620,21 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
   const rankingOnlyInTop20: boolean = rawRankCatOnly !== null
     ? rawRankCatOnly !== "0"
     : (m?.rankingOnlyInTop20 ?? configOverride?.rankingOnlyInTop20 ?? esd.rankingOnlyInTop20 ?? sd.rankingOnlyInTop20 ?? false)
+  const genreTextColor: string | null = (() => {
+    const rawQ = q.get("gtc")
+    if (rawQ !== null) {
+      const trimmed = rawQ.trim().toLowerCase()
+      if (trimmed === "" || trimmed === "auto") return null
+      const cleanQ = sanitizeGenreTextColor(rawQ)
+      if (cleanQ) return cleanQ
+    }
+    for (const candidate of [m?.genreTextColor, configOverride?.genreTextColor, esd.genreTextColor, sd.genreTextColor]) {
+      if (candidate === "") return null
+      const clean = sanitizeGenreTextColor(candidate)
+      if (clean) return clean
+    }
+    return null
+  })()
   // logoAnchor arriva da `resolveLogoFitGeometry` (catena unica con il
   // best-fit): qui restano solo le altre ancore.
   const qualityAnchor: QualityAnchor = resolveQualityAnchor({
@@ -1830,6 +1846,7 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
     theatricalStremioPill,
     theatricalSeriesPremiere,
     rankingOnlyInTop20,
+    genreTextColor,
     logoAnchor,
     qualityAnchor,
     separateAnchor,

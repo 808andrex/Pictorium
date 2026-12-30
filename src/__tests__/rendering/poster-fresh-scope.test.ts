@@ -849,7 +849,7 @@ describe("save freezes the scope per shape", () => {
           setLogoOffsetY: () => {},
           networkLogo: true,
           networkLogoPosition: "auto", networkLogoStyle: "logo" as const,
-          networkLogoMoveRightOnRank: false, theatricalInTheaters: true, theatricalUpcoming: true, theatricalStremioPill: false, theatricalSeriesPremiere: true, rankingOnlyInTop20: false,
+          networkLogoMoveRightOnRank: false, theatricalInTheaters: true, theatricalUpcoming: true, theatricalStremioPill: false, theatricalSeriesPremiere: true, rankingOnlyInTop20: false, genreTextColor: "",
           logoAnchor: "auto",
           qualityAnchor: "auto",
           networkFrame: null,

@@ -177,6 +177,7 @@ export async function saveDefaults(ed: PosterEditorCtx): Promise<boolean> {
     theatricalStremioPill: ed.defaultTheatricalStremioPill,
     theatricalSeriesPremiere: ed.defaultTheatricalSeriesPremiere,
     rankingOnlyInTop20: ed.defaultRankingOnlyInTop20,
+    genreTextColor: ed.defaultGenreTextColor,
     logoAnchor: ed.defaultLogoAnchor,
     qualityAnchor: ed.defaultQualityAnchor,
     ...(Object.fromEntries(BADGE_FRAME_FAMILIES.map((f) => [

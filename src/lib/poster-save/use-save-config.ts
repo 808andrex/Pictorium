@@ -26,7 +26,7 @@ export function useSaveConfig(deps: PosterSaveDeps) {
     badgeQuality, ageBadge, ageCountry, ageBadgeStyle, awardBadgeStyle, customRatings, ratingSources, separateRatings,
     separateRatingsStyle, seasonalTheme, defaultBadgeStyle, defaultRankingBadgeStyle, defaultExtraBadgeStyle, defaultGlobalBadges, defaultRankingBadges, defaultBadgeGenre,
     defaultBadgeYear, defaultBadgeRating, defaultBadgeQuality, defaultAgeBadge, defaultAgeCountry, defaultAgeBadgeStyle, defaultAwardBadgeStyle, defaultCustomRatings,
-    defaultSeparateRatings, defaultBadgeFont, defaultQualityBadgeStyle, defaultQualityGroupLayout, defaultVideoFormats, defaultNetworkLogo, defaultNetworkLogoPosition, defaultNetworkLogoStyle, defaultNetworkLogoMoveRightOnRank, defaultTheatricalInTheaters, defaultTheatricalUpcoming, defaultTheatricalStremioPill, defaultTheatricalSeriesPremiere, defaultRankingOnlyInTop20, defaultRibbonEnabled,
+    defaultSeparateRatings, defaultBadgeFont, defaultQualityBadgeStyle, defaultQualityGroupLayout, defaultVideoFormats, defaultNetworkLogo, defaultNetworkLogoPosition, defaultNetworkLogoStyle, defaultNetworkLogoMoveRightOnRank, defaultTheatricalInTheaters, defaultTheatricalUpcoming, defaultTheatricalStremioPill, defaultTheatricalSeriesPremiere, defaultRankingOnlyInTop20, defaultGenreTextColor, defaultRibbonEnabled,
     defaultLogoAnchor, defaultQualityAnchor, defaultSeparateAnchor, defaultTopBadgeAnchor, defaultExtraBadgeAnchor, defaultBottomAnchor, blurEnabled, blurIntensity,
     blurFade, blurDarkness, landscapeBlur, landscapeBlurDirty, landscapeDefaults, tintStrength, topShade, topShadeHeight,
     gradientHeight, topBadgeScale, topBadgeOffsetX, topBadgeOffsetY, extraBadgeScale, extraBadgeOffsetX, extraBadgeOffsetY, genreBadgeScale,
@@ -34,7 +34,7 @@ export function useSaveConfig(deps: PosterSaveDeps) {
     qualityBadgeOffsetX, qualityBadgeOffsetY, networkLogoOffsetX, networkLogoOffsetY, rotationPosters, rotationIncludeNonClean, rotationIncludeOriginal, titleOrigLang,
     autoRotateClean, autoRotateCleanOverride, defaultAutoRotateClean, excludedPosters, accentColor, autoAccentColor, accentColorTop, logoDisabled, portraitBaseBackdropPath,
     portraitBaseLogoPath, logoText, logoFont, rotationBackdrops, autoRotateBackdrop, autoRotateBackdropOverride, defaultAutoRotateBackdrop, excludedBackdrops,
-    backdrops, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoFollowTitle, ribbonEnabled, lang, episodeGroupId, posterShape,
+    backdrops, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoFollowTitle, genreTextColor, ribbonEnabled, lang, episodeGroupId, posterShape,
     posterLayout, posterFreshScope, posterLayoutOthers, logoAnchor, qualityAnchor, qualityFrame, networkFrame, separateFrame, logoFrame,
     rankFrame, extraFrame, genreFrame, separateAnchor, topBadgeAnchor, extraBadgeAnchor, bottomAnchor, episodeThumbnailStills,
     thumbnailRotationOverride, defaultSashOrder, logoScaleExplicit
@@ -178,6 +178,7 @@ export function useSaveConfig(deps: PosterSaveDeps) {
       theatricalStremioPill: defaultTheatricalStremioPill,
       theatricalSeriesPremiere: defaultTheatricalSeriesPremiere,
       rankingOnlyInTop20: defaultRankingOnlyInTop20,
+      genreTextColor: defaultGenreTextColor,
       logoAnchor: defaultLogoAnchor,
       qualityAnchor: defaultQualityAnchor,
       separateAnchor: defaultSeparateAnchor,
@@ -676,6 +677,7 @@ export function useSaveConfig(deps: PosterSaveDeps) {
           // Per-formato: in landscape il flat resta quello salvato.
           networkLogoPosition: keepFlatKey("networkLogoPosition", networkLogoPosition),
           networkLogoStyle: keepFlatKey("networkLogoStyle", networkLogoStyle),
+          genreTextColor: keepFlatKey("genreTextColor", genreTextColor),
           // Cornici: una bozza invariata non congela il globale nel mapping (vedi titleFrameToSave).
           ...(Object.fromEntries(BADGE_FRAME_FAMILIES.map((f) => {
             const key = BADGE_FRAME_REGISTRY[f].key

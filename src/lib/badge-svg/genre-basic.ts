@@ -1,4 +1,4 @@
-import type { BadgeFont } from "../badge-styles"
+import { isDarkHexColor, type BadgeFont } from "../badge-styles"
 import { formatVoteCount } from "../rating-weights"
 import { TYPE_ICON_PATHS, TYPE_ICON_INK_W, type TypeIconKind } from "../type-icon-glyphs"
 import { GENRE_FONT_WEIGHT, GENRE_PILL_PAD_X_FACTOR, GENRE_PILL_PAD_Y_FACTOR, STAR_GRADIENT_DEF, badgeBoxHeight, escSvg, estimateTextWidth, fontFamilyFor, genreBadgeSafePad, textFitAttrs } from "./core"
@@ -326,11 +326,15 @@ export function buildGenreTextSvg(genreName: string, voteStr: string, yearStr: s
   const textParts = buildGenreTextFlow({ genreName, genreName2, voteStr, yearStr, fs, centerX: renderW / 2 + textOffsetX, y: shadowDrop + (dims.svgH - shadowDrop) / 2, parts, style, font, starFill: style === "soft" ? textColor : undefined })
   let defs = `<defs>${STAR_GRADIENT_DEF}`
   let filterAttr = ""
+  const darkInk = isDarkHexColor(textColor)
   if (style === "shadow") {
-    defs += `<filter id="sh" ${shadowArea(renderW, renderH)}><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="rgba(0,0,0,0.8)"/><feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="rgba(0,0,0,0.55)"/></filter></defs>`
+    const sh1 = darkInk ? "rgba(255,255,255,0.42)" : "rgba(0,0,0,0.8)"
+    const sh2 = darkInk ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.55)"
+    defs += `<filter id="sh" ${shadowArea(renderW, renderH)}><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="${sh1}"/><feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="${sh2}"/></filter></defs>`
     filterAttr = ' filter="url(#sh)"'
   } else if (isMinimal) {
-    defs += `<filter id="sh" ${shadowArea(renderW, renderH)}><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(0,0,0,0.7)"/></filter></defs>`
+    const shMin = darkInk ? "rgba(255,255,255,0.32)" : "rgba(0,0,0,0.7)"
+    defs += `<filter id="sh" ${shadowArea(renderW, renderH)}><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="${shMin}"/></filter></defs>`
     filterAttr = ' filter="url(#sh)"'
   } else {
     defs += `</defs>`

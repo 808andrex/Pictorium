@@ -19,7 +19,7 @@ import { FixedStyleNote, styleSummary } from "@/components/settings/StyleGallery
 import { standardAnchorsReachable, type BottomAnchor, type ExtraBadgeAnchor, type TopBadgeAnchor } from "@/lib/badge-anchor"
 import { getBadgeOffsetRange } from "@/lib/badge-offset-ranges"
 import { GENRE_STYLE_GROUPS } from "@/lib/badge-style-groups"
-import { BADGE_STYLES, isRibbonRankingStyle, isNotchSeparateRatingsStyle, NUMBER_BADGE_BASE_OFFSET_X } from "@/lib/badge-styles"
+import { BADGE_STYLES, isRibbonRankingStyle, isNotchSeparateRatingsStyle, NUMBER_BADGE_BASE_OFFSET_X, sanitizeGenreTextColor } from "@/lib/badge-styles"
 import { isManualAccent } from "@/lib/accent-color"
 import { usePSelector } from "@/lib/context"
 import { usePosterEditor } from "@/lib/contexts/PosterEditorContext"
@@ -221,20 +221,41 @@ function Genre({ onLayout }: { onLayout: () => void }) {
         />}
       />
       {!stylable ? <FixedStyleNote onOpenLayout={onLayout} /> : rowShown && (
-        <GenreStyleGallery
-          value={ed.badgeStyle}
-          onChange={ed.setBadgeStyle}
-          // On a landscape poster the server draws the bar as a shadow.
-          options={ed.posterShape === "landscape" ? BADGE_STYLES.filter((s) => s !== "bar") : BADGE_STYLES}
-          look={{
-            genre: ed.defaultUppercaseBottom ? genre.toLocaleUpperCase() : genre,
-            year: (selected && yearOf(selected)) || undefined,
-            vote: metaInfo.voteAverage ? metaInfo.voteAverage.toFixed(1) : undefined,
-            font: ed.badgeFont,
-            separator: ed.defaultGenreSeparator,
-            starTone: ed.defaultGenreStarTone,
-          }}
-        />
+        <>
+          <GenreStyleGallery
+            value={ed.badgeStyle}
+            onChange={ed.setBadgeStyle}
+            // On a landscape poster the server draws the bar as a shadow.
+            options={ed.posterShape === "landscape" ? BADGE_STYLES.filter((s) => s !== "bar") : BADGE_STYLES}
+            look={{
+              genre: ed.defaultUppercaseBottom ? genre.toLocaleUpperCase() : genre,
+              year: (selected && yearOf(selected)) || undefined,
+              vote: metaInfo.voteAverage ? metaInfo.voteAverage.toFixed(1) : undefined,
+              font: ed.badgeFont,
+              separator: ed.defaultGenreSeparator,
+              starTone: ed.defaultGenreStarTone,
+            }}
+          />
+          <Row label={t("ui.genreTextColor")} hint={t("ui.genreTextColorHint")}>
+            <div className="flex flex-wrap items-center gap-2">
+              <Choices
+                label={t("ui.genreTextColor")}
+                options={[
+                  { id: "auto", name: t("ui.auto"), active: !sanitizeGenreTextColor(ed.genreTextColor), onPick: () => ed.setGenreTextColor("") },
+                  { id: "white", name: t("ui.genreTextColorWhite"), active: sanitizeGenreTextColor(ed.genreTextColor) === "#ffffff", onPick: () => ed.setGenreTextColor("#ffffff") },
+                  { id: "black", name: t("ui.genreTextColorBlack"), active: sanitizeGenreTextColor(ed.genreTextColor) === "#000000", onPick: () => ed.setGenreTextColor("#000000") },
+                ]}
+              />
+              <input
+                type="color"
+                aria-label={t("ui.genreTextColor")}
+                value={sanitizeGenreTextColor(ed.genreTextColor) ?? "#ffffff"}
+                onChange={(e) => ed.setGenreTextColor(e.target.value)}
+                className="h-7 w-9 cursor-pointer rounded border border-white/15 bg-transparent p-0.5"
+              />
+            </div>
+          </Row>
+        </>
       )}
       {(rowShown || bottom || isCustomRatingsActive(flags)) && !isOnlySceneLayouts(ed.posterLayout, ed.posterLayoutOthers) && <Placement part="genre" sized={rowShown} />}
     </>

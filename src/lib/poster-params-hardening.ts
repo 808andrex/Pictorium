@@ -27,7 +27,7 @@ import { GENRE_FALLBACK } from "./badges"
 import { isRankKey } from "./i18n"
 import { CHART_REGIONS, SUPPORTED_UI_LANGS } from "./regions"
 import { parseRatingSources } from "./ratings"
-import { isSeparateRatingsStyle, isQualityGroupLayout, DEFAULT_QUALITY_GROUP_LAYOUT, isQualityBadgeStyle, isBadgeStyle, isRankingBadgeStyle } from "./badge-styles"
+import { isSeparateRatingsStyle, isQualityGroupLayout, DEFAULT_QUALITY_GROUP_LAYOUT, isQualityBadgeStyle, isBadgeStyle, isRankingBadgeStyle, sanitizeGenreTextColor } from "./badge-styles"
 import { parseRegion } from "./regions"
 import { isPosterLayout, isPosterFreshScope, isPosterOtherLayout, isNetworkLogoPosition, isNetworkLogoStyle, DEFAULT_POSTER_FRESH_SCOPE } from "./types"
 import { ANIME_RANK_MAX, parseSashOrder } from "./badge-priority"
@@ -185,7 +185,7 @@ export const POSTER_CACHE_ALLOWLIST: ReadonlySet<string> = new Set([
   // seasonal-theme.ts).
   "theme",
   // Funzionali (letti dalla route / poster-config, mai stile libero).
-  "badges", "ranking", "rt", "bg", "by", "gs", "br", "bq", "qbs", "awardstyle", "ribbon", "cr", "sep", "netLogo", "netPos", "netStyle", "netRankRight", "thtIn", "thtUp", "thtPill", "thtTv", "rankCatOnly", "noGenre", "lanc", "qanc", "sepanc", "tanc", "xanc", "banc", "netFollow", "wp", "wpr", "wpm", "ti", "pr2",
+  "badges", "ranking", "rt", "bg", "by", "gs", "br", "bq", "qbs", "awardstyle", "ribbon", "cr", "sep", "netLogo", "netPos", "netStyle", "netRankRight", "thtIn", "thtUp", "thtPill", "thtTv", "rankCatOnly", "noGenre", "gtc", "lanc", "qanc", "sepanc", "tanc", "xanc", "banc", "netFollow", "wp", "wpr", "wpm", "ti", "pr2",
   "age", "agecountry", "agebs", ...FRAME_PARAMS, ...VARIANT_FRAME_PARAMS,
   "pre", "prefx", "side", "hideLogo", "tint", "be", "lsh", "preview", "u", "user",
   "config", "c", "api_key", "mdblist_key", "simkl_key", "tvdb_key", "omdb_key",
@@ -733,6 +733,11 @@ export function hardenPosterSearchParams(
     const v = (params.get("netStyle") || "").toLowerCase()
     if (isNetworkLogoStyle(v)) params.set("netStyle", v)
     else params.delete("netStyle")
+  }
+  if (params.has("gtc")) {
+    const clean = sanitizeGenreTextColor(params.get("gtc"))
+    if (clean) params.set("gtc", clean)
+    else params.delete("gtc")
   }
   // agecountry: territorio ISO-2 maiuscolo, GLOBAL esplicitamente escluso
   // (non è un territorio di certification). Presente-ma-invalido → delete:

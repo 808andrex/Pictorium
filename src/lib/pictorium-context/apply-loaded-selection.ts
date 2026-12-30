@@ -36,6 +36,7 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
   | "defaultRankingOnlyInTop20"
+  | "defaultGenreTextColor"
   | "defaultPosterFreshScope"
   | "defaultPosterLayoutOthers"
   | "defaultPosterLayout"
@@ -65,6 +66,7 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
   | "setRankingOnlyInTop20"
+  | "setGenreTextColor"
   | "setQualityAnchor"
   | "setFrame"
   | "setSeparateAnchor"
@@ -110,6 +112,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
     defaultRankingOnlyInTop20,
+    defaultGenreTextColor,
     defaultPosterFreshScope,
     defaultPosterLayoutOthers,
     defaultPosterLayout,
@@ -139,6 +142,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
     setRankingOnlyInTop20,
+    setGenreTextColor,
     setQualityAnchor,
     setFrame,
     setSeparateAnchor,
@@ -261,6 +265,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setTheatricalStremioPill(existing.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(existing.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
     setRankingOnlyInTop20(existing.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
+    setGenreTextColor(existing.genreTextColor ?? defaultGenreTextColor)
     setLogoAnchor(existing.logoAnchor ?? defaultLogoAnchor)
     setQualityAnchor(existing.qualityAnchor ?? defaultQualityAnchor)
     // Cornice del titolo (null = eredita): MAI il globale copiato nella bozza.

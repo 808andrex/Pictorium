@@ -272,6 +272,7 @@ export const mappingSchema = z.object({
   theatricalStremioPill: z.boolean().nullable().optional(),
   theatricalSeriesPremiere: z.boolean().nullable().optional(),
   rankingOnlyInTop20: z.boolean().nullable().optional(),
+  genreTextColor: z.string().regex(/^(|auto|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?)$/).nullable().optional(),
   logoAnchor: z.enum(LOGO_ANCHORS).nullable().optional(),
   qualityAnchor: z.enum(QUALITY_ANCHORS).nullable().optional(),
   ...frameFieldSchemas(),
@@ -359,6 +360,7 @@ export const mappingSchema = z.object({
   theatricalStremioPill: z.boolean().nullable().optional(),
   theatricalSeriesPremiere: z.boolean().nullable().optional(),
   rankingOnlyInTop20: z.boolean().nullable().optional(),
+  genreTextColor: z.string().regex(/^(|auto|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?)$/).nullable().optional(),
     logoAnchor: z.enum(LOGO_ANCHORS).nullable().optional(),
     qualityAnchor: z.enum(QUALITY_ANCHORS).nullable().optional(),
   separateAnchor: z.enum(SEPARATE_ANCHORS).nullable().optional(),
@@ -540,6 +542,7 @@ export const posterQuerySchema = z.object({
   thtTv: boundedQueryString(4),
   rankCatOnly: boundedQueryString(4),
   noGenre: boundedQueryString(4),
+  gtc: boundedQueryString(16),
   lanc: boundedQueryString(8),
   qanc: boundedQueryString(8),
   // Cornice qualità/rating "x,y,w,h" permille (max 4×4 cifre + virgole, con margine).

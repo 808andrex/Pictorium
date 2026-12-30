@@ -3,7 +3,7 @@ import type { GenerationInput } from "./poster-generation-input"
 import { type AnchorPosition, anchorRect, anchorRow, bottomAnchoredBodyLeft, isActiveBottomAnchor } from "./badge-anchor"
 import { landscapeRightAnchorLeft } from "./badge-layout"
 import { COSTOLA_MARGIN } from "./badge-svg/costola"
-import { isFullWidthGenreStyle, notchMaterialOf } from "./badge-styles"
+import { isFullWidthGenreStyle, notchMaterialOf, sanitizeGenreTextColor } from "./badge-styles"
 import { cacheGet, cacheSet } from "./cache"
 import { logoAlignPadX } from "./logo-layout"
 import { badgeCacheKey, coalesceBadgeRender } from "./poster-cache-infra"
@@ -170,12 +170,13 @@ export async function placeGenreBadge(ed: PlaceGenreBadgeEditor, p: PlaceGenreBa
       // divergono con shrink overflow e metriche dei font).
       let sepCenterShift = 0
       if (anchorRight && genreBadgeResult && (input.separateRatings?.length ?? 0) > 0) {
-        const fullKey = badgeCacheKey("genre", genreLabel, voteAverage, CW, year, badgeStyle, badgeFont, genreStdAccent, genreBadgeLight, badgeGenre, badgeYear, true, genreBadgeScale, genreTypeIcon, input.genreSeparator ?? "auto", input.genreStarTone ?? "auto", genreLabel2 ?? "", voteCount ?? undefined)
+        const gtc = sanitizeGenreTextColor(input.genreTextColor)
+        const fullKey = badgeCacheKey("genre", genreLabel, voteAverage, CW, year, badgeStyle, badgeFont, genreStdAccent, genreBadgeLight, badgeGenre, badgeYear, true, genreBadgeScale, genreTypeIcon, input.genreSeparator ?? "auto", input.genreStarTone ?? "auto", genreLabel2 ?? "", voteCount ?? undefined, gtc ? `gtc${gtc}` : undefined)
         const fullHit = cacheGet<{ png: Buffer; w: number; h: number }>(fullKey)
         const fullW = fullHit
           ? fullHit.w
           : await coalesceBadgeRender(fullKey, () =>
-              renderGenreBadge(genreLabel ?? "", voteAverage ?? 0, badgePw, year, badgeStyle, genreStdAccent, genreBadgeLight, { showGenre: badgeGenre, showGenre2: genreLabel2 != null, showYear: badgeYear, showRating: true, typeIcon: genreTypeIcon, separator: input.genreSeparator, starTone: input.genreStarTone, voteCount }, 100, badgeFont, undefined, genreLabel2)
+              renderGenreBadge(genreLabel ?? "", voteAverage ?? 0, badgePw, year, badgeStyle, genreStdAccent, genreBadgeLight, { showGenre: badgeGenre, showGenre2: genreLabel2 != null, showYear: badgeYear, showRating: true, typeIcon: genreTypeIcon, separator: input.genreSeparator, starTone: input.genreStarTone, voteCount }, 100, badgeFont, undefined, genreLabel2, undefined, gtc ?? undefined)
                 .then((r) => { if (r) cacheSet(fullKey, r, ["badge"], BADGE_CACHE_TTL); return r }),
             ).then((r) => (r ? r.w : null), () => null)
         if (fullW != null && fullW > genreBadgeResult.w) {

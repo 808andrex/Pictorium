@@ -298,6 +298,7 @@ export interface GenerationInput {
   theatricalUpcoming?: boolean
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
+  genreTextColor?: string | null
   /**
    * Ancora d'angolo del logo titolo (solo Standard; Fresh/Card la ignorano).
    * "auto" (default) = posizione storica, byte-identica. Vedi `LogoAnchor`.

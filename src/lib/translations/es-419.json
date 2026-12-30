@@ -1845,5 +1845,9 @@
   "ui.theatricalSeriesPremiereHint": "Muestra «ESTRENO» en la píldora superior para series nuevas o con temporada recién estrenada.",
   "badge.newEpisodesPill": "Nuevos\nEpisodios",
   "ui.rankingOnlyInTop20": "Mostrar ranking solo en catálogos Top 20",
-  "ui.rankingOnlyInTop20Hint": "Pinta el número de ranking únicamente en los catálogos Top 20 (y no en Trakt, Watchlist, búsqueda ni otras listas)."
+  "ui.rankingOnlyInTop20Hint": "Pinta el número de ranking únicamente en los catálogos Top 20 (y no en Trakt, Watchlist, búsqueda ni otras listas).",
+  "ui.genreTextColor": "Color del género",
+  "ui.genreTextColorHint": "Fuerza el color del texto de género (ideal para fondos claros o blancos con el estilo Texto / Minimalista). En Auto usa el color por defecto del estilo.",
+  "ui.genreTextColorWhite": "Blanco",
+  "ui.genreTextColorBlack": "Negro"
 }

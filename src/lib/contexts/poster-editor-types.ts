@@ -249,6 +249,8 @@ export interface PosterEditorCtx {
   setTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
   rankingOnlyInTop20: boolean
   setRankingOnlyInTop20: (v: boolean | ((prev: boolean) => boolean)) => void
+  genreTextColor: string
+  setGenreTextColor: (v: string | ((prev: string) => string)) => void
   setLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void
   setQualityAnchor: (v: QualityAnchor | ((prev: QualityAnchor) => QualityAnchor)) => void
   /** Bozza per-title di una famiglia cornice (chiave = BADGE_FRAME_REGISTRY[family].key). */
@@ -566,8 +568,10 @@ export interface PosterEditorCtx {
   /** Separatore badge genere/voto/anno (default `auto` = resa storica per stile). */
   defaultGenreSeparator: GenreSeparator
   defaultGenreStarTone: GenreStarTone
+  defaultGenreTextColor: string
   setDefaultGenreSeparator: (v: GenreSeparator | ((prev: GenreSeparator) => GenreSeparator)) => void
   setDefaultGenreStarTone: (v: GenreStarTone | ((prev: GenreStarTone) => GenreStarTone)) => void
+  setDefaultGenreTextColor: (v: string | ((prev: string) => string)) => void
   /** Maiuscolo badge sopra (extra, ranking/nastro, caption premi) (default OFF). */
   defaultUppercaseTop: boolean
   defaultSeparateNativeScale: boolean

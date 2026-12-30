@@ -11,4 +11,5 @@ export interface RecentChange {
 }
 
 export const RECENT_CHANGES: RecentChange[] = [
+  { type: "feature", text: "add noGenre=1 query param to hide genre outside Top 20 rows", sha: "00f16e5", date: "2026-12-29" },
 ]

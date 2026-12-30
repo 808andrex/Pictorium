@@ -266,6 +266,7 @@ export interface FullMappingCheckState extends FrameFields, LandFrameFields {
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
   rankingOnlyInTop20?: boolean
+  genreTextColor?: string
   logoAnchor?: string
   qualityAnchor?: string
   networkFrame?: string | null
@@ -395,6 +396,7 @@ export function isMappingDirty(
   if ((current.theatricalStremioPill ?? false) !== (eff.theatricalStremioPill ?? false)) return true
   if ((current.theatricalSeriesPremiere ?? true) !== (eff.theatricalSeriesPremiere ?? true)) return true
   if ((current.rankingOnlyInTop20 ?? false) !== (eff.rankingOnlyInTop20 ?? false)) return true
+  if ((current.genreTextColor ?? "") !== (eff.genreTextColor ?? "")) return true
   if ((current.logoAnchor ?? "auto") !== (eff.logoAnchor ?? "auto")) return true
   if ((current.qualityAnchor ?? "auto") !== (eff.qualityAnchor ?? "auto")) return true
   if (BADGE_FRAME_FAMILIES.some((f) => {
