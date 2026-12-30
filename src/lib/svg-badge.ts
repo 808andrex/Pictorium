@@ -632,16 +632,17 @@ export async function renderStremioTheatricalPill(
     .filter(Boolean)
   if (lines.length === 0) lines = [""]
   const isMultiLine = lines.length > 1
-  const shortBoost = !isMultiLine && lines[0].length <= 9 ? 1.15 : 1
+  const shortBoost = !isMultiLine && (preserveCase || lines[0].length <= 9) ? (preserveCase ? 1.28 : 1.15) : 1
+  const boxBoost = preserveCase ? 1.15 : shortBoost
   let fs = isMultiLine
     ? Math.max(13, Math.round(17.5 * s))
     : Math.max(14, Math.round(21 * shortBoost * s))
   let h = isMultiLine
     ? Math.max(44, Math.round(64 * s))
-    : Math.max(36, Math.round(56 * shortBoost * s))
+    : Math.max(36, Math.round(56 * boxBoost * s))
   let padX = isMultiLine
     ? Math.max(16, Math.round(26 * s))
-    : Math.max(16, Math.round(28 * shortBoost * s))
+    : Math.max(16, Math.round(28 * boxBoost * s))
   let iconSz = hasIcon
     ? (isMultiLine ? Math.max(18, Math.round(28 * s)) : Math.max(15, Math.round(24 * shortBoost * s)))
     : 0
