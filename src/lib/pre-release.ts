@@ -227,3 +227,65 @@ export function resolveTheatricalPhase(input: PreReleaseInput): TheatricalPhase 
 export function isDigitalPreRelease(input: PreReleaseInput): boolean {
   return resolveTheatricalPhase(input) !== null
 }
+
+/** Max days ahead (approx. 3 calendar months) to show the concrete arrival date. */
+export const UPCOMING_DATE_WINDOW_DAYS = 92
+
+const MONTHS_ES_SHORT = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"] as const
+const MONTHS_EN_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const
+
+function parseUtcDate(dateStr: string | null | undefined): { y: number; m: number; d: number; utc: number } | null {
+  if (!dateStr) return null
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr.trim())
+  if (!match) return null
+  const y = Number(match[1])
+  const m = Number(match[2])
+  const d = Number(match[3])
+  if (!Number.isFinite(y) || m < 1 || m > 12 || d < 1 || d > 31) return null
+  return { y, m, d, utc: Date.UTC(y, m - 1, d) }
+}
+
+function todayUtcMs(nowMs: number): number {
+  const d = new Date(nowMs)
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+}
+
+/**
+ * Picks the earliest strictly-future YYYY-MM-DD date from the candidates.
+ */
+export function selectNearestFutureDate(
+  dates: ReadonlyArray<string | null | undefined>,
+  nowMs: number = Date.now(),
+): string | null {
+  const today = todayUtcMs(nowMs)
+  let best: { raw: string; utc: number } | null = null
+  for (const raw of dates) {
+    const parsed = parseUtcDate(raw)
+    if (!parsed || parsed.utc <= today) continue
+    if (!best || parsed.utc < best.utc) {
+      best = { raw: raw!.trim().slice(0, 10), utc: parsed.utc }
+    }
+  }
+  return best?.raw ?? null
+}
+
+/**
+ * Formats an upcoming release date when it falls within the 3-month window
+ * (`1..92` days ahead). Returns e.g. `"Llega 1 Ene"` / `"Llega 31 Dic"` in
+ * Spanish, or `null` when outside the window or invalid (caller falls back to
+ * `PRÓXIMAMENTE`).
+ */
+export function formatUpcomingDateLabel(
+  dateStr: string | null | undefined,
+  locale: string = "es",
+  nowMs: number = Date.now(),
+): string | null {
+  const parsed = parseUtcDate(dateStr)
+  if (!parsed) return null
+  const diffDays = Math.round((parsed.utc - todayUtcMs(nowMs)) / 86_400_000)
+  if (diffDays <= 0 || diffDays > UPCOMING_DATE_WINDOW_DAYS) return null
+  if (locale.toLowerCase().startsWith("en")) {
+    return `Arrives ${MONTHS_EN_SHORT[parsed.m - 1]} ${parsed.d}`
+  }
+  return `Llega ${parsed.d} ${MONTHS_ES_SHORT[parsed.m - 1]}`
+}

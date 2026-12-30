@@ -1,4 +1,5 @@
 import sharp from "sharp"
+import { formatUpcomingDateLabel, selectNearestFutureDate } from "./pre-release"
 import { cardLayoutGeometry, isCardRankDisplayable } from "./card-layout-geometry"
 import { applyLayoutGeometry, resolvePosterGeometryLayout } from "./fallback-geometry"
 import { attachRankTrendArrow, buildRankTrendArrowSvg, placeRankTrendArrow, rankTrendModeFor } from "./rank-trend-label"
@@ -124,8 +125,11 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
     preEffects = PRE_EFFECTS_DEFAULT,
     preBeige = false,
     preInTheaters = false,
+    preTheatricalDate = null,
+    preDigitalDate = null,
     theatricalStremioPill = false,
     theatricalSeriesPremiere = true,
+    theatricalDateWindow = true,
     hideLogo = false,
     seasonalTheme = null,
     logoScrimDisabled,
@@ -1167,11 +1171,19 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
       : showSeriesUpcomingPill
         ? "upcoming"
         : (preInTheaters ? "inTheaters" : "upcoming")
+    const dateLabel = kind === "upcoming" && theatricalDateWindow !== false
+      ? formatUpcomingDateLabel(
+          mediaType === "movie"
+            ? selectNearestFutureDate([preTheatricalDate ?? releaseDate, preDigitalDate])
+            : selectNearestFutureDate([firstAirDate, nextEpisodeAirDate]),
+          locale,
+        )
+      : null
     const label = showSeriesPremierePill
       ? (computed.isNewSeries ? t("badge.seriesPremiere") : t("badge.newEpisodesPill"))
       : showSeriesUpcomingPill
-        ? t("badge.comingSoon")
-        : t(preInTheaters ? "badge.inTheaters" : "badge.comingSoon")
+        ? (dateLabel ?? t("badge.comingSoon"))
+        : (preInTheaters ? t("badge.inTheaters") : (dateLabel ?? t("badge.comingSoon")))
     const pillGap = Math.max(6, Math.round(8 * CW / 380))
     const marginX = Math.round(18 * CW / 380)
     const topZoneLimit = Math.round(CH * 0.25)
@@ -1201,7 +1213,7 @@ export async function generatePosterBuffer(input: GenerationInput): Promise<Buff
     const isBetweenBoth = leftOccRight !== null && rightOccLeft !== null
     // When unranked (not squeezed between Ranking and Network), render larger for mobile readability
     const pillScale = isBetweenBoth ? 1 : 1.25
-    const pill = await renderStremioTheatricalPill(label, kind, badgePw, availW, pillScale)
+    const pill = await renderStremioTheatricalPill(label, kind, badgePw, availW, pillScale, !!dateLabel)
 
     let pillLeft: number
     if (isBetweenBoth) {

@@ -160,9 +160,12 @@ export async function resolvePosterCacheIdentity(ctx: PosterCacheIdentityContext
   const secondDigital = mediaType === "movie" && !theatrical
     ? lookupSecondDigital(Number(tmdbId), resolvePreRegion2({ searchParams: hardenedParams, configOverride, sd }))
     : null
-  const theatricalKey = theatrical
+  const upcomingDayBucket = (theatrical?.phase === "upcoming" || mediaType === "tv")
+    ? `:td${Math.floor(startTime / 86_400_000)}`
+    : ""
+  const theatricalKey = (theatrical
     ? `:th${theatrical.phase}${theatrical.digital ?? ""}`
-    : secondDigital ? `:th2${secondDigital}` : ""
+    : secondDigital ? `:th2${secondDigital}` : "") + upcomingDayBucket
   const rankSlotKey = (preTrendRank != null || preAnimeRank != null) && !mapping?.badgeRank && !hardenedParams.has("rank") && !hardenedParams.has("rk")
     ? `:rs${Math.floor(startTime / (6 * 60 * 60 * 1000))}`
     : ""

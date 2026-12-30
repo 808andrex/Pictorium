@@ -34,6 +34,7 @@ import {
 export interface PreDigitalDetection {
   phase: TheatricalPhase | null
   digitalDate: string | null
+  theatricalDate?: string | null
   jwAvailable: boolean | null
 }
 
@@ -119,7 +120,7 @@ export async function detectPreDigital(input: PreDigitalDetectInput): Promise<Pr
     if (Number.isFinite(t) && (t > Date.now() || Date.now() - t < RECENT_LIVE_CHECK_MS)) {
       return detectLive(input)
     }
-    return { phase: null, digitalDate: null, jwAvailable: false }
+    return { phase: null, digitalDate: null, theatricalDate: input.theatricalDate ?? null, jwAvailable: false }
   }
   return detectListed(input, snap.entry)
 }
@@ -149,7 +150,7 @@ async function detectListed(
     digitalDate,
     jwAvailable,
   })
-  return { phase, digitalDate, jwAvailable }
+  return { phase, digitalDate, theatricalDate: entry.theatrical ?? theatricalDate, jwAvailable }
 }
 
 /** Fallback live: TMDB prima, JustWatch solo nei casi dubbi. */
@@ -187,5 +188,5 @@ async function detectLive(input: PreDigitalDetectInput): Promise<PreDigitalDetec
   const phase = regionalUpcoming
     ? "upcoming"
     : resolveTheatricalPhase({ mediaType: "movie", theatricalDate: theatrical, digitalDate, jwAvailable })
-  return { phase, digitalDate, jwAvailable }
+  return { phase, digitalDate, theatricalDate: theatrical, jwAvailable }
 }

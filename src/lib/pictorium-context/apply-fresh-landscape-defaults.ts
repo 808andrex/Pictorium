@@ -46,6 +46,7 @@ export type ApplyFreshLandscapeDefaultsImplEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalUpcoming"
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
+  | "defaultTheatricalDateWindow"
   | "defaultRankingOnlyInTop20"
   | "defaultGenreTextColor"
   | "defaultNetworkLogoScale"
@@ -105,6 +106,7 @@ export type ApplyFreshLandscapeDefaultsImplEditor = Pick<PosterEditorCtx,
   | "setTheatricalUpcoming"
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
+  | "setTheatricalDateWindow"
   | "setRankingOnlyInTop20"
   | "setGenreTextColor"
   | "setNetworkLogoScale"
@@ -174,6 +176,7 @@ export function applyFreshLandscapeDefaultsImpl(ed: ApplyFreshLandscapeDefaultsI
     defaultTheatricalUpcoming,
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
+    defaultTheatricalDateWindow,
     defaultRankingOnlyInTop20,
     defaultGenreTextColor,
     defaultNetworkLogoScale,
@@ -233,6 +236,7 @@ export function applyFreshLandscapeDefaultsImpl(ed: ApplyFreshLandscapeDefaultsI
     setTheatricalUpcoming,
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
+    setTheatricalDateWindow,
     setRankingOnlyInTop20,
     setGenreTextColor,
     setNetworkLogoScale,
@@ -352,6 +356,7 @@ export function applyFreshLandscapeDefaultsImpl(ed: ApplyFreshLandscapeDefaultsI
   setTheatricalUpcoming(land?.theatricalUpcoming ?? defaultTheatricalUpcoming)
   setTheatricalStremioPill(land?.theatricalStremioPill ?? defaultTheatricalStremioPill)
   setTheatricalSeriesPremiere(land?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
+  setTheatricalDateWindow(land?.theatricalDateWindow ?? defaultTheatricalDateWindow)
   setRankingOnlyInTop20(land?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
   setGenreTextColor(land?.genreTextColor ?? defaultGenreTextColor)
   setLogoAnchor(land?.logoAnchor ?? defaultLogoAnchor)

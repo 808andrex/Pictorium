@@ -622,11 +622,12 @@ export async function renderStremioTheatricalPill(
   pw: number,
   maxWidth?: number,
   sizeScale = 1,
+  preserveCase = false,
 ): Promise<{ png: Buffer; w: number; h: number }> {
   const s = (pw / 500) * sizeScale
   let lines = label
     .split("\n")
-    .map((l) => l.trim().toLocaleUpperCase())
+    .map((l) => (preserveCase ? l.trim() : l.trim().toLocaleUpperCase()))
     .filter(Boolean)
   if (lines.length === 0) lines = [""]
   const isMultiLine = lines.length > 1
@@ -646,7 +647,8 @@ export async function renderStremioTheatricalPill(
   let gap = isMultiLine
     ? Math.max(8, Math.round(12 * s))
     : Math.max(6, Math.round(12 * shortBoost * s))
-  const estimateW = (t: string, fontSz: number) => Math.round(t.length * fontSz * 0.67)
+  const charFactor = preserveCase ? 0.60 : 0.67
+  const estimateW = (t: string, fontSz: number) => Math.round(t.length * fontSz * charFactor)
   let textW = Math.max(...lines.map((l) => estimateW(l, fs)))
   let w = Math.max(Math.round(120 * s), padX * 2 + iconSz + gap + textW)
 
@@ -664,7 +666,7 @@ export async function renderStremioTheatricalPill(
     w = padX * 2 + iconSz + gap + textW
     if (w > maxWidth) {
       const maxTextW = Math.max(16, maxWidth - padX * 2 - iconSz - gap)
-      const maxChars = Math.max(3, Math.floor(maxTextW / (fs * 0.67)))
+      const maxChars = Math.max(3, Math.floor(maxTextW / (fs * charFactor)))
       lines = lines.map((line) => (
         line.length > maxChars
           ? `${line.slice(0, Math.max(2, maxChars - 1)).trimEnd()}…`

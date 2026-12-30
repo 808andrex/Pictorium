@@ -788,6 +788,7 @@ export interface PosterRenderConfig {
   theatricalUpcoming: boolean
   theatricalStremioPill: boolean
   theatricalSeriesPremiere: boolean
+  theatricalDateWindow: boolean
   rankingOnlyInTop20: boolean
   genreTextColor: string | null
   logoAnchor: LogoAnchor
@@ -1616,6 +1617,10 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
   const theatricalSeriesPremiere: boolean = rawThtTv !== null
     ? rawThtTv !== "0"
     : (m?.theatricalSeriesPremiere ?? configOverride?.theatricalSeriesPremiere ?? esd.theatricalSeriesPremiere ?? sd.theatricalSeriesPremiere ?? true)
+  const rawThtDate = q.get("thtDate")
+  const theatricalDateWindow: boolean = rawThtDate !== null
+    ? rawThtDate !== "0"
+    : (m?.theatricalDateWindow ?? configOverride?.theatricalDateWindow ?? esd.theatricalDateWindow ?? sd.theatricalDateWindow ?? true)
   const rawRankCatOnly = q.get("rankCatOnly")
   const rankingOnlyInTop20: boolean = rawRankCatOnly !== null
     ? rawRankCatOnly !== "0"
@@ -1845,6 +1850,7 @@ export function resolvePosterRenderConfig(input: PosterRenderConfigInput): Poste
     theatricalUpcoming,
     theatricalStremioPill,
     theatricalSeriesPremiere,
+    theatricalDateWindow,
     rankingOnlyInTop20,
     genreTextColor,
     logoAnchor,

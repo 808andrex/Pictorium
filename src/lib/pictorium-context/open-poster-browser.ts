@@ -64,6 +64,7 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalUpcoming"
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
+  | "defaultTheatricalDateWindow"
   | "defaultRankingOnlyInTop20"
   | "defaultGenreTextColor"
   | "defaultNetworkLogoScale"
@@ -154,6 +155,7 @@ export type OpenPosterBrowserImplEditor = Pick<PosterEditorCtx,
   | "setTheatricalUpcoming"
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
+  | "setTheatricalDateWindow"
   | "setRankingOnlyInTop20"
   | "setGenreTextColor"
   | "setNetworkLogoScale"
@@ -262,6 +264,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     defaultTheatricalUpcoming,
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
+    defaultTheatricalDateWindow,
     defaultRankingOnlyInTop20,
     defaultGenreTextColor,
     defaultNetworkLogoScale,
@@ -352,6 +355,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalUpcoming,
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
+    setTheatricalDateWindow,
     setRankingOnlyInTop20,
     setGenreTextColor,
     setNetworkLogoScale,
@@ -498,6 +502,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalUpcoming(eff?.theatricalUpcoming ?? landDef?.theatricalUpcoming ?? defaultTheatricalUpcoming)
     setTheatricalStremioPill(eff?.theatricalStremioPill ?? landDef?.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(eff?.theatricalSeriesPremiere ?? landDef?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
+    setTheatricalDateWindow(eff?.theatricalDateWindow ?? landDef?.theatricalDateWindow ?? defaultTheatricalDateWindow)
     setRankingOnlyInTop20(eff?.rankingOnlyInTop20 ?? landDef?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
     setGenreTextColor(eff?.genreTextColor ?? landDef?.genreTextColor ?? defaultGenreTextColor)
     setLogoAnchor(eff?.logoAnchor ?? landDef?.logoAnchor ?? defaultLogoAnchor)
@@ -788,6 +793,7 @@ export async function openPosterBrowserImpl(ed: OpenPosterBrowserImplEditor, p: 
     setTheatricalUpcoming(unmappedLand?.theatricalUpcoming ?? defaultTheatricalUpcoming)
     setTheatricalStremioPill(unmappedLand?.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(unmappedLand?.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
+    setTheatricalDateWindow(unmappedLand?.theatricalDateWindow ?? defaultTheatricalDateWindow)
     setRankingOnlyInTop20(unmappedLand?.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
     setGenreTextColor(unmappedLand?.genreTextColor ?? defaultGenreTextColor)
     setLogoAnchor(unmappedLand?.logoAnchor ?? defaultLogoAnchor)

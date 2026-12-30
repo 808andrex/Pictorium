@@ -126,6 +126,7 @@ export function LabelsPage({ shape, onPreviewFamilyChange, onOpenLayout, painted
   const [theatricalUpcoming, setTheatricalUpcoming] = scoped("theatricalUpcoming", ed.defaultTheatricalUpcoming, ed.setDefaultTheatricalUpcoming)
   const [theatricalStremioPill, setTheatricalStremioPill] = scoped("theatricalStremioPill", ed.defaultTheatricalStremioPill, ed.setDefaultTheatricalStremioPill)
   const [theatricalSeriesPremiere, setTheatricalSeriesPremiere] = scoped("theatricalSeriesPremiere", ed.defaultTheatricalSeriesPremiere, ed.setDefaultTheatricalSeriesPremiere)
+  const [theatricalDateWindow, setTheatricalDateWindow] = scoped("theatricalDateWindow", ed.defaultTheatricalDateWindow, ed.setDefaultTheatricalDateWindow)
   const [award, setAward] = scoped<AwardBadgeMode>("awardBadgeStyle", ed.defaultAwardBadgeStyle, ed.setDefaultAwardBadgeStyle)
   const [globalBadges] = scoped("globalBadges", ed.defaultGlobalBadges, ed.setDefaultGlobalBadges)
   const [layout] = scoped("posterLayout", ed.defaultPosterLayout, ed.setDefaultPosterLayout)
@@ -265,6 +266,12 @@ export function LabelsPage({ shape, onPreviewFamilyChange, onOpenLayout, painted
             hint={t("ui.theatricalStremioPillHint")}
           >
             <Toggle value={theatricalStremioPill} onChange={setTheatricalStremioPill} label={t("ui.theatricalStremioPill")} />
+          </Row>
+          <Row
+            label={t("ui.theatricalDateWindow")}
+            hint={t("ui.theatricalDateWindowHint")}
+          >
+            <Toggle value={theatricalDateWindow} onChange={setTheatricalDateWindow} label={t("ui.theatricalDateWindow")} />
           </Row>
           <Row
             label={t("ui.preRelease")}

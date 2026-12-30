@@ -564,7 +564,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
 
     // 5. Fetch in parallelo (fetch-render-data.ts): flag early, base custom, Block A + Block B.
     const {
-      qQualityParam, rankingEnabledEarly, preJw, preDigital, effectiveCustomUrl,
+      qQualityParam, rankingEnabledEarly, preJw, preDigital, preTheatricalDate, effectiveCustomUrl,
       backdropCustomForFetch, originalBase, logoFetch, backdropFetch, rankingResult, animeRankResult,
       rawLiveQuality, preReleaseDetected: preReleaseDetectedReal, preInTheaters, wikidataResult: realWikidataResult, tmdbKeywords, keywordsDegraded, imdbTop250, ageCert,
       ...pendingRating
@@ -695,7 +695,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       badgeItemTransforms, fallbackGeometry,
       genreBadgeOffsetX, genreBadgeOffsetY, qualityBadgeOffsetX, qualityBadgeOffsetY,
       networkLogoOffsetX, networkLogoOffsetY,
-      queryExtra, qNetLogo, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, theatricalInTheaters, theatricalUpcoming, theatricalStremioPill, theatricalSeriesPremiere, ribbonSide, ribbonEnabled, rankingBadgeAccent,
+      queryExtra, qNetLogo, networkLogo, networkLogoPosition, networkLogoStyle, networkLogoMoveRightOnRank, theatricalInTheaters, theatricalUpcoming, theatricalStremioPill, theatricalSeriesPremiere, theatricalDateWindow, ribbonSide, ribbonEnabled, rankingBadgeAccent,
       logoAnchor,
       qualityAnchor,
       separateAnchor,
@@ -943,8 +943,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<RouteP
       accentOverride, imdbTop250, whatsonFeatures: aggregated?.whatsonFeatures ?? null, preRelease: applyPreRelease, preEffects,
       preBeige: applyPreBeige,
       preInTheaters,
+      preTheatricalDate,
+      preDigitalDate: preDigital,
       theatricalStremioPill: theatricalStremioPill && ((preShown && mediaType === "movie") || ((theatricalSeriesPremiere || (theatricalUpcoming && seriesUpcoming)) && mediaType === "tv")),
       theatricalSeriesPremiere,
+      theatricalDateWindow,
       shape: posterShape,
       posterLayout,
       posterFreshScope,

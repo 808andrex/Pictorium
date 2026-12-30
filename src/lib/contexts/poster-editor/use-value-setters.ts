@@ -59,6 +59,7 @@ export function useEditorValueSetters(defaults: EditorDefaults) {
   const setTheatricalUpcoming = useDefaultsSetter(update, "theatricalUpcoming")
   const setTheatricalStremioPill = useDefaultsSetter(update, "theatricalStremioPill")
   const setTheatricalSeriesPremiere = useDefaultsSetter(update, "theatricalSeriesPremiere")
+  const setTheatricalDateWindow = useDefaultsSetter(update, "theatricalDateWindow")
   const setRankingOnlyInTop20 = useDefaultsSetter(update, "rankingOnlyInTop20")
   const setGenreTextColor = useDefaultsSetter(update, "genreTextColor")
   const setLogoAnchor = useDefaultsSetter(update, "logoAnchor")
@@ -188,7 +189,7 @@ export function useEditorValueSetters(defaults: EditorDefaults) {
   return {
     setGlobalBadges, setRankingBadges, setBadgeGenre, setBadgeYear, setBadgeGenreShort, setBadgeSkipAnimationGenre, setBadgeSecondGenre, setBadgeRating,
     setBadgeQuality, setCustomRatings, setRatingSources, setSeparateRatings, setSeparateRatingsStyle,
-    setPosterLayout, setPosterFreshScope, setPosterLayoutOthers, setNetworkLogo, setNetworkLogoPosition, setNetworkLogoStyle, setNetworkLogoMoveRightOnRank, setTheatricalInTheaters, setTheatricalUpcoming, setTheatricalStremioPill, setTheatricalSeriesPremiere, setRankingOnlyInTop20, setGenreTextColor, setLogoAnchor,
+    setPosterLayout, setPosterFreshScope, setPosterLayoutOthers, setNetworkLogo, setNetworkLogoPosition, setNetworkLogoStyle, setNetworkLogoMoveRightOnRank, setTheatricalInTheaters, setTheatricalUpcoming, setTheatricalStremioPill, setTheatricalSeriesPremiere, setTheatricalDateWindow, setRankingOnlyInTop20, setGenreTextColor, setLogoAnchor,
     setQualityAnchor, setFrame, setDefaultFrame, setSeparateAnchor, setTopBadgeAnchor, setExtraBadgeAnchor,
     setBottomAnchor, setNetworkLogoFollowTitle, setPreRelease, setRibbonSide, setRibbonEnabled,
     setPosterShape, setGradientHeight, setTopBadgeScale, setTopBadgeOffsetX, setTopBadgeOffsetY,

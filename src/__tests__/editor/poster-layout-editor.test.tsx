@@ -554,7 +554,7 @@ describe("save freezes the layout per shape", () => {
           setLogoOffsetY: () => {},
           networkLogo: true,
           networkLogoPosition: "auto", networkLogoStyle: "logo" as const,
-          networkLogoMoveRightOnRank: false, theatricalInTheaters: true, theatricalUpcoming: true, theatricalStremioPill: false, theatricalSeriesPremiere: true, rankingOnlyInTop20: false, genreTextColor: "",
+          networkLogoMoveRightOnRank: false, theatricalInTheaters: true, theatricalUpcoming: true, theatricalStremioPill: false, theatricalSeriesPremiere: true, theatricalDateWindow: true, rankingOnlyInTop20: false, genreTextColor: "",
           logoAnchor: "auto",
           qualityAnchor: "auto",
           networkFrame: null,

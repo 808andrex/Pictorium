@@ -247,6 +247,8 @@ export interface PosterEditorCtx {
   setTheatricalStremioPill: (v: boolean | ((prev: boolean) => boolean)) => void
   theatricalSeriesPremiere: boolean
   setTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
+  theatricalDateWindow: boolean
+  setTheatricalDateWindow: (v: boolean | ((prev: boolean) => boolean)) => void
   rankingOnlyInTop20: boolean
   setRankingOnlyInTop20: (v: boolean | ((prev: boolean) => boolean)) => void
   genreTextColor: string
@@ -611,6 +613,8 @@ export interface PosterEditorCtx {
   setDefaultTheatricalStremioPill: (v: boolean | ((prev: boolean) => boolean)) => void
   defaultTheatricalSeriesPremiere: boolean
   setDefaultTheatricalSeriesPremiere: (v: boolean | ((prev: boolean) => boolean)) => void
+  defaultTheatricalDateWindow: boolean
+  setDefaultTheatricalDateWindow: (v: boolean | ((prev: boolean) => boolean)) => void
   defaultRankingOnlyInTop20: boolean
   setDefaultRankingOnlyInTop20: (v: boolean | ((prev: boolean) => boolean)) => void
   setDefaultLogoAnchor: (v: LogoAnchor | ((prev: LogoAnchor) => LogoAnchor)) => void

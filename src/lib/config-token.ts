@@ -166,6 +166,7 @@ export const configTokenSchema = z.object({
   theatricalUpcoming: z.boolean().optional(),
   theatricalStremioPill: z.boolean().optional(),
   theatricalSeriesPremiere: z.boolean().optional(),
+  theatricalDateWindow: z.boolean().optional(),
   rankingOnlyInTop20: z.boolean().optional(),
   genreTextColor: z.string().regex(/^(|auto|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?)$/).nullable().optional(),
   logoAnchor: z.enum(LOGO_ANCHORS).optional(),

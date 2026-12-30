@@ -298,6 +298,9 @@ export interface GenerationInput {
   theatricalUpcoming?: boolean
   theatricalStremioPill?: boolean
   theatricalSeriesPremiere?: boolean
+  theatricalDateWindow?: boolean
+  preTheatricalDate?: string | null
+  preDigitalDate?: string | null
   genreTextColor?: string | null
   /**
    * Ancora d'angolo del logo titolo (solo Standard; Fresh/Card la ignorano).

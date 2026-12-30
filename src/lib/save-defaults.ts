@@ -176,6 +176,7 @@ export async function saveDefaults(ed: PosterEditorCtx): Promise<boolean> {
     theatricalUpcoming: ed.defaultTheatricalUpcoming,
     theatricalStremioPill: ed.defaultTheatricalStremioPill,
     theatricalSeriesPremiere: ed.defaultTheatricalSeriesPremiere,
+    theatricalDateWindow: ed.defaultTheatricalDateWindow,
     rankingOnlyInTop20: ed.defaultRankingOnlyInTop20,
     genreTextColor: ed.defaultGenreTextColor,
     logoAnchor: ed.defaultLogoAnchor,

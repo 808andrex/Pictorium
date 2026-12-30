@@ -119,6 +119,7 @@ const PLACES = {
   theatricalUpcoming: "labels",
   theatricalStremioPill: "labels",
   theatricalSeriesPremiere: "labels",
+  theatricalDateWindow: "labels",
   genreTextColor: "genre",
   networkLogoPosition: "network",
   networkLogoFollowTitle: "network",

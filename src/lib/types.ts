@@ -469,6 +469,7 @@ export interface Mapping extends BadgeGeometryFields<number | null>, FrameFields
   theatricalUpcoming?: boolean | null
   theatricalStremioPill?: boolean | null
   theatricalSeriesPremiere?: boolean | null
+  theatricalDateWindow?: boolean | null
   rankingOnlyInTop20?: boolean | null
   genreTextColor?: string | null
   logoAnchor?: LogoAnchor | null
@@ -647,6 +648,7 @@ export interface LandscapeSettings extends BadgeGeometryFields<number | null> {
   theatricalUpcoming?: boolean | null
   theatricalStremioPill?: boolean | null
   theatricalSeriesPremiere?: boolean | null
+  theatricalDateWindow?: boolean | null
   rankingOnlyInTop20?: boolean | null
   genreTextColor?: string | null
   logoAnchor?: LogoAnchor | null
@@ -791,6 +793,7 @@ export function effectiveMappingForShape(mapping: Mapping | null, shape: PosterS
   theatricalUpcoming: l.theatricalUpcoming ?? mapping.theatricalUpcoming,
   theatricalStremioPill: l.theatricalStremioPill ?? mapping.theatricalStremioPill,
   theatricalSeriesPremiere: l.theatricalSeriesPremiere ?? mapping.theatricalSeriesPremiere,
+  theatricalDateWindow: l.theatricalDateWindow ?? mapping.theatricalDateWindow,
   rankingOnlyInTop20: l.rankingOnlyInTop20 ?? mapping.rankingOnlyInTop20,
   genreTextColor: l.genreTextColor !== undefined ? l.genreTextColor : mapping.genreTextColor,
     logoAnchor: l.logoAnchor ?? mapping.logoAnchor,

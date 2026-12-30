@@ -1849,5 +1849,7 @@
   "ui.genreTextColor": "Color del género",
   "ui.genreTextColorHint": "Fuerza el color del texto de género (ideal para fondos claros o blancos con el estilo Texto / Minimalista). En Auto usa el color por defecto del estilo.",
   "ui.genreTextColorWhite": "Blanco",
-  "ui.genreTextColorBlack": "Negro"
+  "ui.genreTextColorBlack": "Negro",
+  "ui.theatricalDateWindow": "Mostrar fecha de llegada (3 meses)",
+  "ui.theatricalDateWindowHint": "Si el estreno está dentro de los próximos 3 meses (1–92 días), muestra «Llega D Mes» (ej. Llega 1 Ene) en la píldora superior; si falta más tiempo, muestra «PRÓXIMAMENTE»."
 }

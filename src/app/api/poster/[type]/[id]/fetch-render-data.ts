@@ -108,6 +108,7 @@ export async function fetchRenderData(
   // Segnali grezzi del rilevamento pre-digitale (solo debug=1).
   let preJw: boolean | null = null
   let preDigital: string | null = null
+  let preTheatricalDate: string | null = null
   // Fase teatrale: "in sala" (data teatrale passata) vs "in arrivo" (futura).
   // Il renderer sceglie il badge: "Al cinema" vs "Prossimamente".
   let preInTheaters = false
@@ -380,6 +381,7 @@ export async function fetchRenderData(
                   timeoutMs: POSTER_TMDB_TIMEOUT_MS,
                 })
                 preDigital = det.digitalDate
+                preTheatricalDate = det.theatricalDate ?? null
                 preJw = det.jwAvailable
                 const phase = det.phase
                 // Solo film: la fase teatrale decide il badge ("Al cinema" vs
@@ -500,7 +502,7 @@ export async function fetchRenderData(
     ]),
   ])
   return {
-    qQualityParam, rankingEnabledEarly, preJw, preDigital, effectiveCustomUrl,
+    qQualityParam, rankingEnabledEarly, preJw, preDigital, preTheatricalDate, effectiveCustomUrl,
     backdropCustomForFetch, originalBase, logoFetch, backdropFetch,
     rankingResult, animeRankResult, rawLiveQuality, preReleaseDetected, preInTheaters, wikidataResult,
     tmdbKeywords, keywordsDegraded, imdbTop250, ageCert, aggregatedRating, multiRatingOnly, ratingAbort,

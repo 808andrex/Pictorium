@@ -127,6 +127,7 @@ const USER_SAVED = {
   theatricalUpcoming: true,
   theatricalStremioPill: false,
   theatricalSeriesPremiere: true,
+  theatricalDateWindow: true,
   rankingOnlyInTop20: false,
   genreTextColor: "",
   logoAnchor: "auto",

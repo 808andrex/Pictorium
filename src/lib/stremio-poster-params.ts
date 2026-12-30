@@ -158,6 +158,7 @@ export interface StremioPosterParamsInput {
   readonly theatricalUpcoming?: boolean
   readonly theatricalStremioPill?: boolean
   readonly theatricalSeriesPremiere?: boolean
+  readonly theatricalDateWindow?: boolean
   readonly rankingOnlyInTop20?: boolean
   readonly genreTextColor?: string | null
   readonly logoAnchor?: import("@/lib/logo-layout").LogoAnchor
@@ -586,6 +587,7 @@ export function buildStremioPosterSearchParams(input: StremioPosterParamsInput):
   if (input.theatricalUpcoming === false) params.set("thtUp", "0")
   if (input.theatricalStremioPill === true) params.set("thtPill", "1")
   if (input.theatricalSeriesPremiere === false) params.set("thtTv", "0")
+  if (input.theatricalDateWindow === false) params.set("thtDate", "0")
   if (input.rankingOnlyInTop20 === true) params.set("rankCatOnly", "1")
   if (typeof input.genreTextColor === "string") {
     const gtc = input.genreTextColor.trim().toLowerCase()

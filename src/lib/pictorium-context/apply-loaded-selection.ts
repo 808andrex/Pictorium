@@ -35,6 +35,7 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "defaultTheatricalUpcoming"
   | "defaultTheatricalStremioPill"
   | "defaultTheatricalSeriesPremiere"
+  | "defaultTheatricalDateWindow"
   | "defaultRankingOnlyInTop20"
   | "defaultGenreTextColor"
   | "defaultPosterFreshScope"
@@ -65,6 +66,7 @@ export type ApplyLoadedSelectionImplEditor = Pick<PosterEditorCtx,
   | "setTheatricalUpcoming"
   | "setTheatricalStremioPill"
   | "setTheatricalSeriesPremiere"
+  | "setTheatricalDateWindow"
   | "setRankingOnlyInTop20"
   | "setGenreTextColor"
   | "setQualityAnchor"
@@ -111,6 +113,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     defaultTheatricalUpcoming,
     defaultTheatricalStremioPill,
     defaultTheatricalSeriesPremiere,
+    defaultTheatricalDateWindow,
     defaultRankingOnlyInTop20,
     defaultGenreTextColor,
     defaultPosterFreshScope,
@@ -141,6 +144,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setTheatricalUpcoming,
     setTheatricalStremioPill,
     setTheatricalSeriesPremiere,
+    setTheatricalDateWindow,
     setRankingOnlyInTop20,
     setGenreTextColor,
     setQualityAnchor,
@@ -264,6 +268,7 @@ export function applyLoadedSelectionImpl(ed: ApplyLoadedSelectionImplEditor, p: 
     setTheatricalUpcoming(existing.theatricalUpcoming ?? defaultTheatricalUpcoming)
     setTheatricalStremioPill(existing.theatricalStremioPill ?? defaultTheatricalStremioPill)
     setTheatricalSeriesPremiere(existing.theatricalSeriesPremiere ?? defaultTheatricalSeriesPremiere)
+    setTheatricalDateWindow(existing.theatricalDateWindow ?? defaultTheatricalDateWindow)
     setRankingOnlyInTop20(existing.rankingOnlyInTop20 ?? defaultRankingOnlyInTop20)
     setGenreTextColor(existing.genreTextColor ?? defaultGenreTextColor)
     setLogoAnchor(existing.logoAnchor ?? defaultLogoAnchor)
