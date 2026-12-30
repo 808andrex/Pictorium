@@ -632,8 +632,8 @@ export async function renderStremioTheatricalPill(
     .filter(Boolean)
   if (lines.length === 0) lines = [""]
   const isMultiLine = lines.length > 1
-  const shortBoost = !isMultiLine && (preserveCase || lines[0].length <= 9) ? (preserveCase ? 1.28 : 1.15) : 1
-  const boxBoost = preserveCase ? 1.15 : shortBoost
+  const shortBoost = !isMultiLine && (preserveCase || lines[0].length <= 9) ? (preserveCase ? 1.38 : 1.15) : 1
+  const boxBoost = preserveCase ? 1.2 : shortBoost
   let fs = isMultiLine
     ? Math.max(13, Math.round(17.5 * s))
     : Math.max(14, Math.round(21 * shortBoost * s))
@@ -642,12 +642,14 @@ export async function renderStremioTheatricalPill(
     : Math.max(36, Math.round(56 * boxBoost * s))
   let padX = isMultiLine
     ? Math.max(16, Math.round(26 * s))
-    : Math.max(16, Math.round(28 * boxBoost * s))
+    : preserveCase
+      ? Math.max(14, Math.round(18 * s))
+      : Math.max(16, Math.round(28 * boxBoost * s))
   let iconSz = hasIcon
     ? (isMultiLine ? Math.max(18, Math.round(28 * s)) : Math.max(15, Math.round(24 * shortBoost * s)))
     : 0
   let gap = hasIcon
-    ? (isMultiLine ? Math.max(8, Math.round(12 * s)) : Math.max(6, Math.round(12 * shortBoost * s)))
+    ? (isMultiLine ? Math.max(8, Math.round(12 * s)) : preserveCase ? Math.max(6, Math.round(8 * s)) : Math.max(6, Math.round(12 * shortBoost * s)))
     : 0
   const charFactor = preserveCase ? 0.60 : 0.67
   const estimateW = (t: string, fontSz: number) => Math.round(t.length * fontSz * charFactor)
